@@ -1,5 +1,14 @@
 const Memory = require("../models/Memory");
 
+// keepImages là danh sách ảnh cũ muốn giữ, dạng JSON. Không gửi thì giữ tất cả.
+const getKeptImages = (currentImages, keepImages) => {
+  if (keepImages === undefined) return [...currentImages];
+
+  const requested = JSON.parse(keepImages);
+  if (!Array.isArray(requested)) throw new SyntaxError("keepImages");
+  return currentImages.filter((image) => requested.includes(image));
+};
+
 const getMemories = async (req, res) => {
   try {
     const memories = await Memory.find().sort({ memoryDate: -1 });
@@ -62,8 +71,16 @@ const updateMemory = async (req, res) => {
       description !== undefined ? description : memory.description;
     memory.memoryDate = memoryDate || memory.memoryDate;
 
-    if (req.files && req.files.length > 0) {
-      memory.images = req.files.map((file) => file.path);
+    const uploaded = (req.files || []).map((file) => file.path);
+    try {
+      memory.images = [
+        ...getKeptImages(memory.images, req.body.keepImages),
+        ...uploaded,
+      ];
+    } catch {
+      return res.status(400).json({
+        message: "Danh sách ảnh giữ lại không hợp lệ.",
+      });
     }
 
     await memory.save();

@@ -6,7 +6,7 @@ const {
   updateProfile,
 } = require("../controllers/profileController");
 
-router.get("/", getProfile);
+router.get("/", protect.optional, getProfile);
 router.put("/", protect, updateProfile);
 
 module.exports = router;

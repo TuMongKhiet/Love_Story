@@ -2,6 +2,9 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 
+// Cả website chỉ có một tài khoản, khai báo bằng biến môi trường.
+const DISPLAY_NAME = "Nhật & Bình";
+
 const generateToken = (user) => {
   return jwt.sign(
     {
@@ -36,13 +39,13 @@ const login = async (req, res) => {
 
     if (!username || !password) {
       return res.status(400).json({
-        message: "Vui long nhap day du tai khoan va mat khau.",
+        message: "Vui lòng nhập đầy đủ tài khoản và mật khẩu.",
       });
     }
 
     if (username !== editorUsername || password !== editorPassword) {
       return res.status(401).json({
-        message: "Sai tai khoan hoac mat khau.",
+        message: "Sai tài khoản hoặc mật khẩu.",
       });
     }
 
@@ -52,11 +55,13 @@ const login = async (req, res) => {
       const hashedPassword = await bcrypt.hash(`${editorPassword}|${jwtSecret}`, 10);
       user = await User.create({
         username: editorUsername,
+        displayName: DISPLAY_NAME,
         password: hashedPassword,
         role: "admin",
       });
-    } else if (user.role !== "admin") {
+    } else if (user.role !== "admin" || user.displayName !== DISPLAY_NAME) {
       user.role = "admin";
+      user.displayName = DISPLAY_NAME;
       await user.save();
     }
 
@@ -68,6 +73,7 @@ const login = async (req, res) => {
       user: {
         id: user._id,
         username: user.username,
+        displayName: user.displayName,
         role: user.role,
       },
     });

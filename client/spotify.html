@@ -3,247 +3,194 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luvify</title>
-
+    <title>Luvify, nhạc của Nhật & Bình</title>
+    <meta name="theme-color" content="#21131a" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/cover.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="./spotify.css" />
   </head>
   <body>
-    <div class="library-mode-page">
-      <aside class="library-sidebar">
-        <div class="library-sidebar__top">
-          <button id="backBtn" class="back-btn">← Quay lại</button>
+    <header class="topbar">
+      <button id="backBtn" class="btn btn-quiet" type="button">Quay lại</button>
+      <a class="brand" href="./index.html">Luvify</a>
+
+      <div class="search-box">
+        <input
+          id="globalTrackSearchInput"
+          type="search"
+          aria-label="Tìm bài hát hoặc nghệ sĩ"
+          placeholder="Tìm bài hát, nghệ sĩ"
+          autocomplete="off"
+        />
+        <div id="searchSuggest" class="search-suggest hidden"></div>
+      </div>
+
+      <div class="topbar-user">
+        <span id="userBadge"></span>
+        <button id="loginBtn" class="btn btn-quiet" type="button">Đăng nhập</button>
+        <button id="logoutBtn" class="btn btn-quiet hidden" type="button">
+          Đăng xuất
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="library">
+        <div class="library-head">
+          <h2>Playlist</h2>
           <button
             id="createPlaylistBtn"
-            class="icon-circle editor-only"
-            title="Tạo playlist"
+            class="btn btn-quiet editor-only"
+            type="button"
           >
-            ＋
+            Tạo mới
           </button>
         </div>
 
-        <div class="library-sidebar__header">
-          <h2>Your Library</h2>
-          <p>Playlist của bạn</p>
-        </div>
-
         <div class="library-filters">
-          <button class="chip is-active" data-filter="all">Playlists</button>
-          <button class="chip" data-filter="favorites">Favorites</button>
+          <button class="chip is-active" data-filter="all" type="button">
+            Tất cả
+          </button>
+          <button class="chip" data-filter="favorites" type="button">
+            Yêu thích
+          </button>
         </div>
 
-        <div class="library-search-row">
-          <input
-            id="playlistSearchInput"
-            class="search-input"
-            placeholder="Tìm playlist..."
-            autocomplete="off"
-          />
-          <span class="muted-label">Recent</span>
-        </div>
+        <input
+          id="playlistSearchInput"
+          type="search"
+          aria-label="Tìm playlist"
+          placeholder="Tìm playlist"
+          autocomplete="off"
+        />
 
         <div id="playlistList" class="playlist-list"></div>
       </aside>
 
-      <main class="library-main">
-        <header class="top-searchbar">
-          <a
-            href="./spotify.html"
-            class="spotify-home-btn"
-            id="spotifyHomeBtn"
-            aria-label="Trang chủ Spotify"
-          >
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M4 10.5L12 4L20 10.5V19C20 19.5523 19.5523 20 19 20H15V14H9V20H5C4.44772 20 4 19.5523 4 19V10.5Z"
-                stroke="currentColor"
-                stroke-width="1.9"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>Home</span>
-          </a>
+      <main>
+        <section class="playlist-hero">
+          <div id="playlistHeroCover" class="playlist-cover">♪</div>
+          <div class="playlist-hero-text">
+            <h1 id="playlistHeroTitle">Kho nhạc</h1>
+            <p id="playlistHeroMeta"></p>
 
-          <div class="searchbar-shell" id="topSearchShell">
-            <span class="topbar-icon">⌕</span>
-            <input
-              id="globalTrackSearchInput"
-              class="top-search-input"
-              placeholder="Tìm bài hát, nghệ sĩ hoặc album"
-              autocomplete="off"
-            />
-            <span class="topbar-shortcut">/</span>
-
-            <div id="searchSuggest" class="search-suggest hidden"></div>
-          </div>
-
-          <div class="top-searchbar__actions">
-            <div id="userBadge" class="user-badge">Guest • listener</div>
-            <button id="loginBtn" class="premium-btn">Đăng nhập</button>
-            <button id="logoutBtn" class="subtle-btn hidden">Đăng xuất</button>
-          </div>
-        </header>
-
-        <section id="playlistHero" class="playlist-hero">
-          <div id="playlistHeroCover" class="playlist-hero__cover">♪</div>
-
-          <div class="playlist-hero__content">
-            <p class="eyebrow">Public Playlist</p>
-            <h1
-              id="playlistHeroTitle"
-              class="playlist-hero__title"
-              title="Bấm để chỉnh sửa"
-            >
-              My Playlist #1
-            </h1>
-            <p id="playlistHeroMeta" class="playlist-hero__meta">
-              0 songs • No description yet
-            </p>
-            <div class="playlist-hero__owner">
-              <span>♥</span>
-              <strong>Luvify</strong>
+            <div class="toolbar">
+              <button
+                id="playSelectedBtn"
+                class="round round-main"
+                type="button"
+                aria-label="Phát playlist"
+              >
+                <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+              </button>
+              <button
+                id="favoritePlaylistBtn"
+                class="btn btn-quiet editor-only"
+                type="button"
+              >
+                Yêu thích
+              </button>
+              <button id="openEditBtn" class="btn btn-quiet editor-only" type="button">
+                Sửa
+              </button>
+              <button
+                id="changeImageBtn"
+                class="btn btn-quiet editor-only"
+                type="button"
+              >
+                Đổi ảnh bìa
+              </button>
+              <button
+                id="deletePlaylistBtn"
+                class="btn btn-quiet editor-only"
+                type="button"
+              >
+                Xóa
+              </button>
+              <input id="heroImageInput" type="file" accept="image/*" hidden />
             </div>
           </div>
         </section>
 
-        <section class="playlist-toolbar">
-          <button id="playSelectedBtn" class="play-main-btn">▶</button>
+        <div id="playlistTracks" class="rows"></div>
 
-          <button
-            id="favoritePlaylistBtn"
-            class="toolbar-btn editor-only"
-            title="Yêu thích"
-          >
-            ♡
-          </button>
-
-          <button
-            id="openEditBtn"
-            class="toolbar-btn editor-only"
-            title="Chỉnh sửa"
-          >
-            ✎
-          </button>
-
-          <button
-            id="changeImageBtn"
-            class="toolbar-btn editor-only"
-            title="Đổi ảnh"
-          >
-            🖼
-          </button>
-
-          <button
-            id="deletePlaylistBtn"
-            class="toolbar-btn editor-only"
-            title="Xóa playlist"
-          >
-            🗑
-          </button>
-
-          <input id="heroImageInput" type="file" accept="image/*" hidden />
-        </section>
-
-        <section class="playlist-tracks-section">
-          <div id="playlistTracks" class="playlist-tracks"></div>
-        </section>
-
-        <section class="finder-section">
-          <div class="finder-section__top">
-            <div>
-              <h3>Kho nhạc</h3>
-              <p id="finderHint">
-                Tất cả bài sẽ hiện ở đây bạn tìm kiếm và thêm vào playlist.
-              </p>
-            </div>
-
-            <button
-              id="clearFinderBtn"
-              class="finder-close"
-              title="Xóa tìm kiếm"
-            >
-              ×
-            </button>
-          </div>
-
-          <div class="finder-search-wrap">
+        <section class="finder">
+          <h2>Tất cả bài hát</h2>
+          <p id="finderHint"></p>
+          <div class="finder-search">
             <input
               id="finderInput"
-              class="finder-input"
-              placeholder="Tìm theo tên bài hát, hoặc ca sĩ"
+              type="search"
+              aria-label="Lọc theo tên bài hoặc ca sĩ"
+              placeholder="Lọc theo tên bài hoặc ca sĩ"
               autocomplete="off"
             />
-            <div id="finderCount" class="finder-count">0 bài hát</div>
+            <button id="clearFinderBtn" class="btn btn-quiet" type="button">
+              Xóa lọc
+            </button>
+            <span id="finderCount">0 bài hát</span>
           </div>
-
-          <div id="finderResults" class="finder-results"></div>
+          <div id="finderResults" class="rows"></div>
         </section>
       </main>
-
-      <aside class="now-panel">
-        <p class="eyebrow">Now Playing</p>
-        <img
-          id="nowCover"
-          class="now-cover"
-          src="./assets/images/avatar.jpg"
-          alt="cover"
-        />
-        <h3 id="nowTitle">Song not selected yet</h3>
-        <p id="nowArtist">Loveify local music</p>
-      </aside>
     </div>
 
     <footer class="playerbar">
-      <div class="playerbar__song">
-        <img id="miniCover" src="./assets/images/avatar.jpg" alt="mini cover" />
+      <div class="player-song">
+        <img id="miniCover" src="./assets/images/cover.svg" alt="" />
         <div>
-          <strong id="miniTitle">Song not selected yet</strong>
-          <p id="miniArtist">Loveify local music</p>
+          <strong id="miniTitle">Chưa chọn bài</strong>
+          <span id="miniArtist"></span>
         </div>
       </div>
 
-      <div class="playerbar__center">
-        <div class="playerbar__controls">
-          <button id="prevBtn" class="playerbar__btn">⏮</button>
-          <button id="playBtn" class="playerbar__play">▶</button>
-          <button id="nextBtn" class="playerbar__btn">⏭</button>
-        </div>
-
-        <div class="playerbar__timeline">
-          <span id="currentTimeLabel" class="time-label">0:00</span>
-          <input
-            id="progressInput"
-            class="progress-input"
-            type="range"
-            min="0"
-            max="100"
-            step="0.1"
-            value="0"
-          />
-          <span id="durationLabel" class="time-label">0:00</span>
-        </div>
-
-        <audio id="audioPlayer"></audio>
+      <div class="player-controls">
+        <button id="prevBtn" class="round" type="button" aria-label="Bài trước">
+          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+        </button>
+        <button
+          id="playBtn"
+          class="round round-main"
+          type="button"
+          aria-label="Phát hoặc tạm dừng"
+        >
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+          <svg class="i-pause" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+          </svg>
+        </button>
+        <button id="nextBtn" class="round" type="button" aria-label="Bài tiếp theo">
+          <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+        </button>
       </div>
 
-      <div class="playerbar__extra">
-        <label class="speed-control">
-          <span>Tốc độ</span>
-          <select id="speedSelect">
-            <option value="0.75">0.75x</option>
-            <option value="1" selected>1x</option>
-            <option value="1.25">1.25x</option>
-            <option value="1.5">1.5x</option>
-            <option value="2">2x</option>
-          </select>
-        </label>
+      <div class="player-time">
+        <span id="currentTimeLabel">0:00</span>
+        <input
+          id="progressInput"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Vị trí phát"
+        />
+        <span id="durationLabel">0:00</span>
+      </div>
 
+      <div class="player-extra">
+        <select id="speedSelect" aria-label="Tốc độ phát">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
         <input
           id="volumeInput"
           type="range"
@@ -251,78 +198,55 @@
           max="1"
           step="0.01"
           value="0.7"
+          aria-label="Âm lượng"
         />
       </div>
+
+      <audio id="audioPlayer" preload="metadata"></audio>
     </footer>
 
     <div id="editModal" class="modal hidden">
       <div class="modal-overlay" data-close-modal></div>
-
-      <div class="modal-card">
-        <button class="modal-close" data-close-modal>×</button>
-        <h3>Edit details</h3>
-
-        <div class="modal-grid">
-          <label class="modal-cover-box">
-            <input id="modalImageInput" type="file" accept="image/*" hidden />
-            <div id="modalCoverPreview" class="modal-cover-preview">♪</div>
-          </label>
-
-          <div class="modal-fields">
-            <input
-              id="modalNameInput"
-              class="modal-input"
-              placeholder="Playlist name"
-            />
-            <textarea
-              id="modalDescriptionInput"
-              class="modal-textarea"
-              placeholder="Add an optional description"
-            ></textarea>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <p>
-            Chỉ tài khoản editor đang đăng nhập từ trang chủ mới lưu được thay
-            đổi.
-          </p>
-          <button id="saveModalBtn" class="save-btn">Save</button>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Sửa playlist">
+        <h2>Sửa playlist</h2>
+        <label class="modal-cover">
+          <input id="modalImageInput" type="file" accept="image/*" hidden />
+          <span id="modalCoverPreview" class="playlist-cover">♪</span>
+          <span>Bấm để đổi ảnh bìa</span>
+        </label>
+        <label for="modalNameInput">Tên</label>
+        <input id="modalNameInput" />
+        <label for="modalDescriptionInput">Mô tả</label>
+        <textarea id="modalDescriptionInput" rows="3"></textarea>
+        <div class="modal-actions">
+          <button id="saveModalBtn" class="btn btn-main" type="button">Lưu</button>
+          <button class="btn btn-quiet" data-close-modal type="button">Hủy</button>
         </div>
       </div>
     </div>
 
     <div id="loginModal" class="modal hidden">
       <div class="modal-overlay" data-close-login></div>
-
-      <div class="modal-card small-modal">
-        <button class="modal-close" data-close-login>×</button>
-        <h3>Đăng nhập</h3>
-
-        <div class="modal-fields">
-          <input
-            id="loginUsername"
-            class="modal-input"
-            placeholder="Username"
-            autocomplete="username"
-          />
-          <input
-            id="loginPassword"
-            class="modal-input"
-            type="password"
-            placeholder="Password"
-            autocomplete="current-password"
-          />
+      <form
+        class="modal-card"
+        id="loginForm"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Đăng nhập"
+      >
+        <h2>Đăng nhập</h2>
+        <p>Dùng cùng tài khoản với trang chính.</p>
+        <label for="loginUsername">Tài khoản</label>
+        <input id="loginUsername" autocomplete="username" />
+        <label for="loginPassword">Mật khẩu</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" />
+        <div class="modal-actions">
+          <button id="submitLoginBtn" class="btn btn-main" type="submit">
+            Đăng nhập
+          </button>
+          <button class="btn btn-quiet" data-close-login type="button">Hủy</button>
         </div>
-
-        <div class="modal-footer single-action">
-          <p>
-            Dùng cùng tài khoản với trang chủ. Chỉ editor mới tạo / sửa / xóa
-            playlist.
-          </p>
-          <button id="submitLoginBtn" class="save-btn">Login</button>
-        </div>
-      </div>
+      </form>
     </div>
 
     <script src="./spotify.js"></script>

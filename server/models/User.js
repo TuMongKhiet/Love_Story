@@ -8,6 +8,11 @@ const userSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    displayName: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     password: {
       type: String,
       required: true,

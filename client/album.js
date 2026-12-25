@@ -1,0 +1,499 @@
+/* Kỷ niệm: slideshow, lưới album, hộp xem nhiều ảnh, bình luận, form thêm/sửa.
+   Dùng chung các hàm trợ giúp trong app.js. */
+
+const SLIDE_INTERVAL_MS = 5000;
+const MAX_UPLOAD = 10;
+
+let memoryCache = [];
+const commentsCache = {};
+let currentSlideIndex = 0;
+let slideInterval = null;
+let openAlbumId = null;
+let openPhotoIndex = 0;
+
+// Ảnh trong form: ảnh cũ được giữ lại và ảnh mới sắp tải lên.
+let keptImages = [];
+let newPhotos = [];
+
+const slideshowImage = $("slideshowImage");
+const memoryGrid = $("memoryGrid");
+const albumDialog = $("albumDialog");
+const albumStage = $("albumStage");
+const memoryImageInput = $("memoryImage");
+
+const findMemory = (id) => memoryCache.find((item) => item._id === id);
+
+// Cloudinary trả ảnh đã thu nhỏ nếu thêm tham số sau /upload/.
+function sizedImage(img, width) {
+  return getImageSrc(img).replace(
+    /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)/,
+    `$1f_auto,q_auto,c_limit,w_${width}/`,
+  );
+}
+
+function setPhoto(element, img, width, alt) {
+  element.dataset.original = getImageSrc(img);
+  element.src = sizedImage(img, width);
+  element.alt = alt;
+}
+
+function photoTag(img, width, alt) {
+  return `<img src="${escapeHtml(sizedImage(img, width))}" data-original="${escapeHtml(getImageSrc(img))}" alt="${escapeHtml(alt)}" loading="lazy" />`;
+}
+
+// Bản thu nhỏ lỗi thì dùng ảnh gốc.
+document.addEventListener(
+  "error",
+  (event) => {
+    const { original } = event.target.dataset || {};
+    if (original && event.target.src !== original) {
+      event.target.src = original;
+    }
+  },
+  true,
+);
+
+/* ===== Tải và vẽ danh sách ===== */
+
+async function loadMemories() {
+  try {
+    const res = await apiFetch("/api/memories", { headers: getAuthHeaders() });
+    const data = await res.json().catch(() => []);
+    if (!res.ok) return;
+
+    memoryCache = Array.isArray(data) ? data : [];
+    renderMemories();
+    showSlide(currentSlideIndex);
+    startSlideshowAuto();
+  } catch (error) {
+    console.error("Load memories error:", error);
+  }
+}
+
+function renderMemories() {
+  if (!memoryCache.length) {
+    memoryGrid.innerHTML = `<p class="empty">Chưa có kỷ niệm nào. Đăng nhập để thêm kỷ niệm đầu tiên.</p>`;
+    return;
+  }
+
+  memoryGrid.innerHTML = memoryCache
+    .map((memory) => {
+      const images = memory.images || [];
+      return `
+        <button type="button" class="album-card" data-memory-id="${escapeHtml(memory._id)}">
+          <span class="album-cover">
+            ${images.length ? photoTag(images[0], 600, "") : "Chưa có ảnh"}
+            ${images.length > 1 ? `<em>${images.length} ảnh</em>` : ""}
+          </span>
+          <strong>${escapeHtml(memory.title)}</strong>
+          <small>${formatDate(memory.memoryDate)}</small>
+        </button>
+      `;
+    })
+    .join("");
+}
+
+memoryGrid.addEventListener("click", (event) => {
+  const card = event.target.closest(".album-card");
+  if (card) openAlbum(card.dataset.memoryId);
+});
+
+$("toggleMemoryLayoutBtn").addEventListener("click", (event) => {
+  const isList = memoryGrid.classList.toggle("is-list");
+  event.currentTarget.textContent = isList ? "Xem ảnh bìa" : "Chỉ xem tiêu đề";
+});
+
+/* ===== Slideshow ===== */
+
+function getSlideshowItems() {
+  return memoryCache.flatMap((memory) =>
+    (memory.images || []).map((img, imageIndex) => ({
+      memory,
+      img,
+      imageIndex,
+    })),
+  );
+}
+
+function showSlide(index) {
+  const items = getSlideshowItems();
+
+  $("slideshowEmpty").hidden = items.length > 0;
+  slideshowImage.hidden = !items.length;
+  $("slideshowTitleText").textContent = "";
+  $("slideshowDateText").textContent = "";
+  if (!items.length) return;
+
+  currentSlideIndex = (index + items.length) % items.length;
+  const { memory, img } = items[currentSlideIndex];
+
+  setPhoto(slideshowImage, img, 1400, memory.title);
+  $("slideshowTitleText").textContent = memory.title;
+  $("slideshowDateText").textContent = formatDate(memory.memoryDate);
+}
+
+function startSlideshowAuto() {
+  clearInterval(slideInterval);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  slideInterval = setInterval(() => {
+    if (!document.hidden && !albumDialog.open) showSlide(currentSlideIndex + 1);
+  }, SLIDE_INTERVAL_MS);
+}
+
+function moveSlide(step) {
+  showSlide(currentSlideIndex + step);
+  startSlideshowAuto();
+}
+
+function openCurrentSlide() {
+  const item = getSlideshowItems()[currentSlideIndex];
+  if (item) openAlbum(item.memory._id, item.imageIndex);
+}
+
+$("prevSlideBtn").addEventListener("click", () => moveSlide(-1));
+$("nextSlideBtn").addEventListener("click", () => moveSlide(1));
+$("slideshowCaption").addEventListener("click", openCurrentSlide);
+slideshowImage.addEventListener("click", openCurrentSlide);
+
+/* ===== Hộp xem album ===== */
+
+function openAlbum(id, photoIndex = 0) {
+  const memory = findMemory(id);
+  if (!memory) return;
+
+  openAlbumId = id;
+  const images = memory.images || [];
+
+  $("albumTitle").textContent = memory.title;
+  $("albumDate").textContent = formatDate(memory.memoryDate);
+  $("albumDescription").textContent = memory.description || "";
+  albumDialog.classList.toggle("no-photo", !images.length);
+
+  $("albumThumbs").innerHTML =
+    images.length > 1
+      ? images
+          .map(
+            (img, index) =>
+              `<button type="button" data-index="${index}" aria-label="Ảnh ${index + 1}">${photoTag(img, 160, "")}</button>`,
+          )
+          .join("")
+      : "";
+
+  showAlbumPhoto(photoIndex);
+  renderComments();
+  loadComments(id);
+  if (!albumDialog.open) albumDialog.showModal();
+}
+
+function showAlbumPhoto(index) {
+  const memory = findMemory(openAlbumId);
+  const images = memory?.images || [];
+  if (!images.length) return;
+
+  openPhotoIndex = (index + images.length) % images.length;
+  setPhoto(
+    $("albumImage"),
+    images[openPhotoIndex],
+    1600,
+    `${memory.title}, ảnh ${openPhotoIndex + 1}`,
+  );
+
+  const hasMany = images.length > 1;
+  $("albumPrev").hidden = !hasMany;
+  $("albumNext").hidden = !hasMany;
+  $("albumCount").hidden = !hasMany;
+  $("albumCount").textContent = `${openPhotoIndex + 1}/${images.length}`;
+
+  document.querySelectorAll("#albumThumbs button").forEach((button, i) => {
+    button.setAttribute("aria-current", String(i === openPhotoIndex));
+  });
+}
+
+$("albumPrev").addEventListener("click", () =>
+  showAlbumPhoto(openPhotoIndex - 1),
+);
+$("albumNext").addEventListener("click", () =>
+  showAlbumPhoto(openPhotoIndex + 1),
+);
+$("albumClose").addEventListener("click", () => albumDialog.close());
+
+$("albumThumbs").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (button) showAlbumPhoto(Number(button.dataset.index));
+});
+
+albumDialog.addEventListener("click", (event) => {
+  if (event.target === albumDialog) albumDialog.close();
+});
+
+albumDialog.addEventListener("keydown", (event) => {
+  if (event.target.matches("input")) return;
+  if (event.key === "ArrowLeft") showAlbumPhoto(openPhotoIndex - 1);
+  if (event.key === "ArrowRight") showAlbumPhoto(openPhotoIndex + 1);
+});
+
+let touchStartX = null;
+albumStage.addEventListener(
+  "touchstart",
+  (event) => {
+    touchStartX =
+      event.touches.length === 1 ? event.touches[0].clientX : null;
+  },
+  { passive: true },
+);
+albumStage.addEventListener("touchend", (event) => {
+  if (touchStartX === null) return;
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(distance) > 45) {
+    showAlbumPhoto(openPhotoIndex + (distance < 0 ? 1 : -1));
+  }
+});
+
+/* ===== Bình luận ===== */
+
+function renderComments() {
+  const list = $("albumComments");
+
+  if (!getToken()) {
+    list.innerHTML = `<p class="muted">Đăng nhập để xem bình luận.</p>`;
+    return;
+  }
+
+  const comments = commentsCache[openAlbumId];
+  if (!comments) {
+    list.innerHTML = `<p class="muted">Đang tải bình luận…</p>`;
+    return;
+  }
+
+  list.innerHTML = comments.length
+    ? comments
+        .map(
+          (comment) => `
+            <div class="comment">
+              <p>
+                <strong>${escapeHtml(comment.user?.displayName || comment.user?.username || "Ẩn danh")}</strong>
+                <span class="muted">${formatDate(comment.createdAt)}</span><br />
+                ${escapeHtml(comment.content || "")}
+              </p>
+              <button type="button" data-comment-id="${escapeHtml(comment._id)}">Xóa</button>
+            </div>
+          `,
+        )
+        .join("")
+    : `<p class="muted">Chưa có bình luận.</p>`;
+}
+
+async function loadComments(memoryId) {
+  if (!getToken()) return;
+
+  try {
+    const res = await apiFetch(`/api/comments/${memoryId}`, {
+      headers: getAuthHeaders(),
+    });
+    const data = await res.json().catch(() => []);
+    if (res.ok) commentsCache[memoryId] = Array.isArray(data) ? data : [];
+    if (openAlbumId === memoryId) renderComments();
+  } catch (error) {
+    console.error("Load comments error:", error);
+    if (openAlbumId === memoryId && !commentsCache[memoryId]) {
+      $("albumComments").innerHTML =
+        `<p class="muted">Không tải được bình luận.</p>`;
+    }
+  }
+}
+
+// Gửi yêu cầu ghi. Trả về dữ liệu nếu thành công, null nếu thất bại.
+async function sendChange(path, options, failText) {
+  try {
+    const res = await apiFetch(path, options);
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) return data;
+
+    if (res.status === 401) albumDialog.close();
+    else showMessage(authMessage, data.message || failText);
+  } catch (error) {
+    console.error(failText, error);
+    showMessage(authMessage, "Không kết nối được với máy chủ.");
+  }
+  return null;
+}
+
+$("commentForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = $("commentInput");
+  const memoryId = openAlbumId;
+  const content = input.value.trim();
+  if (!content) return;
+
+  const saved = await sendChange(
+    `/api/comments/${memoryId}`,
+    {
+      method: "POST",
+      headers: getAuthHeaders(true),
+      body: JSON.stringify({ content }),
+    },
+    "Không gửi được bình luận.",
+  );
+  if (!saved) return;
+
+  input.value = "";
+  await loadComments(memoryId);
+});
+
+$("albumComments").addEventListener("click", async (event) => {
+  const id = event.target.dataset.commentId;
+  if (!id || !window.confirm("Xóa bình luận này?")) return;
+
+  const memoryId = openAlbumId;
+  const deleted = await sendChange(
+    `/api/comments/${id}`,
+    { method: "DELETE", headers: getAuthHeaders() },
+    "Không xóa được bình luận.",
+  );
+  if (deleted) await loadComments(memoryId);
+});
+
+/* ===== Thêm, sửa, xóa kỷ niệm ===== */
+
+function renderPhotoPreviews() {
+  const kept = keptImages.map(
+    (img, index) => `
+      <div>
+        ${photoTag(img, 200, `Ảnh đã lưu ${index + 1}`)}
+        <button type="button" data-kept="${index}" aria-label="Bỏ ảnh đã lưu ${index + 1}">×</button>
+      </div>`,
+  );
+  const added = newPhotos.map(
+    (photo, index) => `
+      <div>
+        <img class="is-new" src="${photo.url}" alt="Ảnh mới ${index + 1}" />
+        <button type="button" data-new="${index}" aria-label="Bỏ ảnh mới ${index + 1}">×</button>
+      </div>`,
+  );
+  $("photoPreviews").innerHTML = [...kept, ...added].join("");
+}
+
+function clearNewPhotos() {
+  newPhotos.forEach((photo) => URL.revokeObjectURL(photo.url));
+  newPhotos = [];
+}
+
+memoryImageInput.addEventListener("change", () => {
+  const files = [...memoryImageInput.files];
+  const room = MAX_UPLOAD - newPhotos.length;
+
+  if (files.length > room) {
+    showMessage(authMessage, `Mỗi lần lưu tải lên tối đa ${MAX_UPLOAD} ảnh.`);
+  }
+
+  newPhotos.push(
+    ...files
+      .slice(0, room)
+      .map((file) => ({ file, url: URL.createObjectURL(file) })),
+  );
+  // Để trống ô chọn: danh sách thật nằm ở newPhotos, chọn thêm lần nữa vẫn được.
+  memoryImageInput.value = "";
+  renderPhotoPreviews();
+});
+
+$("photoPreviews").addEventListener("click", (event) => {
+  const { kept, new: added } = event.target.dataset;
+  if (kept !== undefined) keptImages.splice(Number(kept), 1);
+  if (added !== undefined) {
+    const [removed] = newPhotos.splice(Number(added), 1);
+    URL.revokeObjectURL(removed.url);
+  }
+  renderPhotoPreviews();
+});
+
+function resetMemoryForm() {
+  $("memoryForm").reset();
+  $("editingMemoryId").value = "";
+  $("memoryFormTitle").textContent = "Thêm kỷ niệm";
+  $("saveMemoryBtn").textContent = "Lưu kỷ niệm";
+  $("cancelEditBtn").hidden = true;
+  keptImages = [];
+  clearNewPhotos();
+  renderPhotoPreviews();
+}
+
+function startEditMemory(id) {
+  const memory = findMemory(id);
+  if (!memory) return;
+
+  resetMemoryForm();
+  $("editingMemoryId").value = memory._id;
+  $("memoryTitle").value = memory.title || "";
+  $("memoryDate").value = memory.memoryDate
+    ? new Date(memory.memoryDate).toISOString().split("T")[0]
+    : "";
+  $("memoryDescription").value = memory.description || "";
+  $("memoryFormTitle").textContent = "Sửa kỷ niệm";
+  $("saveMemoryBtn").textContent = "Lưu thay đổi";
+  $("cancelEditBtn").hidden = false;
+  keptImages = [...(memory.images || [])];
+  renderPhotoPreviews();
+
+  $("memoryForm").scrollIntoView({ block: "start" });
+}
+
+$("albumEdit").addEventListener("click", () => {
+  albumDialog.close();
+  startEditMemory(openAlbumId);
+});
+
+$("albumDelete").addEventListener("click", async () => {
+  const id = openAlbumId;
+  if (!window.confirm("Xóa kỷ niệm này? Không thể hoàn tác.")) return;
+
+  const deleted = await sendChange(
+    `/api/memories/${id}`,
+    { method: "DELETE", headers: getAuthHeaders() },
+    "Không xóa được kỷ niệm.",
+  );
+  if (!deleted) return;
+
+  albumDialog.close();
+  if ($("editingMemoryId").value === id) resetMemoryForm();
+  showMessage(authMessage, "Đã xóa kỷ niệm.");
+  await loadMemories();
+});
+
+$("memoryForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const editingId = $("editingMemoryId").value;
+  const formData = new FormData();
+  formData.append("title", $("memoryTitle").value.trim());
+  formData.append("description", $("memoryDescription").value.trim());
+  formData.append("memoryDate", $("memoryDate").value);
+  if (editingId) formData.append("keepImages", JSON.stringify(keptImages));
+  newPhotos.forEach((photo) => formData.append("images", photo.file));
+
+  const button = $("saveMemoryBtn");
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Đang lưu…";
+
+  const saved = await sendChange(
+    editingId ? `/api/memories/${editingId}` : "/api/memories",
+    {
+      method: editingId ? "PUT" : "POST",
+      headers: getAuthHeaders(),
+      body: formData,
+    },
+    "Không lưu được kỷ niệm.",
+  );
+
+  button.disabled = false;
+  button.textContent = label;
+  if (!saved) return;
+
+  resetMemoryForm();
+  showMessage(authMessage, "Đã lưu kỷ niệm.");
+  await loadMemories();
+});
+
+$("cancelEditBtn").addEventListener("click", resetMemoryForm);

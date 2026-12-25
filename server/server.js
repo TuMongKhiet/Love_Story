@@ -10,6 +10,9 @@ connectDB();
 
 const app = express();
 
+// Render đứng sau proxy, cần dòng này để req.ip là IP của người dùng.
+app.set("trust proxy", 1);
+
 const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://127.0.0.1:5500",

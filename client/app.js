@@ -4,6 +4,10 @@ const BASE_URL = "https://love-story-mrnz.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
+const LOVE_TIME_ZONE = "Asia/Ho_Chi_Minh";
+const TOAST_DURATION_MS = 5000;
+let toastTimer = null;
+
 /* =========================
    HELPERS
 ========================= */
@@ -25,7 +29,7 @@ if (navToggle && navbar) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 820) {
+    if (window.innerWidth > 1000) {
       navbar.classList.remove("menu-open");
       navToggle.setAttribute("aria-expanded", "false");
     }
@@ -38,6 +42,11 @@ function showMessage(element, text) {
   }
   element.textContent = text;
   element.classList.add("show");
+
+  if (element === authMessage) {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => hideMessage(element), TOAST_DURATION_MS);
+  }
 }
 
 function hideMessage(element) {
@@ -89,11 +98,55 @@ function getAuthHeaders(withJson = false) {
   return headers;
 }
 
+// Gọi API kèm token. Token hết hạn thì chuyển về trạng thái chưa đăng nhập.
+async function apiFetch(path, options = {}) {
+  const sentToken = getToken();
+  const res = await fetch(`${BASE_URL}${path}`, options);
+
+  if (res.status === 401 && sentToken && sentToken === getToken()) {
+    handleSessionExpired((options.method || "GET") !== "GET");
+  }
+
+  return res;
+}
+
+function handleSessionExpired(openLogin) {
+  const text = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+
+  removeToken();
+  removeUser();
+  updateAuthUI();
+
+  // Giữ nguyên nội dung đang nhập dở trên trang, chỉ mời đăng nhập lại.
+  if (openLogin) {
+    authModal?.classList.add("show");
+    showMessage(modalMessage, text);
+  } else {
+    syncTimelineEditorUI();
+    showMessage(authMessage, text);
+  }
+}
+
+// Bản ghi cũ lưu 00:00 UTC (tức 07:00 giờ Việt Nam). Hiểu đó là 00:00 giờ Việt Nam.
+function parseLoveStartDate(value) {
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  const iso = parsed.toISOString();
+  return iso.endsWith("T00:00:00.000Z")
+    ? new Date(`${iso.slice(0, 10)}T00:00:00+07:00`)
+    : parsed;
+}
+
 function formatDate(dateString) {
   if (!dateString) return "Chưa cập nhật";
   const parsed = new Date(dateString);
   if (Number.isNaN(parsed.getTime())) return "Chưa cập nhật";
-  return parsed.toLocaleDateString("vi-VN");
+  return parsed.toLocaleDateString("vi-VN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
 }
 
 function formatDateForInput(dateString) {
@@ -112,19 +165,6 @@ function getImageSrc(img) {
   if (!img) return "";
   if (img.startsWith("http") || img.startsWith("data:")) return img;
   return `${BASE_URL}${img}`;
-}
-
-function appendNewLine(oldValue, newValue) {
-  const oldText =
-    !oldValue || oldValue === "Chua cap nhat" || oldValue === "No Updated"
-      ? ""
-      : oldValue.trim();
-  const newText = (newValue || "").trim();
-
-  if (!newText) return oldText;
-  if (!oldText) return newText;
-
-  return `${oldText}\n${newText}`;
 }
 
 function escapeHtml(value = "") {
@@ -226,7 +266,6 @@ const closeModalBtn = $("closeModalBtn");
 const logoutBtn = $("logoutBtn");
 const modalMessage = $("modalMessage");
 const authMessage = $("authMessage");
-const authStatus = $("authStatus");
 
 const profileEditorPanel = $("profileEditorPanel");
 const openProfileModalBtn = $("openProfileModalBtn");
@@ -236,59 +275,35 @@ const toggleMusicBtn = $("toggleMusicBtn");
 const prevSongBtn = $("prevSongBtn");
 const nextSongBtn = $("nextSongBtn");
 const currentTrackNameEl = $("currentTrackName");
-const musicPlayingIcon = $("musicPlayingIcon");
 
-const toggleMemoryLayoutBtn = $("toggleMemoryLayoutBtn");
-const slideshowImage = $("slideshowImage");
-const slideshowEmpty = $("slideshowEmpty");
-const prevSlideBtn = $("prevSlideBtn");
-const nextSlideBtn = $("nextSlideBtn");
 
 const timelineList = $("timelineList");
-const timelineScrollWrap = $("timelineScrollWrap");
 const addTimelineCardBtn = $("addTimelineCardBtn");
 const resetTimelineBtn = $("resetTimelineBtn");
 const timelineModeToggleBtn = $("timelineModeToggleBtn");
 const timelineEditorActions = $("timelineEditorActions");
-const timelineEditorHint = $("timelineEditorHint");
 const timelineStatus = $("timelineStatus");
 
 /* =========================
    STATE
 ========================= */
 
-let loveStartDate = new Date("2026-03-08T00:00:00");
+let loveStartDate = new Date("2026-03-08T00:00:00+07:00");
 
-let currentProfile = {
-  quote: "",
-  maleHobbies: "",
-  femaleHobbies: "",
-  maleMessage: "",
-  femaleMessage: "",
-};
-
-let activeProfileFieldId = null;
-let profileSaveMode = "append";
-
-let memoryCache = [];
-const commentsCache = {};
-let currentSlideIndex = 0;
-let slideInterval = null;
-let memoryViewMode = "titles";
+let currentProfile = {};
+let coupleBirthDates = { male: "01/11/2005", female: "08/02/2004" };
 
 let timelineCache = [];
 let timelineMode = readTimelineMode();
-let timelineAutoFrame = null;
-let timelineAutoOffset = 0;
 let timelineStatusTimer = null;
 let timelineUpdateTimers = new Map();
+const timelineSaveQueues = new Map();
+const unsavedTimelineIds = new Set();
 
 let isMusicPlaying = false;
 let shuffledPlaylist = [];
 let currentTrackIndex = 0;
 let hasPreparedPlaylist = false;
-let audioUnlocked = false;
-let hasUserGesture = false;
 
 const PROFILE_FIELD_MAP = {
   profileQuote: "quote",
@@ -304,30 +319,16 @@ const PROFILE_FIELD_MAP = {
 
 function updateAuthUI() {
   const user = getUser();
-  const editorArea = $("editorArea");
-  const canEdit = !!user;
+  const loggedIn = !!user;
 
-  if (authStatus) {
-    authStatus.textContent = user
-      ? `Currently logged in to editing mode: ${user.username}`
-      : "Not logged in";
-  }
+  document.body.classList.toggle("is-editor", loggedIn);
+  $("vault").hidden = !loggedIn;
+  $("vaultNavLink").hidden = !loggedIn;
+  openAuthBtn.hidden = loggedIn;
+  logoutBtn.hidden = !loggedIn;
 
-  if (openAuthBtn) {
-    openAuthBtn.style.display = user ? "none" : "inline-block";
-  }
-
-  if (logoutBtn) {
-    logoutBtn.style.display = user ? "inline-block" : "none";
-  }
-
-  if (editorArea) {
-    editorArea.style.display = canEdit ? "block" : "none";
-  }
-
-  if (openProfileModalBtn) {
-    openProfileModalBtn.style.display = canEdit ? "inline-block" : "none";
-  }
+  $("userName").hidden = !loggedIn;
+  $("userName").textContent = user?.displayName || user?.username || "";
 }
 
 if (openAuthBtn) {
@@ -370,7 +371,7 @@ if (loginForm) {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        showMessage(modalMessage, data.message || "Login failed.");
+        showMessage(modalMessage, data.message || "Đăng nhập thất bại.");
         return;
       }
 
@@ -383,13 +384,15 @@ if (loginForm) {
 
       updateAuthUI();
       syncTimelineEditorUI();
+      // Lưu lại các mốc bị từ chối do phiên cũ hết hạn trước khi tải lại.
+      await Promise.allSettled([...unsavedTimelineIds].map(saveTimelineEvent));
       await reloadWholePageData();
-      showMessage(authMessage, "Login successful.");
+      showMessage(authMessage, "Đã đăng nhập.");
     } catch (error) {
       console.error("Login error:", error);
       showMessage(
         modalMessage,
-        "Unable to connect to the server. Please check the backend.",
+        "Không kết nối được với máy chủ.",
       );
     }
   });
@@ -399,29 +402,22 @@ if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
     removeToken();
     removeUser();
+    timelineUpdateTimers.forEach((timer) => clearTimeout(timer));
+    timelineUpdateTimers.clear();
+    unsavedTimelineIds.clear();
 
     Object.keys(commentsCache).forEach((key) => delete commentsCache[key]);
 
-    currentProfile = {
-      quote: "",
-      maleHobbies: "",
-      femaleHobbies: "",
-      maleMessage: "",
-      femaleMessage: "",
-    };
-
-    activeProfileFieldId = null;
-    profileSaveMode = "append";
     timelineMode = "view";
     saveTimelineMode(timelineMode);
 
     updateAuthUI();
     syncTimelineEditorUI();
-    resetProfileUI();
+    setProfileEditorOpen(false);
+    resetMemoryForm();
 
-    currentSlideIndex = 0;
     await reloadWholePageData();
-    showMessage(authMessage, "You have logged out.");
+    showMessage(authMessage, "Đã đăng xuất.");
   });
 }
 
@@ -429,921 +425,93 @@ if (logoutBtn) {
    PROFILE
 ========================= */
 
-function clearProfileInputFields() {
-  if ($("profileQuote")) $("profileQuote").value = "";
-  if ($("profileMaleHobbies")) $("profileMaleHobbies").value = "";
-  if ($("profileFemaleHobbies")) $("profileFemaleHobbies").value = "";
-  if ($("profileMaleMessage")) $("profileMaleMessage").value = "";
-  if ($("profileFemaleMessage")) $("profileFemaleMessage").value = "";
-}
-
 function renderProfile(profile) {
-  if ($("heroQuote")) {
-    $("heroQuote").textContent = `“${
-      profile.quote || "Every moment with you is a miracle."
-    }”`;
+  $("heroQuote").textContent =
+    `“${profile.quote || "Mọi khoảnh khắc bên em đều là phép màu."}”`;
+
+  for (const key of ["maleHobbies", "femaleHobbies", "maleMessage", "femaleMessage"]) {
+    $(key).textContent = profile[key] || "Chưa cập nhật";
   }
 
-  if ($("maleHobbies")) {
-    $("maleHobbies").textContent = profile.maleHobbies || "Not updated yet";
+  if (profile.loveStartDate) {
+    loveStartDate = parseLoveStartDate(profile.loveStartDate) || loveStartDate;
   }
-  if ($("femaleHobbies")) {
-    $("femaleHobbies").textContent = profile.femaleHobbies || "Not updated yet";
-  }
-  if ($("maleMessage")) {
-    $("maleMessage").textContent = profile.maleMessage || "Not updated";
-  }
-  if ($("femaleMessage")) {
-    $("femaleMessage").textContent = profile.femaleMessage || "Not updated";
-  }
+  coupleBirthDates = {
+    male: profile.maleBirthDate || coupleBirthDates.male,
+    female: profile.femaleBirthDate || coupleBirthDates.female,
+  };
+}
 
-  if (profile?.loveStartDate) {
-    const parsedDate = new Date(profile.loveStartDate);
-    if (!Number.isNaN(parsedDate.getTime())) {
-      loveStartDate = parsedDate;
-    }
+function fillProfileForm() {
+  for (const [fieldId, key] of Object.entries(PROFILE_FIELD_MAP)) {
+    $(fieldId).value = currentProfile[key] || "";
   }
 }
 
-function fillProfileForm(profile) {
-  if ($("profileQuote")) $("profileQuote").value = profile.quote || "";
-  if ($("profileMaleHobbies")) {
-    $("profileMaleHobbies").value = profile.maleHobbies || "";
+function setProfileEditorOpen(isOpen) {
+  // Đang mở sẵn thì giữ nguyên nội dung nhập dở.
+  if (isOpen && !profileEditorPanel.classList.contains("show")) {
+    fillProfileForm();
   }
-  if ($("profileFemaleHobbies")) {
-    $("profileFemaleHobbies").value = profile.femaleHobbies || "";
-  }
-  if ($("profileMaleMessage")) {
-    $("profileMaleMessage").value = profile.maleMessage || "";
-  }
-  if ($("profileFemaleMessage")) {
-    $("profileFemaleMessage").value = profile.femaleMessage || "";
-  }
-}
-
-function resetProfileUI() {
-  if ($("heroQuote")) {
-    $("heroQuote").textContent = "“Every moment with you is a miracle.”";
-  }
-  if ($("maleHobbies")) $("maleHobbies").textContent = "Not updated yet";
-  if ($("femaleHobbies")) $("femaleHobbies").textContent = "Not updated yet";
-  if ($("maleMessage")) $("maleMessage").textContent = "Not updated";
-  if ($("femaleMessage")) $("femaleMessage").textContent = "Not updated";
-
-  clearProfileInputFields();
-
-  if (profileEditorPanel) {
-    profileEditorPanel.classList.remove("show");
-  }
-  if (openProfileModalBtn) {
-    openProfileModalBtn.textContent = "Edit profile";
-  }
+  profileEditorPanel.classList.toggle("show", isOpen);
+  openProfileModalBtn.textContent = isOpen ? "Đóng" : "Sửa hồ sơ";
 }
 
 async function loadProfile() {
   try {
-    const res = await fetch(`${BASE_URL}/api/profile`, {
-      headers: getAuthHeaders(),
-    });
-
+    const res = await apiFetch("/api/profile", { headers: getAuthHeaders() });
     if (!res.ok) return;
 
-    const data = await res.json();
-
-    currentProfile = {
-      quote: data.quote || "",
-      maleHobbies: data.maleHobbies || "",
-      femaleHobbies: data.femaleHobbies || "",
-      maleMessage: data.maleMessage || "",
-      femaleMessage: data.femaleMessage || "",
-    };
-
-    renderProfile(data);
-
-    if (getToken()) {
-      fillProfileForm(data);
-    }
+    currentProfile = await res.json();
+    renderProfile(currentProfile);
   } catch (error) {
     console.error("Load profile error:", error);
   }
 }
 
 function openProfileEditorAndFocus(fieldId) {
-  const user = getUser();
-
-  if (!user) {
-    authModal?.classList.add("show");
-    showMessage(modalMessage, "You need to log in first.");
-    return;
-  }
-
-  if (profileEditorPanel && !profileEditorPanel.classList.contains("show")) {
-    profileEditorPanel.classList.add("show");
-  }
-
-  if (openProfileModalBtn) {
-    openProfileModalBtn.textContent = "Hide profile editor";
-  }
-
-  clearProfileInputFields();
-  activeProfileFieldId = fieldId;
-  profileSaveMode = "overwrite";
-
-  const fieldKey = PROFILE_FIELD_MAP[fieldId];
+  setProfileEditorOpen(true);
   const field = $(fieldId);
-
-  if (field && fieldKey) {
-    field.value = currentProfile[fieldKey] || "";
-  }
-
-  document.getElementById("vault")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-
-  setTimeout(() => {
-    if (field) {
-      field.focus();
-      field.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-  }, 250);
+  field.scrollIntoView({ block: "center" });
+  field.focus({ preventScroll: true });
 }
 
-if (openProfileModalBtn && profileEditorPanel) {
-  openProfileModalBtn.addEventListener("click", () => {
-    const isOpen = profileEditorPanel.classList.toggle("show");
-    openProfileModalBtn.textContent = isOpen
-      ? "Hide profile editor"
-      : "Edit profile";
+openProfileModalBtn.addEventListener("click", () => {
+  setProfileEditorOpen(!profileEditorPanel.classList.contains("show"));
+});
 
-    if (isOpen) {
-      activeProfileFieldId = null;
-      profileSaveMode = "append";
-      clearProfileInputFields();
+$("profileForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-      profileEditorPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  });
-}
-
-const profileForm = $("profileForm");
-if (profileForm) {
-  profileForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const token = getToken();
-    if (!token) {
-      showMessage(authMessage, "You need to log in first.");
-      authModal?.classList.add("show");
-      return;
-    }
-
-    try {
-      const quoteInput = $("profileQuote")?.value.trim() || "";
-      const maleHobbiesInput = $("profileMaleHobbies")?.value || "";
-      const femaleHobbiesInput = $("profileFemaleHobbies")?.value || "";
-      const maleMessageInput = $("profileMaleMessage")?.value || "";
-      const femaleMessageInput = $("profileFemaleMessage")?.value || "";
-
-      let payload = {
-        quote: quoteInput || currentProfile.quote || "",
-        maleHobbies: appendNewLine(
-          currentProfile.maleHobbies,
-          maleHobbiesInput,
-        ),
-        femaleHobbies: appendNewLine(
-          currentProfile.femaleHobbies,
-          femaleHobbiesInput,
-        ),
-        maleMessage: appendNewLine(
-          currentProfile.maleMessage,
-          maleMessageInput,
-        ),
-        femaleMessage: appendNewLine(
-          currentProfile.femaleMessage,
-          femaleMessageInput,
-        ),
-      };
-
-      if (profileSaveMode === "overwrite" && activeProfileFieldId) {
-        const fieldKey = PROFILE_FIELD_MAP[activeProfileFieldId];
-        const activeField = $(activeProfileFieldId);
-
-        if (fieldKey === "quote") {
-          payload.quote = quoteInput;
-        } else if (fieldKey && activeField) {
-          payload[fieldKey] = activeField.value.trim();
-        }
-      }
-
-      const res = await fetch(`${BASE_URL}/api/profile`, {
-        method: "PUT",
-        headers: getAuthHeaders(true),
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        showMessage(authMessage, data.message || "Unable to update profile.");
-        return;
-      }
-
-      currentProfile = {
-        quote: data.profile?.quote || "",
-        maleHobbies: data.profile?.maleHobbies || "",
-        femaleHobbies: data.profile?.femaleHobbies || "",
-        maleMessage: data.profile?.maleMessage || "",
-        femaleMessage: data.profile?.femaleMessage || "",
-      };
-
-      renderProfile(data.profile || {});
-      clearProfileInputFields();
-      activeProfileFieldId = null;
-      profileSaveMode = "append";
-
-      showMessage(authMessage, "Profile saved successfully.");
-    } catch (error) {
-      console.error("Update profile error:", error);
-      showMessage(authMessage, "Server connection error.");
-    }
-  });
-}
-
-/* =========================
-   MEMORIES + COMMENTS
-========================= */
-
-async function loadMemories() {
-  try {
-    const res = await fetch(`${BASE_URL}/api/memories`, {
-      headers: getAuthHeaders(),
-    });
-
-    const data = await res.json().catch(() => []);
-    if (!res.ok) return;
-
-    memoryCache = Array.isArray(data) ? data : [];
-    renderMemories(memoryCache);
-    updateSlideshow();
-  } catch (error) {
-    console.error("Load memories error:", error);
-  }
-}
-
-function getSlideshowItems() {
-  return memoryCache.flatMap((memory) =>
-    (memory.images || []).map((img, imageIndex) => ({
-      memoryId: memory._id,
-      imageIndex,
-      src: getImageSrc(img),
-      title: memory.title,
-      description: memory.description || "No description.",
-      memoryDate: memory.memoryDate,
-    })),
-  );
-}
-
-function getCurrentSlideMemoryId() {
-  const items = getSlideshowItems();
-  return items[currentSlideIndex]?.memoryId || null;
-}
-
-function getCommentsPreviewHtml(memoryId) {
-  const comments = commentsCache[memoryId] || [];
-
-  if (!comments.length) {
-    return "No comments yet.";
-  }
-
-  return comments
-    .slice(0, 3)
-    .map(
-      (comment) => `
-        <div class="slideshow-comment-line">
-          <strong>${escapeHtml(comment.user?.username || "Ẩn danh")}:</strong>
-          ${escapeHtml(comment.content || "")}
-        </div>
-      `,
-    )
-    .join("");
-}
-
-function getCommentsHtml(memoryId) {
-  const comments = commentsCache[memoryId] || [];
-  const currentUser = getUser();
-
-  if (!comments.length) {
-    return `<div class="comment-item empty-comment">No comments yet.</div>`;
-  }
-
-  return comments
-    .map((comment) => {
-      const canDelete =
-        currentUser &&
-        (currentUser.role === "admin" ||
-          currentUser.id === comment.user?._id ||
-          currentUser.username === comment.user?.username);
-
-      return `
-        <div class="comment-item">
-          <div class="comment-item-head">
-            <strong>${escapeHtml(comment.user?.username || "Anonymous")}</strong>
-            ${
-              canDelete
-                ? `<button
-                    type="button"
-                    class="comment-delete-btn"
-                    onclick="event.stopPropagation(); deleteComment('${comment._id}', '${memoryId}')"
-                  >
-                    Delete
-                  </button>`
-                : ""
-            }
-          </div>
-          <div class="comment-item-body">${escapeHtml(comment.content || "")}</div>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function updateSlideshowInfo(item) {
-  const titleEl = $("slideshowTitleText");
-  const descEl = $("slideshowDescText");
-  const dateEl = $("slideshowDateText");
-  const previewEl = $("slideshowCommentsPreview");
-
-  if (dateEl) dateEl.textContent = formatDate(item.memoryDate);
-  if (titleEl) titleEl.textContent = item.title || "No memories yet.";
-  if (descEl) descEl.textContent = item.description || "No description.";
-  if (previewEl) {
-    previewEl.innerHTML = getCommentsPreviewHtml(item.memoryId);
-  }
-}
-
-function showSlide(index) {
-  const items = getSlideshowItems();
-
-  if (!items.length) {
-    if (slideshowImage) {
-      slideshowImage.classList.remove("show");
-      slideshowImage.src = "";
-    }
-    if (slideshowEmpty) {
-      slideshowEmpty.style.display = "grid";
-    }
-    if ($("slideshowDateText"))
-      $("slideshowDateText").textContent = "No date yet";
-    if ($("slideshowTitleText"))
-      $("slideshowTitleText").textContent = "No memories yet";
-    if ($("slideshowDescText")) {
-      $("slideshowDescText").textContent =
-        "Please add a moment to display here.";
-    }
-    if ($("slideshowCommentsPreview")) {
-      $("slideshowCommentsPreview").innerHTML = "No comments yet.";
-    }
-    clearInterval(slideInterval);
-    return;
-  }
-
-  if (index < 0) {
-    currentSlideIndex = items.length - 1;
-  } else if (index >= items.length) {
-    currentSlideIndex = 0;
-  } else {
-    currentSlideIndex = index;
-  }
-
-  const currentItem = items[currentSlideIndex];
-
-  if (slideshowImage) {
-    slideshowImage.src = currentItem.src;
-    slideshowImage.classList.add("show");
-  }
-  if (slideshowEmpty) {
-    slideshowEmpty.style.display = "none";
-  }
-
-  updateSlideshowInfo(currentItem);
-  renderMemoryModeHighlight();
-}
-
-function startSlideshowAuto() {
-  clearInterval(slideInterval);
-
-  const items = getSlideshowItems();
-  if (!items.length) return;
-
-  slideInterval = setInterval(() => {
-    showSlide(currentSlideIndex + 1);
-  }, 4000);
-}
-
-function updateSlideshow() {
-  showSlide(currentSlideIndex);
-  startSlideshowAuto();
-}
-
-function focusSlideshowByMemory(memoryId, shouldScroll = true) {
-  const items = getSlideshowItems();
-  const targetIndex = items.findIndex((item) => item.memoryId === memoryId);
-  if (targetIndex === -1) return;
-
-  showSlide(targetIndex);
-  startSlideshowAuto();
-
-  if (shouldScroll) {
-    document.getElementById("gallery")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-}
-
-function focusSlideshowByImage(memoryId, imageIndex = 0, shouldScroll = true) {
-  const items = getSlideshowItems();
-  const targetIndex = items.findIndex(
-    (item) => item.memoryId === memoryId && item.imageIndex === imageIndex,
-  );
-  if (targetIndex === -1) return;
-
-  showSlide(targetIndex);
-  startSlideshowAuto();
-
-  if (shouldScroll) {
-    document.getElementById("gallery")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-}
-
-function renderMemoryModeHighlight() {
-  const currentMemoryId = getCurrentSlideMemoryId();
-
-  document.querySelectorAll(".memory-title-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.memoryId === currentMemoryId);
-  });
-
-  document.querySelectorAll(".memory-card-clickable").forEach((card) => {
-    card.classList.toggle("active", card.dataset.memoryId === currentMemoryId);
-  });
-}
-
-async function loadComments(memoryId) {
-  const token = getToken();
-
-  if (!token) {
-    commentsCache[memoryId] = [];
-    const listEl = document.getElementById(`comments-${memoryId}`);
-    if (listEl) {
-      listEl.innerHTML = getCommentsHtml(memoryId);
-    }
-
-    const items = getSlideshowItems();
-    const currentItem = items[currentSlideIndex];
-    if (currentItem && currentItem.memoryId === memoryId) {
-      updateSlideshowInfo(currentItem);
-    }
-    return;
+  const payload = {};
+  for (const [fieldId, key] of Object.entries(PROFILE_FIELD_MAP)) {
+    payload[key] = $(fieldId).value.trim();
   }
 
   try {
-    const res = await fetch(`${BASE_URL}/api/comments/${memoryId}`, {
-      headers: getAuthHeaders(),
-    });
-
-    const data = await res.json().catch(() => []);
-    if (!res.ok) return;
-
-    commentsCache[memoryId] = Array.isArray(data) ? data : [];
-
-    const listEl = document.getElementById(`comments-${memoryId}`);
-    if (listEl) {
-      listEl.innerHTML = getCommentsHtml(memoryId);
-    }
-
-    const items = getSlideshowItems();
-    const currentItem = items[currentSlideIndex];
-    if (currentItem && currentItem.memoryId === memoryId) {
-      updateSlideshowInfo(currentItem);
-    }
-  } catch (error) {
-    console.error("Load comments error:", error);
-  }
-}
-
-function renderMemories(memories) {
-  const memoryGrid = $("memoryGrid");
-  const isLoggedIn = !!getToken();
-  const currentMemoryId = getCurrentSlideMemoryId();
-
-  if (!memoryGrid) return;
-
-  if (!memories.length) {
-    memoryGrid.innerHTML = `
-      <div class="memory-card memory-card-empty">
-        <div class="memory-content">
-          <h4>Chưa có khoảnh khắc nào</h4>
-          <p>Add some of your first memories together.</p>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  if (memoryViewMode === "titles") {
-    memoryGrid.innerHTML = `
-      <div class="memory-title-list">
-        ${memories
-          .map(
-            (memory) => `
-              <button
-                type="button"
-                class="memory-title-btn ${
-                  currentMemoryId === memory._id ? "active" : ""
-                }"
-                data-memory-id="${memory._id}"
-                onclick="focusSlideshowByMemory('${memory._id}')"
-              >
-                <span>${escapeHtml(memory.title)}</span>
-                <small>${formatDate(memory.memoryDate)}</small>
-              </button>
-            `,
-          )
-          .join("")}
-      </div>
-    `;
-  } else {
-    memoryGrid.innerHTML = memories
-      .map((memory) => {
-        const firstImage =
-          memory.images && memory.images.length > 0
-            ? getImageSrc(memory.images[0])
-            : "https://via.placeholder.com/600x400?text=Memory";
-
-        const actionButtons = isLoggedIn
-          ? `
-            <div class="card-actions" onclick="event.stopPropagation()">
-              <button
-                type="button"
-                class="btn btn-secondary"
-                onclick="startEditMemory('${memory._id}')"
-              >
-                Edit
-              </button>
-              <button
-                type="button"
-                class="btn btn-primary delete-btn"
-                onclick="deleteMemory('${memory._id}')"
-              >
-                Delete
-              </button>
-            </div>
-          `
-          : "";
-
-        return `
-          <div
-            class="memory-card memory-card-clickable ${
-              currentMemoryId === memory._id ? "active" : ""
-            }"
-            data-memory-id="${memory._id}"
-            onclick="focusSlideshowByMemory('${memory._id}')"
-          >
-            <img src="${firstImage}" alt="${escapeHtml(memory.title)}" />
-
-
-            <div class="memory-content">
-              <div class="memory-head">
-                <h4>${escapeHtml(memory.title)}</h4>
-                <div class="memory-meta">${formatDate(memory.memoryDate)}</div>
-              </div>
-
-
-              <p>${escapeHtml(memory.description || "No description.")}</p>
-
-
-              <div class="comment-box" onclick="event.stopPropagation()">
-                <div id="comments-${memory._id}" class="comment-list">
-                  ${getCommentsHtml(memory._id)}
-                </div>
-
-
-                <div class="comment-form">
-                  <input
-                    type="text"
-                    id="comment-input-${memory._id}"
-                    placeholder="${
-                      isLoggedIn ? "Write a comment..." : "Log in to comment"
-                    }"
-                    ${isLoggedIn ? "" : "disabled"}
-                  />
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    onclick="submitComment('${memory._id}')"
-                    ${isLoggedIn ? "" : "disabled"}
-                  >
-                    Send
-                  </button>
-                </div>
-              </div>
-
-
-              ${actionButtons}
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  memories.forEach((memory) => {
-    loadComments(memory._id);
-  });
-}
-
-if (toggleMemoryLayoutBtn) {
-  toggleMemoryLayoutBtn.addEventListener("click", () => {
-    memoryViewMode = memoryViewMode === "cards" ? "titles" : "cards";
-
-    toggleMemoryLayoutBtn.textContent =
-      memoryViewMode === "cards" ? "Show titles only" : "Show photo card";
-
-    renderMemories(memoryCache);
-  });
-}
-
-if (prevSlideBtn) {
-  prevSlideBtn.addEventListener("click", () => {
-    showSlide(currentSlideIndex - 1);
-    startSlideshowAuto();
-  });
-}
-
-if (nextSlideBtn) {
-  nextSlideBtn.addEventListener("click", () => {
-    showSlide(currentSlideIndex + 1);
-    startSlideshowAuto();
-  });
-}
-
-const memoryImageInput = $("memoryImage");
-if (memoryImageInput) {
-  memoryImageInput.addEventListener("change", (event) => {
-    const file = event.target.files?.[0];
-    const previewImage = $("previewImage");
-    const previewText = $("previewText");
-
-    if (!previewImage || !previewText) return;
-
-    if (!file) {
-      previewImage.classList.remove("show");
-      previewImage.src = "";
-      previewText.style.display = "block";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = function (readerEvent) {
-      previewImage.src = readerEvent.target?.result || "";
-      previewImage.classList.add("show");
-      previewText.style.display = "none";
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function resetMemoryForm() {
-  $("memoryForm")?.reset();
-  if ($("editingMemoryId")) $("editingMemoryId").value = "";
-  if ($("memoryFormTitle")) {
-    $("memoryFormTitle").textContent = "Add a new memory";
-  }
-  if ($("saveMemoryBtn")) {
-    $("saveMemoryBtn").textContent = "Save memory";
-  }
-
-  if ($("previewImage")) {
-    $("previewImage").src = "";
-    $("previewImage").classList.remove("show");
-  }
-  if ($("previewText")) {
-    $("previewText").style.display = "block";
-  }
-}
-
-function startEditMemory(id) {
-  const memory = memoryCache.find((item) => item._id === id);
-  if (!memory) return;
-
-  if ($("editingMemoryId")) $("editingMemoryId").value = memory._id;
-  if ($("memoryTitle")) $("memoryTitle").value = memory.title || "";
-  if ($("memoryDate")) {
-    $("memoryDate").value = memory.memoryDate
-      ? new Date(memory.memoryDate).toISOString().split("T")[0]
-      : "";
-  }
-  if ($("memoryDescription")) {
-    $("memoryDescription").value = memory.description || "";
-  }
-  if ($("memoryFormTitle")) {
-    $("memoryFormTitle").textContent = "Edit the moment";
-  }
-  if ($("saveMemoryBtn")) {
-    $("saveMemoryBtn").textContent = "Update the moment";
-  }
-
-  const firstImage =
-    memory.images && memory.images.length > 0 ? memory.images[0] : "";
-
-  if (firstImage) {
-    $("previewImage").src = getImageSrc(firstImage);
-    $("previewImage").classList.add("show");
-    $("previewText").style.display = "none";
-  } else {
-    $("previewImage").src = "";
-    $("previewImage").classList.remove("show");
-    $("previewText").style.display = "block";
-  }
-
-  document.getElementById("vault")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-}
-
-async function deleteMemory(id) {
-  const token = getToken();
-  if (!token) {
-    alert("Bạn cần đăng nhập.");
-    return;
-  }
-
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this memory?",
-  );
-  if (!confirmed) return;
-
-  try {
-    const res = await fetch(`${BASE_URL}/api/memories/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    const data = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      showMessage(authMessage, data.message || "Delete failed.");
-      return;
-    }
-
-    showMessage(authMessage, data.message || "Deleted successfully.");
-    await loadMemories();
-    resetMemoryForm();
-  } catch (error) {
-    console.error("Delete memory error:", error);
-    showMessage(authMessage, "Server connection error.");
-  }
-}
-
-const memoryForm = $("memoryForm");
-if (memoryForm) {
-  memoryForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const token = getToken();
-    if (!token) {
-      showMessage(authMessage, "You need to log in before adding a moment.");
-      authModal?.classList.add("show");
-      return;
-    }
-
-    try {
-      const editingId = $("editingMemoryId")?.value || "";
-      const formData = new FormData();
-
-      formData.append("title", $("memoryTitle")?.value.trim() || "");
-      formData.append(
-        "description",
-        $("memoryDescription")?.value.trim() || "",
-      );
-      formData.append("memoryDate", $("memoryDate")?.value || "");
-
-      const imageFiles = $("memoryImage")?.files || [];
-      for (const file of imageFiles) {
-        formData.append("images", file);
-      }
-
-      const url = editingId
-        ? `${BASE_URL}/api/memories/${editingId}`
-        : `${BASE_URL}/api/memories`;
-
-      const method = editingId ? "PUT" : "POST";
-
-      const res = await fetch(url, {
-        method,
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        body: formData,
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        showMessage(authMessage, data.message || "Unable to save the moment.");
-        return;
-      }
-
-      showMessage(authMessage, data.message || "Moment saved successfully.");
-      resetMemoryForm();
-      await loadMemories();
-    } catch (error) {
-      console.error("Save memory error:", error);
-      showMessage(authMessage, "Server connection error.");
-    }
-  });
-}
-
-const cancelEditBtn = $("cancelEditBtn");
-if (cancelEditBtn) {
-  cancelEditBtn.addEventListener("click", () => {
-    resetMemoryForm();
-  });
-}
-
-async function submitComment(memoryId) {
-  const token = getToken();
-  if (!token) {
-    alert("You need to log in to comment.");
-    return;
-  }
-
-  const input = document.getElementById(`comment-input-${memoryId}`);
-  const content = input?.value.trim();
-  if (!content) return;
-
-  try {
-    const res = await fetch(`${BASE_URL}/api/comments/${memoryId}`, {
-      method: "POST",
+    const res = await apiFetch("/api/profile", {
+      method: "PUT",
       headers: getAuthHeaders(true),
-      body: JSON.stringify({ content }),
+      body: JSON.stringify(payload),
     });
-
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      alert(data.message || "Comment creation failed.");
+      if (res.status !== 401) {
+        showMessage(authMessage, data.message || "Không lưu được hồ sơ.");
+      }
       return;
     }
 
-    if (input) input.value = "";
-    await loadComments(memoryId);
+    currentProfile = data.profile || payload;
+    renderProfile(currentProfile);
+    setProfileEditorOpen(false);
+    showMessage(authMessage, "Đã lưu hồ sơ.");
   } catch (error) {
-    console.error("Submit comment error:", error);
-    alert("Connection error when submitting a comment.");
+    console.error("Update profile error:", error);
+    showMessage(authMessage, "Không kết nối được với máy chủ.");
   }
-}
-
-async function deleteComment(commentId, memoryId) {
-  const token = getToken();
-  if (!token) {
-    alert("You need to log in.");
-    return;
-  }
-
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this comment?",
-  );
-  if (!confirmed) return;
-
-  try {
-    const res = await fetch(`${BASE_URL}/api/comments/${commentId}`, {
-      method: "DELETE",
-      headers: getAuthHeaders(),
-    });
-
-    const data = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      alert(data.message || "Deleting comments failed.");
-      return;
-    }
-
-    await loadComments(memoryId);
-  } catch (error) {
-    console.error("Delete comment error:", error);
-    alert("Connection error when deleting comments.");
-  }
-}
+});
 
 /* =========================
    TIMELINE
@@ -1365,117 +533,22 @@ function ensureTimelineEditor() {
   if (canEditTimeline()) return true;
 
   authModal?.classList.add("show");
-  showMessage(modalMessage, "Đăng nhập để chỉnh Love Timeline.");
+  showMessage(modalMessage, "Đăng nhập để sửa dòng thời gian.");
   return false;
 }
 
 function syncTimelineEditorUI() {
-  const loggedIn = canEditTimeline();
-  const isEditMode = timelineMode === "edit" && loggedIn;
-
-  if (timelineModeToggleBtn) {
-    timelineModeToggleBtn.textContent = isEditMode
-      ? "View timeline"
-      : "Edit timeline";
-  }
-
-  if (timelineEditorActions) {
-    timelineEditorActions.style.display = isEditMode ? "flex" : "none";
-  }
-
-  if (timelineEditorHint) {
-    if (!loggedIn) {
-      timelineEditorHint.textContent =
-        "You are in view mode. Log in to edit the Love Timeline.";
-    } else if (isEditMode) {
-      timelineEditorHint.textContent =
-        "You are in edit mode. You can type, choose stickers, add boxes, and delete boxes.";
-    } else {
-      timelineEditorHint.textContent =
-        "You are in view mode. The timeline auto-scrolls continuously.";
-    }
-  }
-
-  if (timelineScrollWrap) {
-    timelineScrollWrap.classList.toggle("timeline-view-mode", !isEditMode);
-    timelineScrollWrap.classList.toggle("timeline-edit-mode", isEditMode);
-    timelineScrollWrap.style.overflowX = isEditMode ? "auto" : "hidden";
-    timelineScrollWrap.style.pointerEvents = "auto";
-  }
+  const isEditMode = timelineMode === "edit" && canEditTimeline();
+  timelineModeToggleBtn.textContent = isEditMode
+    ? "Xong"
+    : "Sửa dòng thời gian";
+  timelineEditorActions.style.display = isEditMode ? "flex" : "none";
 }
 
-function stopTimelineAutoScroll() {
-  if (timelineAutoFrame) {
-    cancelAnimationFrame(timelineAutoFrame);
-    timelineAutoFrame = null;
-  }
-
-  const track = timelineList?.querySelector(".timeline-tape");
-  if (track) {
-    track.style.willChange = "auto";
-  }
-}
-
-function startTimelineAutoScroll() {
-  stopTimelineAutoScroll();
-
-  if (!timelineScrollWrap || timelineMode !== "view") return;
-
-  const track = timelineList?.querySelector(".timeline-tape");
-  if (!track || track.dataset.loop !== "true") return;
-
-  const loopWidth = track.scrollWidth / 2;
-  if (!loopWidth || !Number.isFinite(loopWidth)) return;
-
-  const speed = 0.45;
-  track.style.willChange = "transform";
-
-  const step = () => {
-    if (timelineMode !== "view") {
-      stopTimelineAutoScroll();
-      return;
-    }
-
-    timelineAutoOffset += speed;
-
-    if (timelineAutoOffset >= loopWidth) {
-      timelineAutoOffset = 0;
-    }
-
-    track.style.transform = `translateX(-${timelineAutoOffset}px)`;
-    timelineAutoFrame = requestAnimationFrame(step);
-  };
-
-  timelineAutoFrame = requestAnimationFrame(step);
-}
-
-function setTimelineMode(mode, options = {}) {
-  const requestedMode = mode === "edit" ? "edit" : "view";
-
-  if (requestedMode === "edit" && !ensureTimelineEditor()) {
-    timelineMode = "view";
-  } else {
-    timelineMode = requestedMode;
-  }
-
+function setTimelineMode(mode) {
+  timelineMode = mode === "edit" && ensureTimelineEditor() ? "edit" : "view";
   saveTimelineMode(timelineMode);
-  syncTimelineEditorUI();
-
-  if (options.rerender) {
-    renderTimeline(timelineCache);
-    return;
-  }
-
-  const track = timelineList?.querySelector(".timeline-tape");
-
-  if (timelineMode === "edit") {
-    stopTimelineAutoScroll();
-    if (track) track.style.transform = "translateX(0px)";
-  } else {
-    timelineAutoOffset = 0;
-    if (track) track.style.transform = "translateX(0px)";
-    startTimelineAutoScroll();
-  }
+  renderTimeline(timelineCache);
 }
 
 function getTimelinePayload(event = {}) {
@@ -1488,13 +561,13 @@ function getTimelinePayload(event = {}) {
 }
 
 async function fetchTimelineEventsFromApi() {
-  const res = await fetch(`${BASE_URL}/api/timeline`, {
+  const res = await apiFetch(`/api/timeline`, {
     headers: getAuthHeaders(),
   });
 
   const data = await res.json().catch(() => []);
   if (!res.ok) {
-    throw new Error(data.message || "Không thể tải timeline.");
+    throw new Error(data.message || "Không thể tải dòng thời gian.");
   }
 
   return Array.isArray(data)
@@ -1503,7 +576,7 @@ async function fetchTimelineEventsFromApi() {
 }
 
 async function createTimelineEventOnServer(event = {}) {
-  const res = await fetch(`${BASE_URL}/api/timeline`, {
+  const res = await apiFetch(`/api/timeline`, {
     method: "POST",
     headers: getAuthHeaders(true),
     body: JSON.stringify(getTimelinePayload(event)),
@@ -1511,14 +584,14 @@ async function createTimelineEventOnServer(event = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể tạo box timeline.");
+    throw new Error(data.message || "Không thể tạo mốc.");
   }
 
   return normalizeTimelineEvent(data.event || data);
 }
 
 async function updateTimelineEventOnServer(id, event = {}) {
-  const res = await fetch(`${BASE_URL}/api/timeline/${id}`, {
+  const res = await apiFetch(`/api/timeline/${id}`, {
     method: "PUT",
     headers: getAuthHeaders(true),
     body: JSON.stringify(getTimelinePayload(event)),
@@ -1526,21 +599,37 @@ async function updateTimelineEventOnServer(id, event = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể cập nhật timeline.");
+    throw new Error(data.message || "Không thể cập nhật dòng thời gian.");
   }
 
   return normalizeTimelineEvent(data.event || data);
 }
 
+// Lưu lần lượt theo từng box để bản cũ không ghi đè bản mới hơn.
+function saveTimelineEvent(id) {
+  unsavedTimelineIds.add(id);
+  const previous = timelineSaveQueues.get(id) || Promise.resolve();
+  const next = previous
+    .catch(() => {})
+    .then(async () => {
+      const event = timelineCache.find((item) => item.id === id);
+      if (event) await updateTimelineEventOnServer(id, event);
+      unsavedTimelineIds.delete(id);
+    });
+
+  timelineSaveQueues.set(id, next);
+  return next;
+}
+
 async function deleteTimelineEventOnServer(id) {
-  const res = await fetch(`${BASE_URL}/api/timeline/${id}`, {
+  const res = await apiFetch(`/api/timeline/${id}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể xóa timeline.");
+    throw new Error(data.message || "Không thể xóa dòng thời gian.");
   }
 
   return data;
@@ -1559,139 +648,80 @@ async function loadTimeline() {
 }
 
 function renderTimeline(events) {
-  if (!timelineList) return;
-
-  const sortedEvents = sortTimelineEvents(events || []);
+  timelineCache = sortTimelineEvents(events || []);
   const isEditMode = timelineMode === "edit" && canEditTimeline();
-
-  timelineCache = sortedEvents;
   syncTimelineEditorUI();
 
-  if (!sortedEvents.length) {
-    timelineList.innerHTML = `
-      <div class="timeline-empty-card">
-        <div class="timeline-empty-icon">♡</div>
-        <h4>Love Timeline is empty</h4>
-        <p>${
-          isEditMode
-            ? "Click Add box to create the first milestone."
-            : "Log in to create and edit timeline boxes."
-        }</p>
-      </div>
-    `;
-    stopTimelineAutoScroll();
+  if (!timelineCache.length) {
+    timelineList.innerHTML = `<p class="empty">Chưa có mốc nào.</p>`;
     return;
   }
 
-  const cardsHtml = sortedEvents
-    .map(
-      (event, index) => `
-        <article
-          class="timeline-card timeline-card-editable ${isEditMode ? "is-editing" : "is-viewing"}"
-          data-timeline-id="${event.id}"
-        >
-          <div class="timeline-card-top">
-            <div class="timeline-pin"></div>
-            <div class="timeline-order">#${String(index + 1).padStart(2, "0")}</div>
-          </div>
-
-
-          <div class="timeline-sticker-row">
-            <div class="timeline-sticker-preview" title="Current sticker">
-              ${escapeHtml(event.icon || "💖")}
-            </div>
-
-
-            ${
-              isEditMode
-                ? `
-                  <div class="timeline-sticker-picker">
-                    ${TIMELINE_STICKERS.map(
-                      (sticker) => `
-                        <button
-                          type="button"
-                          class="timeline-sticker-btn ${
-                            sticker === (event.icon || "💖") ? "active" : ""
-                          }"
-                          onclick="selectTimelineSticker('${event.id}', '${sticker}')"
-                        >
-                          ${escapeHtml(sticker)}
-                        </button>
-                      `,
-                    ).join("")}
-                  </div>
-                `
-                : ""
-            }
-          </div>
-
-
-          <label class="timeline-label">Important date</label>
-          <input
-            type="date"
-            class="timeline-input timeline-date-input"
-            value="${escapeHtml(event.eventDate || "")}"
-            onchange="updateTimelineField('${event.id}', 'eventDate', this.value, this)"
-            ${isEditMode ? "" : "disabled"}
-          />
-
-
-          <label class="timeline-label">Content</label>
-          <textarea
-            class="timeline-input timeline-textarea"
-            placeholder="Write your special memory here..."
-            oninput="updateTimelineField('${event.id}', 'description', this.value, this)"
-            ${isEditMode ? "" : "disabled"}
-          >${escapeHtml(event.description || "")}</textarea>
-
-
-          <div class="timeline-card-footer">
-            <div class="timeline-mini-date">
-              ${event.eventDate ? formatDate(event.eventDate) : "No date selected"}
-            </div>
-
-
-            ${
-              isEditMode
-                ? `<button
-                    type="button"
-                    class="timeline-delete-btn"
-                    onclick="removeTimelineCard('${event.id}')"
-                  >
-                    Delete box
-                  </button>`
-                : ""
-            }
-          </div>
-        </article>
-      `,
-    )
-    .join("");
-
-  const loopContent = isEditMode ? cardsHtml : `${cardsHtml}${cardsHtml}`;
+  if (!isEditMode) {
+    timelineList.innerHTML = `
+      <ol class="timeline-view">
+        ${timelineCache
+          .map(
+            (event) => `
+              <li>
+                <time>${event.eventDate ? formatDate(event.eventDate) : "Chưa có ngày"}</time>
+                <span class="timeline-icon" aria-hidden="true">${escapeHtml(event.icon)}</span>
+                <p class="prewrap">${escapeHtml(event.description || "Chưa có nội dung")}</p>
+              </li>
+            `,
+          )
+          .join("")}
+      </ol>
+    `;
+    return;
+  }
 
   timelineList.innerHTML = `
-    <div class="timeline-tape" data-loop="${isEditMode ? "false" : "true"}">
-      ${loopContent}
+    <div class="timeline-edit">
+      ${timelineCache
+        .map(
+          (event) => `
+            <article class="timeline-card" data-timeline-id="${event.id}">
+              <div class="timeline-sticker-picker">
+                ${TIMELINE_STICKERS.map(
+                  (sticker) => `
+                    <button
+                      type="button"
+                      class="timeline-sticker-btn ${sticker === event.icon ? "active" : ""}"
+                      aria-label="Chọn biểu tượng ${sticker}"
+                      onclick="selectTimelineSticker('${event.id}', '${sticker}')"
+                    >${sticker}</button>
+                  `,
+                ).join("")}
+              </div>
+
+              <label for="date-${event.id}">Ngày</label>
+              <input
+                id="date-${event.id}"
+                type="date"
+                value="${escapeHtml(event.eventDate)}"
+                onchange="updateTimelineField('${event.id}', 'eventDate', this.value)"
+              />
+
+              <label for="text-${event.id}">Nội dung</label>
+              <textarea
+                id="text-${event.id}"
+                class="timeline-textarea"
+                rows="4"
+                oninput="updateTimelineField('${event.id}', 'description', this.value)"
+              >${escapeHtml(event.description)}</textarea>
+
+              <button
+                type="button"
+                class="btn btn-danger timeline-delete-btn"
+                onclick="removeTimelineCard('${event.id}')"
+              >Xóa mốc</button>
+            </article>
+          `,
+        )
+        .join("")}
     </div>
   `;
-
-  const textareas = timelineList.querySelectorAll(".timeline-textarea");
-  textareas.forEach((textarea) => {
-    textarea.style.height = "auto";
-    textarea.style.height = `${Math.max(textarea.scrollHeight, 110)}px`;
-  });
-
-  const track = timelineList.querySelector(".timeline-tape");
-
-  if (isEditMode) {
-    stopTimelineAutoScroll();
-    if (track) track.style.transform = "translateX(0px)";
-  } else {
-    timelineAutoOffset = 0;
-    if (track) track.style.transform = "translateX(0px)";
-    startTimelineAutoScroll();
-  }
 }
 
 async function addTimelineCard() {
@@ -1703,10 +733,10 @@ async function addTimelineCard() {
     );
     timelineCache = sortTimelineEvents([...timelineCache, createdEvent]);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã thêm một box timeline mới.");
+    showTimelineStatus("Đã thêm một mốc.");
   } catch (error) {
     console.error("Add timeline error:", error);
-    showTimelineStatus(error.message || "Không thể thêm box timeline.");
+    showTimelineStatus(error.message || "Không thể thêm mốc.");
   }
 }
 
@@ -1724,10 +754,10 @@ async function seedTimelineStarterCards() {
 
     timelineCache = sortTimelineEvents(created);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã tạo 3 box mẫu cho Love Timeline.");
+    showTimelineStatus("Đã tạo 3 mốc mẫu.");
   } catch (error) {
     console.error("Seed timeline error:", error);
-    showTimelineStatus(error.message || "Không thể tạo box mẫu.");
+    showTimelineStatus(error.message || "Không thể tạo mốc mẫu.");
   }
 }
 
@@ -1735,7 +765,7 @@ async function resetTimelineCards() {
   if (!ensureTimelineEditor()) return;
 
   const confirmed = window.confirm(
-    "Bạn có muốn thay timeline hiện tại bằng 3 box mẫu mới không?",
+    "Xóa toàn bộ mốc hiện tại và thay bằng 3 mốc mẫu? Không thể hoàn tác.",
   );
   if (!confirmed) return;
 
@@ -1751,12 +781,13 @@ async function resetTimelineCards() {
     await seedTimelineStarterCards();
   } catch (error) {
     console.error("Reset timeline error:", error);
-    showTimelineStatus(error.message || "Không thể reset timeline.");
+    showTimelineStatus(error.message || "Không thể reset dòng thời gian.");
   }
 }
 
 async function removeTimelineCard(id) {
   if (!ensureTimelineEditor()) return;
+  if (!window.confirm("Xóa mốc này? Không thể hoàn tác.")) return;
 
   try {
     clearTimeout(timelineUpdateTimers.get(id));
@@ -1765,20 +796,15 @@ async function removeTimelineCard(id) {
     await deleteTimelineEventOnServer(id);
     timelineCache = timelineCache.filter((event) => event.id !== id);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã xóa một box timeline.");
+    showTimelineStatus("Đã xóa mốc.");
   } catch (error) {
     console.error("Remove timeline error:", error);
-    showTimelineStatus(error.message || "Không thể xóa box timeline.");
+    showTimelineStatus(error.message || "Không thể xóa mốc.");
   }
 }
 
-function updateTimelineField(id, field, value, element = null) {
+function updateTimelineField(id, field, value) {
   if (!ensureTimelineEditor()) return;
-
-  if (field === "description" && element) {
-    element.style.height = "auto";
-    element.style.height = `${Math.max(element.scrollHeight, 110)}px`;
-  }
 
   timelineCache = timelineCache.map((event) =>
     event.id === id
@@ -1789,26 +815,17 @@ function updateTimelineField(id, field, value, element = null) {
       : event,
   );
 
-  if (field === "eventDate") {
-    renderTimeline(timelineCache);
-  }
-
-  const found = timelineCache.find((event) => event.id === id);
-  if (!found) return;
-
   clearTimeout(timelineUpdateTimers.get(id));
 
   const timer = setTimeout(async () => {
     try {
-      const updated = await updateTimelineEventOnServer(id, found);
-      timelineCache = timelineCache.map((item) =>
-        item.id === id ? updated : item,
-      );
-      renderTimeline(timelineCache);
-      showTimelineStatus("Đã cập nhật timeline.");
+      // Không vẽ lại timeline ở đây để ô đang gõ giữ được con trỏ.
+      await saveTimelineEvent(id);
+      renderMilestones();
+      showTimelineStatus("Đã lưu.");
     } catch (error) {
       console.error("Update timeline error:", error);
-      showTimelineStatus(error.message || "Không thể cập nhật timeline.");
+      showTimelineStatus(error.message || "Không thể cập nhật dòng thời gian.");
     }
   }, 300);
 
@@ -1829,26 +846,19 @@ async function selectTimelineSticker(id, sticker) {
 
   renderTimeline(timelineCache);
 
-  const found = timelineCache.find((event) => event.id === id);
-  if (!found) return;
-
   try {
-    const updated = await updateTimelineEventOnServer(id, found);
-    timelineCache = timelineCache.map((item) =>
-      item.id === id ? updated : item,
-    );
-    renderTimeline(timelineCache);
-    showTimelineStatus("Đã đổi sticker cho box timeline.");
+    await saveTimelineEvent(id);
+    showTimelineStatus("Đã đổi biểu tượng.");
   } catch (error) {
     console.error("Update sticker error:", error);
-    showTimelineStatus(error.message || "Không thể đổi sticker.");
+    showTimelineStatus(error.message || "Không thể đổi biểu tượng.");
   }
 }
 
 if (timelineModeToggleBtn) {
   timelineModeToggleBtn.addEventListener("click", () => {
     const nextMode = timelineMode === "view" ? "edit" : "view";
-    setTimelineMode(nextMode, { rerender: true });
+    setTimelineMode(nextMode);
   });
 }
 
@@ -1863,10 +873,6 @@ if (resetTimelineBtn) {
     resetTimelineCards();
   });
 }
-
-/* =========================
-   MUSIC
-========================= */
 
 /* =========================
    MUSIC
@@ -1901,12 +907,14 @@ const musicPlaylist = [
 ];
 
 function extractTrackTitle(path) {
-  if (!path) return "No songs have been played yet.";
+  if (!path) return "Chưa phát bài nào";
 
   const fileName = decodeURIComponent(path.split("/").pop() || "");
   return fileName
     .replace(/\.[^/.]+$/, "")
-    .replace(/[_-]+/g, " ")
+    .replace(/\s*[[(](official|lyric|lyrics|audio|vietsub|mv)[^\])]*[\])]/gi, "")
+    .replace(/_+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -1927,15 +935,15 @@ function updateMusicUI() {
   if (currentTrackNameEl) {
     currentTrackNameEl.textContent = currentTrack
       ? extractTrackTitle(currentTrack)
-      : "No songs have been played yet.";
+      : "Chưa phát bài nào";
   }
 
   if (toggleMusicBtn) {
-    toggleMusicBtn.textContent = isMusicPlaying ? "Pause music" : "Play music";
-  }
-
-  if (musicPlayingIcon) {
-    musicPlayingIcon.classList.toggle("active", isMusicPlaying);
+    toggleMusicBtn.classList.toggle("is-playing", isMusicPlaying);
+    toggleMusicBtn.setAttribute(
+      "aria-label",
+      isMusicPlaying ? "Tạm dừng" : "Phát nhạc",
+    );
   }
 }
 
@@ -1973,13 +981,12 @@ async function playCurrentTrack() {
   try {
     await bgMusic.play();
     isMusicPlaying = true;
-    audioUnlocked = true;
     updateMusicUI();
   } catch (error) {
     console.error("Music play error:", error);
     showMessage(
       authMessage,
-      "Không thể phát nhạc lúc này. Hãy chạm lại nút Play.",
+      "Không thể phát nhạc lúc này. Hãy bấm lại nút phát.",
     );
   }
 }
@@ -2023,7 +1030,6 @@ if (bgMusic) {
 
   bgMusic.addEventListener("play", () => {
     isMusicPlaying = true;
-    audioUnlocked = true;
     updateMusicUI();
   });
 }
@@ -2114,7 +1120,10 @@ function updateCounter() {
   const now = new Date();
   const result = calculateLoveDuration(loveStartDate, now);
 
-  if ($("years")) $("years").textContent = result.years;
+  if ($("years")) {
+    $("years").textContent = result.years;
+    $("years").parentElement.hidden = result.years === 0;
+  }
   if ($("months")) $("months").textContent = result.months;
   if ($("days")) $("days").textContent = result.days;
   if ($("hours")) $("hours").textContent = result.hours;
@@ -2127,12 +1136,6 @@ function updateCounter() {
 ========================= */
 
 window.openProfileEditorAndFocus = openProfileEditorAndFocus;
-window.focusSlideshowByMemory = focusSlideshowByMemory;
-window.focusSlideshowByImage = focusSlideshowByImage;
-window.startEditMemory = startEditMemory;
-window.deleteMemory = deleteMemory;
-window.submitComment = submitComment;
-window.deleteComment = deleteComment;
 window.selectTimelineSticker = selectTimelineSticker;
 window.updateTimelineField = updateTimelineField;
 window.removeTimelineCard = removeTimelineCard;
@@ -2142,14 +1145,15 @@ window.removeTimelineCard = removeTimelineCard;
 ========================= */
 
 async function reloadWholePageData() {
-  await loadProfile();
-  await loadMemories();
-  await loadTimeline();
+  await Promise.all([loadProfile(), loadMemories(), loadTimeline()]);
+  renderMilestones();
 }
 
 async function init() {
   updateAuthUI();
   syncTimelineEditorUI();
+  updateCounter();
+  refreshMilestonesDaily();
 
   prepareMusicPlaylist(true);
   loadCurrentTrack();
@@ -2160,9 +1164,9 @@ async function init() {
   } catch (error) {
     console.error("Init error:", error);
   }
-
-  updateCounter();
 }
 
 setInterval(updateCounter, 1000);
-init();
+
+// album.js và milestones.js cũng nạp bằng defer nên đã sẵn sàng ở thời điểm này.
+document.addEventListener("DOMContentLoaded", init);

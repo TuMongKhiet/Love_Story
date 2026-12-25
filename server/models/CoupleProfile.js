@@ -19,7 +19,7 @@ const coupleProfileSchema = new mongoose.Schema(
     },
     loveStartDate: {
       type: Date,
-      default: new Date("2026-03-08T00:00:00"),
+      default: new Date("2026-03-08T00:00:00+07:00"),
     },
     quote: {
       type: String,
