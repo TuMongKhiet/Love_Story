@@ -323,7 +323,7 @@ small {
   background: #333333;
 }
 
-.chip[aria-pressed="true"] {
+.chip:is([aria-pressed="true"], [aria-current="page"]) {
   background: var(--text);
   color: var(--film);
 }
@@ -834,47 +834,21 @@ body[data-view="search"] .browse-link {
   margin-inline: 40px;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 8px;
-  padding-top: 8px;
+.home-chips {
+  flex-wrap: wrap;
 }
 
-.tile,
+.home-chips .chip {
+  flex: none;
+  max-width: 220px;
+  overflow: hidden;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .card {
   position: relative;
-}
-
-.tile {
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.tile:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.tile a {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  padding-right: 60px;
-}
-
-.tile strong {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-weight: 600;
-}
-
-.tile .card-play {
-  position: absolute;
-  top: 10px;
-  right: 10px;
 }
 
 /* Hàng cuộn ngang. --edge là lề hai bên, thẻ lùi 12px để ảnh thẳng với tiêu đề. */
@@ -1164,7 +1138,6 @@ body[data-view="search"] .browse-link {
     opacity: 0;
   }
 
-  .tile:hover .card-play,
   .card:hover .card-play,
   .is-current .card-play,
   .card-play:focus-visible {
@@ -2217,20 +2190,11 @@ body[data-view="search"] .browse-link {
     padding: 16px;
   }
 
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .tile a {
-    grid-template-columns: 52px minmax(0, 1fr);
-    gap: 8px;
-    padding-right: 6px;
-    font-size: 0.85rem;
-  }
-
-  .tile .card-play {
-    display: none;
+  .home-chips {
+    flex-wrap: nowrap;
+    padding-block: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .page-home {
