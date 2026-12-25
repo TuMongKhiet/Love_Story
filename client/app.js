@@ -976,39 +976,110 @@ if (resetTimelineBtn) {
 ========================= */
 
 const musicPlaylist = [
-  "./assets/music/[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해).mp3",
-  "./assets/music/[MV] Kim Na Young(김나영) - From Bottom of My Heart(일기).mp3",
-  "./assets/music/[MV] YOON MI RAE(윤미래) _ You are my world(그대라는 세상) (The Legend of The Blue Sea(푸른 바다의 전설) OST Part.2).mp3",
-  "./assets/music/[Vietsub] Năm mươi năm về sau (五十年以后) - Hải Lai A Mộc.mp3",
-  "./assets/music/Chờ Anh Nhé (feat. Hoàng Rob).mp3",
-  "./assets/music/Ellie Goulding - Love Me Like You Do (Lyrics).mp3",
-  "./assets/music/EM ĐỒNG Ý (I DO) - ĐỨC PHÚC x 911 x KHẮC HƯNG  OFFICIAL MUSIC VIDEO  VALENTINE 2023.mp3",
-  "./assets/music/I Will Go To You Like The First Snow - Ailee Lyrics [Han,Rom,Eng].mp3",
-  "./assets/music/LỄ ĐƯỜNG của Hải Long & Salim  KAI ĐINH  Official MV.mp3",
-  "./assets/music/Nothing's Gonna Change My Love For You - Music Travel Love ft. Bugoy Drilon.mp3",
-  "./assets/music/Pretty Boy Lyrics M2M (Lyrics).mp3",
-  "./assets/music/Proud of You  - Fiona Fung (Vietsub)  LEE Speak.mp3",
-  "./assets/music/Shane Filan - Beautiful In White (Official Video).mp3",
-  "./assets/music/Shayne Ward - Until You (Audio).mp3",
-  "./assets/music/Taylor Swift - Enchanted (Taylor's Version) (Lyric Video).mp3",
-  "./assets/music/Taylor Swift - Love Story (Lyrics).mp3",
-  "./assets/music/Only love.mp3",
-  "./assets/music/Vạn Vật Như Muốn Ta Bên Nhau - RIO  Lyrics Video.mp3",
-  "./assets/music/Vợ Yêu.mp3",
-  "./assets/music/Westlife - My Love (Lyrics).mp3",
-  "./assets/music/Zack Tabudlo - Give Me Your Forever (Lyric Video).mp3",
-  "./assets/music/王灝兒 JW - Wish.mp3",
-  "./assets/music/Stephanie Poetri - I Love You 3000 (Official Music Video).mp3",
-  "./assets/music/Ed Sheeran - Perfect (Official Music Video).mp3",
-  "./assets/music/Alex Warren - Ordinary (Wedding Version) [Official Music Video].mp3",
+  {
+    name: "[MV] Crush - Love You With All My Heart(미안해 미워해 사랑해)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/mv-crush-love-you-with-all-my-heart-84581a.mp3",
+  },
+  {
+    name: "[MV] Kim Na Young(김나영) - From Bottom of My Heart(일기)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236326/luvify/mv-kim-na-young-from-bottom-of-my-heart-ffeb2d.mp3",
+  },
+  {
+    name: "[MV] YOON MI RAE(윤미래) _ You are my world(그대라는 세상) (The Legend of The Blue Sea(푸른 바다의 전설) OST Part.2)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236326/luvify/mv-yoon-mi-rae-you-are-my-world-the-legend-of-the-blue-sea-o-551274.mp3",
+  },
+  {
+    name: "[Vietsub] Năm mươi năm về sau (五十年以后) - Hải Lai A Mộc",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236326/luvify/vietsub-nam-muoi-nam-ve-sau-hai-lai-a-moc-da3352.mp3",
+  },
+  {
+    name: "Chờ Anh Nhé (feat. Hoàng Rob)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/cho-anh-nhe-feat-hoang-rob-acba10.mp3",
+  },
+  {
+    name: "Ellie Goulding - Love Me Like You Do (Lyrics)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/ellie-goulding-love-me-like-you-do-lyrics-0de6f2.mp3",
+  },
+  {
+    name: "EM ĐỒNG Ý (I DO) - ĐỨC PHÚC x 911 x KHẮC HƯNG  OFFICIAL MUSIC VIDEO  VALENTINE 2023",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/em-dong-y-i-do-duc-phuc-x-911-x-khac-hung-official-music-vid-89e4e8.mp3",
+  },
+  {
+    name: "I Will Go To You Like The First Snow - Ailee Lyrics [Han,Rom,Eng]",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/i-will-go-to-you-like-the-first-snow-ailee-lyrics-han-rom-en-387c2a.mp3",
+  },
+  {
+    name: "LỄ ĐƯỜNG của Hải Long & Salim  KAI ĐINH  Official MV",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236320/luvify/le-duong-cua-hai-long-salim-kai-dinh-official-mv-1f503f.mp3",
+  },
+  {
+    name: "Nothing's Gonna Change My Love For You - Music Travel Love ft. Bugoy Drilon",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236321/luvify/nothing-s-gonna-change-my-love-for-you-music-travel-love-ft-e0bc51.mp3",
+  },
+  {
+    name: "Pretty Boy Lyrics M2M (Lyrics)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236322/luvify/pretty-boy-lyrics-m2m-lyrics-6f3ff7.mp3",
+  },
+  {
+    name: "Proud of You  - Fiona Fung (Vietsub)  LEE Speak",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236322/luvify/proud-of-you-fiona-fung-vietsub-lee-speak-0f4e43.mp3",
+  },
+  {
+    name: "Shane Filan - Beautiful In White (Official Video)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236322/luvify/shane-filan-beautiful-in-white-official-video-cfa489.mp3",
+  },
+  {
+    name: "Shayne Ward - Until You (Audio)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236322/luvify/shayne-ward-until-you-audio-0d9a35.mp3",
+  },
+  {
+    name: "Taylor Swift - Enchanted (Taylor's Version) (Lyric Video)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236323/luvify/taylor-swift-enchanted-taylor-s-version-lyric-video-6bed6b.mp3",
+  },
+  {
+    name: "Taylor Swift - Love Story (Lyrics)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236324/luvify/taylor-swift-love-story-lyrics-e574f4.mp3",
+  },
+  {
+    name: "Only love",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236322/luvify/only-love-4d84c1.mp3",
+  },
+  {
+    name: "Vạn Vật Như Muốn Ta Bên Nhau - RIO  Lyrics Video",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/van-vat-nhu-muon-ta-ben-nhau-rio-lyrics-video-c7dda6.mp3",
+  },
+  {
+    name: "Vợ Yêu",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/vo-yeu-d0e3ae.mp3",
+  },
+  {
+    name: "Westlife - My Love (Lyrics)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/westlife-my-love-lyrics-77dc13.mp3",
+  },
+  {
+    name: "Zack Tabudlo - Give Me Your Forever (Lyric Video)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/zack-tabudlo-give-me-your-forever-lyric-video-3336ff.mp3",
+  },
+  {
+    name: "王灝兒 JW - Wish",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236373/luvify/jw-wish-2b67dd.mp3",
+  },
+  {
+    name: "Stephanie Poetri - I Love You 3000 (Official Music Video)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236324/luvify/stephanie-poetri-i-love-you-3000-official-music-video-384391.mp3",
+  },
+  {
+    name: "Ed Sheeran - Perfect (Official Music Video)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236318/luvify/ed-sheeran-perfect-official-music-video-c66acf.mp3",
+  },
+  {
+    name: "Alex Warren - Ordinary (Wedding Version) [Official Music Video]",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/alex-warren-ordinary-wedding-version-official-music-video-5ec4f8.mp3",
+  },
 ];
 
-function extractTrackTitle(path) {
-  if (!path) return "Chưa phát bài nào";
-
-  const fileName = decodeURIComponent(path.split("/").pop() || "");
-  return fileName
-    .replace(/\.[^/.]+$/, "")
+function cleanTrackTitle(name) {
+  return name
     .replace(/\s*[[(](official|lyric|lyrics|audio|vietsub|mv)[^\])]*[\])]/gi, "")
     .replace(/_+/g, " ")
     .replace(/\s+/g, " ")
@@ -1027,11 +1098,11 @@ function shuffleArray(array) {
 }
 
 function updateMusicUI() {
-  const currentTrack = shuffledPlaylist[currentTrackIndex] || "";
+  const currentTrack = shuffledPlaylist[currentTrackIndex];
 
   if (currentTrackNameEl) {
     currentTrackNameEl.textContent = currentTrack
-      ? extractTrackTitle(currentTrack)
+      ? cleanTrackTitle(currentTrack.name)
       : "Chưa phát bài nào";
   }
 
@@ -1062,8 +1133,8 @@ function loadCurrentTrack() {
   const currentTrack = shuffledPlaylist[currentTrackIndex];
   if (!currentTrack) return;
 
-  if (bgMusic.getAttribute("src") !== currentTrack) {
-    bgMusic.src = currentTrack;
+  if (bgMusic.getAttribute("src") !== currentTrack.src) {
+    bgMusic.src = currentTrack.src;
     bgMusic.load();
   }
 
