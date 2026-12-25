@@ -1764,6 +1764,43 @@ body[data-view="search"] .browse-link {
   min-width: 60px;
 }
 
+/* Chưa chọn bài: góc trái trống, các nút mờ như Spotify. */
+.is-empty .now {
+  visibility: hidden;
+}
+
+.playerbar .controls button:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.playerbar input:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.is-empty .playerbar .i-play {
+  display: none;
+}
+
+.is-empty .playerbar .i-pause {
+  display: block;
+}
+
+.side-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  height: 100%;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.side-empty .btn {
+  font-size: 0.9rem;
+}
+
 /* Nút phát ở thanh dưới màu trắng, như Spotify. */
 .playerbar .round-main {
   width: 36px;
@@ -2343,6 +2380,10 @@ body[data-view="search"] .browse-link {
     padding: 6px;
     border-radius: 8px;
     background: var(--wine);
+  }
+
+  .is-empty .playerbar {
+    display: none;
   }
 
   .now-open img {

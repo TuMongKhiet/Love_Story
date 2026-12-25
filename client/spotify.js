@@ -1285,7 +1285,7 @@
 
   function renderPanel() {
     const track = player.current;
-    if (!sidePanel.open || !track) return;
+    if (!sidePanel.open) return;
 
     all("[data-tab]").forEach((button) =>
       button.setAttribute(
@@ -1295,21 +1295,28 @@
     );
 
     const body = $("sideBody");
+    const queue = tracksOf(player.userQueue);
+    if (!track && !(queue.length && state.panelTab === "queue")) {
+      body.innerHTML = `
+        <div class="side-empty">
+          <p>Tìm bài để nghe</p>
+          <a class="btn btn-main" href="#/search">Tìm kiếm</a>
+        </div>`;
+      return;
+    }
     if (state.panelTab === "queue") {
-      const queue = tracksOf(player.userQueue);
       const upcoming = tracksOf(player.upcoming).slice(0, 50);
       body.innerHTML = `
-        <h3>Đang phát</h3>
-        <ol class="minis">${miniRow(track, "toggle", 0)}</ol>
+        ${track ? `<h3>Đang phát</h3><ol class="minis">${miniRow(track, "toggle", 0)}</ol>` : ""}
         ${
           queue.length
             ? `<div class="queue-head"><h3>Tiếp theo trong hàng đợi</h3><button type="button" class="btn" data-action="clear-queue">Xóa hết</button></div>
                <ol class="minis">${queue.map((item, i) => miniRow(item, "play-queued", i, true)).join("")}</ol>`
             : ""
         }
-        <h3>Tiếp theo từ: ${escapeHtml(player.context.name)}</h3>
+        ${track ? `<h3>Tiếp theo từ: ${escapeHtml(player.context.name)}</h3>` : ""}
         ${
-          upcoming.length
+          upcoming.length || !track
             ? `<ol class="minis">${upcoming.map((item, i) => miniRow(item, "play-upcoming", i)).join("")}</ol>`
             : `<p class="muted">Đây là bài cuối của danh sách.</p>`
         }`;
@@ -1366,6 +1373,11 @@
   function paintPlaying() {
     const { current, playing } = player;
     document.body.classList.toggle("is-playing", playing);
+    // Chưa chọn bài thì thanh phát trống và các nút mờ đi.
+    document.body.classList.toggle("is-empty", !current);
+    all(".playerbar .controls button, [data-progress]").forEach((control) => {
+      control.disabled = control.matches("input") ? !current : !player.ready;
+    });
 
     all("[data-track]").forEach((element) => {
       const { track } = element.dataset;
@@ -1418,7 +1430,8 @@
   let shownId = null;
   function onPlayerChange() {
     const { current, playing } = player;
-    if (current && current.id !== shownId) {
+    if (!current) onTime();
+    else if (current.id !== shownId) {
       shownId = current.id;
       $("nowCover").src = current.cover;
       $("nowTitle").textContent = current.title;
@@ -1435,16 +1448,19 @@
   }
 
   function onTime() {
-    const { time, duration } = player;
-    all('[data-time="now"]').forEach((el) => (el.textContent = formatTime(time)));
+    const { current, time, duration } = player;
+    const show = (seconds) => (current ? formatTime(seconds) : "-:--");
+    all('[data-time="now"]').forEach((el) => (el.textContent = show(time)));
     all('[data-time="total"]').forEach(
-      (el) => (el.textContent = formatTime(duration)),
+      (el) => (el.textContent = show(duration)),
     );
     all("[data-progress]").forEach((input) => {
       input.value = duration ? (time / duration) * 100 : 0;
       input.setAttribute(
         "aria-valuetext",
-        `${formatTime(time)} trên ${formatTime(duration)}`,
+        current
+          ? `${formatTime(time)} trên ${formatTime(duration)}`
+          : "Chưa chọn bài",
       );
       paintRange(input);
     });
