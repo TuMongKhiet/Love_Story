@@ -126,7 +126,7 @@
       "title": "Coward",
       "artist": "BUZZ",
       "duration": "4:42",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.Vrdgukiwr74eVdOuBVCnjgHaGj?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/buzz-coward.jpg"
     },
     {
       "id": "bùi-anh-tuấn-hẹn-một-mai",
@@ -174,7 +174,7 @@
       "title": "Everytime We Touch",
       "artist": "Cascada",
       "duration": "3:17",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.uRK6BkOxuL0qgvQlpeTR1gHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/cascada-everytime-we-touch.jpg"
     },
     {
       "id": "chanyeol,-punch-go-away-go-away",
@@ -230,7 +230,7 @@
       "title": "Nước Mắt Em Lau Bằng Tình Yêu Mới",
       "artist": "Da Lab, Tóc Tiên",
       "duration": "5:45",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.hGy1Me7aS_VphEZGChJbZgHaD4?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/da-lab-nuoc-mat-em-lau-bang-tinh-yeu-moi.jpg"
     },
     {
       "id": "unknown-artist-davichi,-t-ara-우리-사랑했잖아",
@@ -246,7 +246,7 @@
       "title": "This Love",
       "artist": "Davichi",
       "duration": "3:45",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.2IlQmCrTu2Ky9sqtRqegdAHaE7?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/davichi-this-love.jpg"
     },
     {
       "id": "unknown-artist-deutschland-sucht-den-superstar-cry-on-my-shoulder",
@@ -262,7 +262,7 @@
       "title": "Rung Động",
       "artist": "Dương Edward, Vũ Khắc Anh",
       "duration": "5:40",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.VWnhLeejLYKT7r8n254GOQHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/duong-edward-rung-dong.jpg"
     },
     {
       "id": "unknown-artist-eddy-kim-긴-밤이-오면",
@@ -278,7 +278,7 @@
       "title": "I'll Always Be Yours",
       "artist": "Edwin Siu",
       "duration": "3:28",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.243nawCDmMUKuNUHYLMaWAAAAA?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/edwin-siu-ill-always-be-yours.jpg"
     },
     {
       "id": "unknown-artist-edwin-siu-围墙-(劇集仁心解碼ii主...",
@@ -494,7 +494,7 @@
       "title": "Emergency Room (2021)",
       "artist": "Hwang In Wook",
       "duration": "4:08",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.GXkp6MranD4KEGNQjczIlgHaHb?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/hwang-in-wook-emergency-room-2021.jpg"
     },
     {
       "id": "unknown-artist-hà-anh-tuấn-tháng-mấy-em-nhớ-anh",
@@ -606,7 +606,7 @@
       "title": "Way Home",
       "artist": "Kim Soo Hyun",
       "duration": "3:40",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.lmwfuWr0dnUj6QgbIFx6ZQHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/kim-soo-hyun-way-home.jpg"
     },
     {
       "id": "unknown-artist-lana-del-rey-say-yes-to-heaven",
@@ -694,7 +694,7 @@
       "title": "Đừng Yêu Bằng Lời Hứa",
       "artist": "Luke D",
       "duration": "4:14",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.pCJMZZJ9qzlU5-XwRaUBVgAAAA?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/luke-d-dung-yeu-bang-loi-hua.jpg"
     },
     {
       "id": "unknown-artist-lyn-my-destiny",
@@ -750,7 +750,7 @@
       "title": "Giá Như Cô Ấy Chưa Xuất Hiện",
       "artist": "Miu Lê",
       "duration": "4:20",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.w6gpdTwc-0QS7fqt31q4OwHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/miu-le-gia-nhu-co-ay-chua-xuat-hien.jpg"
     },
     {
       "id": "unknown-artist-na-không-bằng",
@@ -774,7 +774,7 @@
       "title": "Người Em Từng Yêu",
       "artist": "Ngân Ngân",
       "duration": "3:53",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.MOXwc0MR8Xx8wZAUe72k8QHaD4?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/ngan-ngan-nguoi-em-tung-yeu.jpg"
     },
     {
       "id": "unknown-artist-ngô-anh-đạt-cô-ấy-nói",
@@ -854,7 +854,7 @@
       "title": "That Girl",
       "artist": "Olly Murs",
       "duration": "3:00",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.DKL61hcg3Ub8mkKjtwRZxQHaEK?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/olly-murs-that-girl.jpg"
     },
     {
       "id": "unknown-artist-only-c,-lou-hoàng-nào-cá-vàng",
@@ -862,7 +862,7 @@
       "title": "Não Cá Vàng",
       "artist": "Only C, Lou Hoàng",
       "duration": "4:36",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.N0RoDh1_HAM9L4jbA9xgDAHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/only-c-nao-ca-vang.jpg"
     },
     {
       "id": "unknown-artist-orange,-sivan-chúng-ta-còn-ở-đó-không",
@@ -878,7 +878,7 @@
       "title": "Tự Sự",
       "artist": "Orange, Thuận Nguyễn",
       "duration": "4:21",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.K90ocUTY74z7ZtCSG91z2gHaEK?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/orange-tu-su.jpg"
     },
     {
       "id": "unknown-artist-orange-gặp-lại-năm-ta-60",
@@ -894,7 +894,7 @@
       "title": "Trò Đùa",
       "artist": "Quang Đăng Trần",
       "duration": "4:08",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.stge-uq6E9pJlplc9n2zRwHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/quang-dang-tran-tro-dua.jpg"
     },
     {
       "id": "unknown-artist-raymond-lam-如果時間來到",
@@ -926,7 +926,7 @@
       "title": "直到你不找我",
       "artist": "Raymond Lam",
       "duration": "4:11",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.ygPBOr_ckgAKjKlKxcbCUgHaEK?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/raymond-lam-until-you-stop-looking.jpg"
     },
     {
       "id": "unknown-artist-reddy,-oriinn-dẫu-có-lỗi-lầm",
@@ -958,7 +958,7 @@
       "title": "Đừng Xem Ai Đó Là Cả Thế Giới",
       "artist": "Reddy",
       "duration": "4:16",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.x4hAz2oDlbCtJbCr4A_gDAHaD4?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/reddy-dung-xem-ai-do-la-ca-the-gioi.jpg"
     },
     {
       "id": "unknown-artist-ren-ran-爱过的人",
@@ -1030,7 +1030,7 @@
       "title": "Có Đôi Điều",
       "artist": "Shiki",
       "duration": "2:53",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.aGHAPOViY_EHI2MmVte6tgHaD4?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/shiki-co-doi-dieu.jpg"
     },
     {
       "id": "unknown-artist-soobin-xin-đừng-lặng-im",
@@ -1102,7 +1102,7 @@
       "title": "낮과 밤 (LOVE ALL)",
       "artist": "T-ARA, Shannon, 건지",
       "duration": "3:26",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.UiCwt1_939TUv5Nl4EfSKgHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/t-ara-love-all.jpg"
     },
     {
       "id": "unknown-artist-t-ara,-초신성-ttl-(time-to-love)",
@@ -1134,7 +1134,7 @@
       "title": "Holiday",
       "artist": "T-ARA",
       "duration": "3:55",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.gKYr5RkpLa02HZTDCXH3aAHaEK?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/t-ara-holiday.jpg"
     },
     {
       "id": "unknown-artist-t-ara-느낌-아니까",
@@ -1142,7 +1142,7 @@
       "title": "느낌 아니까",
       "artist": "T-ARA",
       "duration": "3:24",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.pUXkuQMFeKY4LPA6C55CnwHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/t-ara-again.jpg"
     },
     {
       "id": "unknown-artist-t-ara-떠나지마",
@@ -1158,7 +1158,7 @@
       "title": "숨바꼭질",
       "artist": "T-ARA",
       "duration": "3:47",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.efIYe0dW8qhzQ2h0UdO-hAHaEK?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/t-ara-winter.jpg"
     },
     {
       "id": "unknown-artist-t-team,-dt-tập-rap-muốn-nói-với-em",
@@ -1206,7 +1206,7 @@
       "title": "Muốn Khóc Thật To",
       "artist": "Trúc Nhân",
       "duration": "4:00",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.xe5mg9ezIGPPexKhzlIVcwAAAA?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/truc-nhan-muon-khoc-that-to.jpg"
     },
     {
       "id": "unknown-artist-tăng-phúc,-nguyễn-đình-vũ,-yuno-bigboi-kỳ-vọng-sai-lầm",
@@ -1423,7 +1423,7 @@
       "title": "善后",
       "artist": "马师傅",
       "duration": "4:15",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.XPcvMy1y2kCM8TwVlk0K6AHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/ma-shi-fu-shan-hou.jpg"
     },
     {
       "id": "unknown-artist-黃宗澤-盡快愛-(劇集隔離七日情...",
@@ -1431,7 +1431,7 @@
       "title": "盡快愛 - (劇集《隔離七日情》...",
       "artist": "黃宗澤",
       "duration": "3:14",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.37Cl8b6Uk6i4N4I5K_K0igHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/bosco-wong-quarantine.jpg"
     },
     {
       "id": "unknown-artist-fred-cheng-無畏的肩膀",
@@ -1471,7 +1471,7 @@
       "title": "遙不可及",
       "artist": "Hubert wu",
       "duration": "3:45",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.ssJDEAsR20qEFtvdx_VY_QHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/hubert-wu-out-of-reach.jpg"
     },
     {
       "id": "unknown-artist-joey-yung-連續劇",
@@ -1495,7 +1495,7 @@
       "title": "離場沒有理由",
       "artist": "Kwan Gor",
       "duration": "4:27",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.darfo4Jy0ct-AeNA7YvdYQHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/kwan-gor-leaving.jpg"
     },
     {
       "id": "unknown-artist-raymond-lam-愛不疚",
@@ -1551,7 +1551,7 @@
       "title": "圍城 - (劇集 城寨英雄 主題曲)",
       "artist": "Ruco Chan",
       "duration": "3:04",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.ElVeuhbFC0eLRcOSDFiIBgHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/ruco-chan-besieged-city.jpg"
     },
     {
       "id": "unknown-artist-圍牆-劇集-仁心解碼-ii-主-edwin-siu",
@@ -1567,7 +1567,7 @@
       "title": "Đếm Ngày Xa Em",
       "artist": "Only C ft. Lou Hoàng",
       "duration": "4:23",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.lkSU7uYbRwXtSMzgppLa-wHaFj?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/only-c-ft-lou-hoang-dem-ngay-xa-em.jpg"
     },
     {
       "id": "Ta Là Của Nhau - Đông Nhi, Ông Cao Thắng",
@@ -1575,7 +1575,7 @@
       "title": "Ta Là Của Nhau",
       "artist": "Đông Nhi, Ông Cao Thắng",
       "duration": "2:59",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.QtCNQqz4omsYeMX_vpS1DgHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/dong-nhi-ta-la-cua-nhau.jpg"
     },
     {
       "id": "unknown-artist-adele-set-fire-to-the-rain",
@@ -1775,7 +1775,7 @@
       "title": "Cơn mưa ngang qua",
       "artist": "Sơn Tùng M-TP-",
       "duration": "3:54",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.RUakOMl0p9QeBM8Qp8-o8wAAAA?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/son-tung-m-tp-con-mua-ngang-qua.jpg"
     },
     {
       "id": "unknown-artist-sơn-tùng-m-tp-âm-thầm-bên-em",
@@ -1799,7 +1799,7 @@
       "title": "Anh nhớ ra (solo version)",
       "artist": "Vũ",
       "duration": "3:31",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.7oS4RFW48KM299uTd41R-AHaHa?pid=Api&h=220&P=0"
+      "cover": "./assets/images/covers/vu-anh-nho-ra-solo-version.jpg"
     },
     {
       "id": "unknown-artist-告五人-愛人錯過",
