@@ -58,11 +58,15 @@ function getMilestones(today, startDay, birthdays, events) {
     items.push({ label: `Sinh nhật ${name}, ${next.count} tuổi`, day: next.day });
   });
 
+  const monthDay = (day) => dayParts(day).slice(1).join("/");
+  const coveredDates = new Set(
+    [startDay, ...birthdays.map((birthday) => birthday.day)].map(monthDay),
+  );
+
   events.forEach(({ label, day }) => {
+    // Mốc trùng ngày yêu nhau hoặc ngày sinh đã có dòng riêng ở trên.
+    if (coveredDates.has(monthDay(day))) return;
     const next = nextYearly(day, today);
-    const isStartDate =
-      dayParts(day).slice(1).join() === [startMonth, startDate].join();
-    if (isStartDate) return;
     items.push({
       label: next.count ? `${next.count} năm: ${label}` : label,
       day: next.day,
