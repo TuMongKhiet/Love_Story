@@ -8,6 +8,25 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
   };
 
+  // Nút tạm dừng cho hiệu ứng tự chạy lâu hơn 5 giây.
+  function pauseButton(labels, onChange) {
+    const button = document.createElement("button");
+    let paused = false;
+    const render = () => {
+      button.innerHTML = paused ? ICONS.play : ICONS.pause;
+      button.setAttribute("aria-label", paused ? labels.play : labels.pause);
+    };
+    button.type = "button";
+    button.className = "fx-toggle";
+    button.addEventListener("click", () => {
+      paused = !paused;
+      render();
+      onChange(paused);
+    });
+    render();
+    return button;
+  }
+
   function marquee(root) {
     const speed = Number(root.dataset.speed) || 60;
     const view = document.createElement("div");
@@ -20,18 +39,10 @@
     track.append(group);
     view.append(track);
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "fx-marquee-toggle";
-    const setPaused = (paused) => {
-      root.classList.toggle("is-paused", paused);
-      toggle.innerHTML = paused ? ICONS.play : ICONS.pause;
-      toggle.setAttribute("aria-label", paused ? "Chạy chữ" : "Dừng chữ chạy");
-    };
-    toggle.addEventListener("click", () =>
-      setPaused(!root.classList.contains("is-paused")),
+    const toggle = pauseButton(
+      { play: "Chạy chữ", pause: "Dừng chữ chạy" },
+      (paused) => root.classList.toggle("is-paused", paused),
     );
-    setPaused(false);
 
     root.classList.add("fx-marquee");
     root.append(view, toggle);
@@ -88,6 +99,15 @@
     canvas.setAttribute("aria-hidden", "true");
     root.classList.add("fx-petals");
     root.prepend(canvas);
+    root.append(
+      pauseButton(
+        { play: "Cho cánh hoa rơi", pause: "Dừng cánh hoa rơi" },
+        (value) => {
+          paused = value;
+          update();
+        },
+      ),
+    );
 
     const ctx = canvas.getContext("2d");
     const css = getComputedStyle(root);
@@ -101,6 +121,7 @@
     let frame = 0;
     let last = 0;
     let visible = false;
+    let paused = false;
 
     const items = Array.from({ length: count }, (_, i) => ({
       x: Math.random(),
@@ -143,7 +164,7 @@
     const update = () => {
       cancelAnimationFrame(frame);
       last = 0;
-      if (visible && width && height && !reduced.matches) {
+      if (visible && !paused && width && height && !reduced.matches) {
         frame = requestAnimationFrame(draw);
       }
     };

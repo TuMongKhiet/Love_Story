@@ -148,9 +148,21 @@
     }
   }
 
+  let toastTimer = null;
+
+  // Mở lại để thông báo luôn nằm trên hộp thoại đang mở.
+  function notify(text) {
+    const toast = document.getElementById("toast");
+    clearTimeout(toastTimer);
+    toast.textContent = text;
+    if (toast.matches(":popover-open")) toast.hidePopover();
+    toast.showPopover();
+    toastTimer = setTimeout(() => toast.hidePopover(), 5000);
+  }
+
   function requireEditorAction() {
     if (isEditor()) return true;
-    alert(
+    notify(
       "Hãy đăng nhập để tạo hoặc sửa playlist.",
     );
     return false;
@@ -187,7 +199,7 @@
         message = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
       }
 
-      if (options.method) alert(message);
+      if (options.method) notify(message);
       throw new Error(message);
     }
 
@@ -326,7 +338,7 @@
         );
       return canvas.toDataURL("image/jpeg", 0.85);
     } catch {
-      alert("Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.");
+      notify("Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.");
       return "";
     } finally {
       URL.revokeObjectURL(url);
@@ -373,14 +385,14 @@
     try {
       if (forcePlay || audio.paused) {
         await audio.play();
-        playBtn?.classList.add("is-playing");
+        setPlayingUI(true);
       } else {
         audio.pause();
-        playBtn?.classList.remove("is-playing");
+        setPlayingUI(false);
       }
     } catch (e) {
       console.error(e);
-      alert("Không thể phát nhạc. Hãy kiểm tra file mp3 và music.json.");
+      notify("Không thể phát nhạc. Hãy kiểm tra file mp3 và music.json.");
     }
   }
 
@@ -475,6 +487,10 @@
     }
 
     favoritePlaylistBtn?.classList.toggle("is-favorite", !!playlist.favorite);
+    favoritePlaylistBtn?.setAttribute(
+      "aria-pressed",
+      String(!!playlist.favorite),
+    );
 
     if (playlistHeroCover) {
       playlistHeroCover.style.backgroundImage = playlist.coverImage
@@ -503,15 +519,15 @@
 
       row.innerHTML = `
         <span>${index + 1}</span>
-        <span class="track-main">
-          <img src="${escapeHtml(song.cover || DEFAULT_COVER)}" loading="lazy" alt="${escapeHtml(song.title)}">
+        <button type="button" class="track-main" aria-label="Phát ${escapeHtml(song.title)}, ${escapeHtml(song.artist)}">
+          <img src="${escapeHtml(song.cover || DEFAULT_COVER)}" width="48" height="48" loading="lazy" alt="">
           <span>
             <b>${escapeHtml(song.title)}</b>
             <small>${escapeHtml(song.artist)}</small>
           </span>
-        </span>
+        </button>
         <span class="track-time">${escapeHtml(song.duration || "--:--")}</span>
-        <button class="row-btn editor-only">Bỏ</button>
+        <button type="button" class="row-btn editor-only">Bỏ</button>
       `;
 
       row.querySelector(".track-main")?.addEventListener("click", () => {
@@ -574,14 +590,14 @@
       row.dataset.trackId = track.id;
 
       row.innerHTML = `
-        <div><img src="${escapeHtml(track.cover || DEFAULT_COVER)}" loading="lazy" alt="${escapeHtml(track.title)}"></div>
-        <div class="finder-row__main">
+        <div><img src="${escapeHtml(track.cover || DEFAULT_COVER)}" width="48" height="48" loading="lazy" alt=""></div>
+        <button type="button" class="finder-row__main" aria-label="Phát ${escapeHtml(track.title)}, ${escapeHtml(track.artist)}">
           <strong title="${escapeHtml(track.title)}">${escapeHtml(track.title)}</strong>
           <small>${escapeHtml(track.artist)}</small>
-        </div>
+        </button>
         <div class="finder-row__meta" title="${escapeHtml(playlistLabel)}">${escapeHtml(playlistLabel)}</div>
         <div>${escapeHtml(track.duration || "--:--")}</div>
-        <button class="row-btn editor-only ${buttonDisabled ? "disabled-ui" : ""}">
+        <button type="button" class="row-btn editor-only ${buttonDisabled ? "disabled-ui" : ""}">
           ${buttonText}
         </button>
       `;
@@ -590,13 +606,13 @@
         if (!requireEditorAction()) return;
 
         if (!playlist) {
-          alert("Hãy tạo một playlist trước.");
+          notify("Hãy tạo một playlist trước.");
           return;
         }
 
         if (ownerPlaylist) {
           if (alreadyInAnotherPlaylist) {
-            alert(`Bài này đã có trong playlist "${ownerPlaylist.name}".`);
+            notify(`Bài này đã có trong playlist "${ownerPlaylist.name}".`);
           }
           return;
         }
@@ -647,8 +663,15 @@
     );
 
     items.forEach((item, index) => {
-      item.classList.toggle("is-active", index === state.activeSuggestIndex);
+      const isActive = index === state.activeSuggestIndex;
+      item.classList.toggle("is-active", isActive);
+      item.setAttribute("aria-selected", String(isActive));
+      if (isActive) item.scrollIntoView({ block: "nearest" });
     });
+    globalTrackSearchInput?.setAttribute(
+      "aria-activedescendant",
+      items[state.activeSuggestIndex]?.id || "",
+    );
   }
 
   function applySuggestionSelection(trackId) {
@@ -668,6 +691,8 @@
 
     state.currentSuggestions = items;
     state.activeSuggestIndex = -1;
+    globalTrackSearchInput?.setAttribute("aria-expanded", "true");
+    globalTrackSearchInput?.setAttribute("aria-activedescendant", "");
 
     if (!items.length) {
       searchSuggest.innerHTML =
@@ -679,8 +704,8 @@
     searchSuggest.innerHTML = items
       .map(
         (track, index) => `
-          <div class="search-suggest__item" data-track-id="${escapeHtml(track.id)}" data-index="${index}">
-            <img class="search-suggest__cover" src="${escapeHtml(track.cover || DEFAULT_COVER)}" alt="${escapeHtml(track.title)}">
+          <div class="search-suggest__item" role="option" aria-selected="false" id="suggest-${index}" data-track-id="${escapeHtml(track.id)}" data-index="${index}">
+            <img class="search-suggest__cover" src="${escapeHtml(track.cover || DEFAULT_COVER)}" width="44" height="44" alt="">
             <div>
               <div class="search-suggest__title">${escapeHtml(track.title)}</div>
               <div class="search-suggest__meta">${escapeHtml(track.artist)}</div>
@@ -707,6 +732,8 @@
   function hideSearchSuggest() {
     if (!searchSuggest) return;
     searchSuggest.classList.add("hidden");
+    globalTrackSearchInput?.setAttribute("aria-expanded", "false");
+    globalTrackSearchInput?.setAttribute("aria-activedescendant", "");
     state.activeSuggestIndex = -1;
   }
 
@@ -820,11 +847,11 @@
     if (modalDescriptionInput)
       modalDescriptionInput.value = p.description || "";
     renderModalPreview();
-    editModal?.classList.remove("hidden");
+    editModal?.showModal();
   }
 
   function closeModal() {
-    editModal?.classList.add("hidden");
+    editModal?.close();
   }
 
   function renderModalPreview() {
@@ -865,14 +892,21 @@
   function openLoginModal() {
     if (loginUsername) loginUsername.value = state.user?.username || "";
     if (loginPassword) loginPassword.value = "";
-    loginModal?.classList.remove("hidden");
+    document.getElementById("loginError").textContent = "";
+    loginModal?.showModal();
   }
 
   function closeLoginModal() {
-    loginModal?.classList.add("hidden");
+    loginModal?.close();
   }
 
   async function submitLogin() {
+    const loginError = document.getElementById("loginError");
+    const submitButton = document.getElementById("submitLoginBtn");
+    loginError.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "Đang đăng nhập…";
+
     try {
       const res = await fetch(`${BASE_URL}/api/auth/login`, {
         method: "POST",
@@ -891,7 +925,13 @@
       applyPermissions();
       closeLoginModal();
     } catch (e) {
-      alert(e.message || "Đăng nhập thất bại.");
+      loginError.textContent =
+        e instanceof TypeError
+          ? "Không kết nối được với máy chủ. Hãy kiểm tra mạng rồi thử lại."
+          : e.message;
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Đăng nhập";
     }
   }
 
@@ -914,6 +954,13 @@
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function setPlayingUI(isPlaying) {
+    playBtn?.classList.toggle("is-playing", isPlaying);
+    playBtn?.setAttribute("aria-label", isPlaying ? "Tạm dừng" : "Phát nhạc");
+    // Nền phía sau playlist chỉ chuyển động khi nhạc đang phát.
+    document.body.classList.toggle("is-music-playing", isPlaying);
   }
 
   function updateProgressUI() {
@@ -943,7 +990,7 @@
     });
 
     playlistHeroTitle?.addEventListener("click", () => {
-      if (requireEditorAction()) openModal();
+      if (isEditor()) openModal();
     });
 
     changeImageBtn?.addEventListener("click", () => {
@@ -1018,9 +1065,10 @@
     filterButtons.forEach((button) =>
       button.addEventListener("click", () => {
         state.currentFilter = button.dataset.filter;
-        filterButtons.forEach((item) =>
-          item.classList.toggle("is-active", item === button),
-        );
+        filterButtons.forEach((item) => {
+          item.classList.toggle("is-active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
         renderPlaylistList();
       }),
     );
@@ -1092,11 +1140,11 @@
     });
 
     audio.addEventListener("pause", () => {
-      playBtn?.classList.remove("is-playing");
+      setPlayingUI(false);
     });
 
     audio.addEventListener("play", () => {
-      playBtn?.classList.add("is-playing");
+      setPlayingUI(true);
     });
 
     backBtn?.addEventListener("click", () => {

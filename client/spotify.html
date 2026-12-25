@@ -2,8 +2,9 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Luvify, nhạc của Nhật & Bình</title>
+    <meta name="description" content="Nghe nhạc của Nhật và Bình." />
     <meta name="theme-color" content="#21131a" />
     <link rel="icon" type="image/svg+xml" href="./assets/images/cover.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,22 +13,39 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./assets/vendor/lenis.css" />
+    <link rel="stylesheet" href="./effects.css" />
     <link rel="stylesheet" href="./spotify.css" />
+    <script src="./assets/vendor/gsap.min.js" defer></script>
+    <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./assets/vendor/lenis.min.js" defer></script>
+    <script src="./effects.js" defer></script>
+    <script src="./motion.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Bỏ qua tới danh sách nhạc</a>
     <header class="topbar">
       <button id="backBtn" class="btn btn-quiet" type="button">Quay lại</button>
-      <a class="brand" href="./index.html">Luvify</a>
+      <a class="brand" href="./index.html" translate="no">Luvify</a>
 
       <div class="search-box">
         <input
           id="globalTrackSearchInput"
           type="search"
           aria-label="Tìm bài hát hoặc nghệ sĩ"
-          placeholder="Tìm bài hát, nghệ sĩ"
+          placeholder="Tìm bài hát, nghệ sĩ…"
           autocomplete="off"
+          role="combobox"
+          aria-expanded="false"
+          aria-autocomplete="list"
+          aria-controls="searchSuggest"
         />
-        <div id="searchSuggest" class="search-suggest hidden"></div>
+        <div
+          id="searchSuggest"
+          class="search-suggest hidden"
+          role="listbox"
+          aria-label="Gợi ý bài hát"
+        ></div>
       </div>
 
       <div class="topbar-user">
@@ -53,10 +71,10 @@
         </div>
 
         <div class="library-filters">
-          <button class="chip is-active" data-filter="all" type="button">
+          <button class="chip is-active" aria-pressed="true" data-filter="all" type="button">
             Tất cả
           </button>
-          <button class="chip" data-filter="favorites" type="button">
+          <button class="chip" aria-pressed="false" data-filter="favorites" type="button">
             Yêu thích
           </button>
         </div>
@@ -65,15 +83,15 @@
           id="playlistSearchInput"
           type="search"
           aria-label="Tìm playlist"
-          placeholder="Tìm playlist"
+          placeholder="Tìm playlist…"
           autocomplete="off"
         />
 
         <div id="playlistList" class="playlist-list"></div>
       </aside>
 
-      <main>
-        <section class="playlist-hero">
+      <main id="main" tabindex="-1">
+        <section class="playlist-hero fx-aurora">
           <div id="playlistHeroCover" class="playlist-cover">♪</div>
           <div class="playlist-hero-text">
             <h1 id="playlistHeroTitle">Kho nhạc</h1>
@@ -85,8 +103,9 @@
                 class="round round-main"
                 type="button"
                 aria-label="Phát playlist"
+                data-fx="magnetic ripple"
               >
-                <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
               </button>
               <button
                 id="favoritePlaylistBtn"
@@ -127,7 +146,7 @@
               id="finderInput"
               type="search"
               aria-label="Lọc theo tên bài hoặc ca sĩ"
-              placeholder="Lọc theo tên bài hoặc ca sĩ"
+              placeholder="Lọc theo tên bài hoặc ca sĩ…"
               autocomplete="off"
             />
             <button id="clearFinderBtn" class="btn btn-quiet" type="button">
@@ -142,7 +161,7 @@
 
     <footer class="playerbar">
       <div class="player-song">
-        <img id="miniCover" src="./assets/images/cover.svg" alt="" />
+        <img id="miniCover" src="./assets/images/cover.svg" alt="" width="56" height="56" />
         <div>
           <strong id="miniTitle">Chưa chọn bài</strong>
           <span id="miniArtist"></span>
@@ -151,21 +170,22 @@
 
       <div class="player-controls">
         <button id="prevBtn" class="round" type="button" aria-label="Bài trước">
-          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
         </button>
         <button
           id="playBtn"
           class="round round-main"
           type="button"
-          aria-label="Phát hoặc tạm dừng"
+          aria-label="Phát nhạc"
+          data-fx="ripple"
         >
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
-          <svg class="i-pause" viewBox="0 0 24 24">
+          <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+          <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
           </svg>
         </button>
         <button id="nextBtn" class="round" type="button" aria-label="Bài tiếp theo">
-          <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
         </button>
       </div>
 
@@ -205,41 +225,52 @@
       <audio id="audioPlayer" preload="metadata"></audio>
     </footer>
 
-    <div id="editModal" class="modal hidden">
+    <dialog id="editModal" class="modal" aria-labelledby="editModalTitle">
       <div class="modal-overlay" data-close-modal></div>
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Sửa playlist">
-        <h2>Sửa playlist</h2>
+      <div class="modal-card">
+        <h2 id="editModalTitle">Sửa playlist</h2>
         <label class="modal-cover">
           <input id="modalImageInput" type="file" accept="image/*" hidden />
           <span id="modalCoverPreview" class="playlist-cover">♪</span>
           <span>Bấm để đổi ảnh bìa</span>
         </label>
         <label for="modalNameInput">Tên</label>
-        <input id="modalNameInput" />
+        <input id="modalNameInput" name="playlistName" autocomplete="off" />
         <label for="modalDescriptionInput">Mô tả</label>
-        <textarea id="modalDescriptionInput" rows="3"></textarea>
+        <textarea id="modalDescriptionInput" name="playlistDescription" rows="3"></textarea>
         <div class="modal-actions">
           <button id="saveModalBtn" class="btn btn-main" type="button">Lưu</button>
           <button class="btn btn-quiet" data-close-modal type="button">Hủy</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
-    <div id="loginModal" class="modal hidden">
+    <dialog id="loginModal" class="modal" aria-labelledby="loginTitle">
       <div class="modal-overlay" data-close-login></div>
       <form
         class="modal-card"
         id="loginForm"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Đăng nhập"
       >
-        <h2>Đăng nhập</h2>
+        <h2 id="loginTitle">Đăng nhập</h2>
         <p>Dùng cùng tài khoản với trang chính.</p>
         <label for="loginUsername">Tài khoản</label>
-        <input id="loginUsername" autocomplete="username" />
+        <input
+          id="loginUsername"
+          name="username"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
         <label for="loginPassword">Mật khẩu</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" />
+        <input
+          id="loginPassword"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <p class="form-error" id="loginError" role="alert"></p>
         <div class="modal-actions">
           <button id="submitLoginBtn" class="btn btn-main" type="submit">
             Đăng nhập
@@ -247,7 +278,9 @@
           <button class="btn btn-quiet" data-close-login type="button">Hủy</button>
         </div>
       </form>
-    </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" popover="manual"></div>
 
     <script src="./spotify.js"></script>
   </body>

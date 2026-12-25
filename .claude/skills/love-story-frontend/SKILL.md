@@ -27,34 +27,23 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 - Tiêu đề Yeseva One, nội dung Be Vietnam Pro. Font thay thế phải có đủ dấu tiếng Việt.
 - Khách chỉ xem và nghe nhạc. Phần tử chỉ dành cho người sửa phải giữ class `editor-only`.
 
-## Nạp thư viện chuyển động
+## Thư viện chuyển động
 
-Chỉ thêm khi trang thật sự dùng. Đặt trong `<head>`, trước `app.js`, và giữ `defer`:
+Cả hai trang đã nạp sẵn GSAP 3.15.1, ScrollTrigger và Lenis 1.3.32 từ `client/assets/vendor/`, rồi tới `effects.js` và `motion.js`. Không thêm lại từ CDN. Cần plugin GSAP khác thì chép file `dist/*.min.js` cùng phiên bản từ gói npm `gsap` vào thư mục đó.
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css" integrity="sha384-kbvAmC9zTF/bItyokOLFBOFcefR5Q+Yk7b4uBaKl8HeG7r9tG+VK7QAvB5vdv1Pw" crossorigin="anonymous" />
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
-```
+`motion.js` là nơi duy nhất khởi tạo Lenis và ScrollTrigger. Mã khác dùng qua `window.LoveMotion`:
 
-Mã `integrity` được tính từ gói npm cùng phiên bản. Đổi phiên bản thì phải tính lại, và luôn mở trang để chắc rằng trình duyệt không chặn file.
+- `LoveMotion.lenis`: cuộn tới phần tử bằng `scrollToElement()` trong `app.js`. Gọi `lenis.resize()` trước nếu vừa mở thêm nội dung.
+- `LoveMotion.slide(image, direction, swap)`: đổi ảnh kiểu kéo cuộn phim.
+- `LoveMotion.timeline(list)`: vẽ đường nối dòng thời gian, gọi lại sau mỗi lần render.
 
-Khởi tạo:
+Luôn kiểm tra `window.LoveMotion` trước khi gọi, vì thư viện có thể không tải được. Hộp thoại phải là `<dialog>` để Lenis tự khóa cuộn trang phía sau.
 
-```js
-if (window.Lenis && window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
-  lenis.on("scroll", ScrollTrigger.update);
-}
-```
-
-- Lenis giữ `scroll-padding-top: 84px` của thanh điều hướng. Khi bật Lenis, bỏ `scroll-behavior: smooth` trong `styles.css` để hai cơ chế không chồng nhau.
+- Lenis giữ `scroll-padding-top: 84px` của thanh điều hướng. `styles.css` tắt `scroll-behavior: smooth` khi Lenis chạy để hai cơ chế không chồng nhau.
 - `allowNestedScroll` cần cho hộp thoại album và danh sách nhạc.
-- Trang phải dùng được bình thường khi CDN lỗi: không ẩn nội dung bằng CSS rồi chờ JS hiện ra.
+- Trang phải dùng được bình thường khi thư viện không tải được: không ẩn nội dung bằng CSS rồi chờ JS hiện ra.
 - Bọc animation GSAP trong `gsap.matchMedia()` với `(prefers-reduced-motion: no-preference)`.
+- Ảnh có thuộc tính `width`, `height` phải có `height: auto` hoặc chiều cao đặt trong CSS, nếu không sẽ bị kéo dài.
 - Chỉ một khoảnh khắc chuyển động nổi bật mỗi trang. Đừng cho mọi phần cùng trượt lên.
 
 ## Trước khi phát hành

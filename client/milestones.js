@@ -110,7 +110,7 @@ function renderMilestones() {
       .join("/");
 
   $("upcomingList").innerHTML = `
-    <div class="upcoming-next">
+    <div class="upcoming-next" data-fx="petals" data-count="18">
       <b>${remaining(next)}</b>
       <strong>${escapeHtml(next.label)}</strong>
       <span>${dateText(next)}</span>
@@ -129,6 +129,7 @@ function renderMilestones() {
         .join("")}
     </ul>
   `;
+  window.LoveFX?.init($("upcomingList"));
 }
 
 // Trang mở qua nửa đêm thì tính lại.
