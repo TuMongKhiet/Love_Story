@@ -250,11 +250,17 @@
   }
 
   async function loadPlaylists() {
+    if (!state.playlists.length) {
+      state.playlistStatus = "loading";
+      renderPlaylistList();
+    }
     try {
       const data = await api("/api/playlists");
+      state.playlistStatus = "ready";
       state.playlists = Array.isArray(data?.playlists) ? data.playlists : [];
     } catch (error) {
       console.warn("Playlist API unavailable:", error);
+      state.playlistStatus = "error";
       state.playlists = [];
     }
 
@@ -425,8 +431,19 @@
     const items = filteredPlaylists();
 
     if (!items.length) {
-      playlistList.innerHTML =
-        '<div class="empty-state">Chưa có playlist nào.</div>';
+      const text = {
+        loading: "Đang tải playlist… Bạn vẫn nghe được mọi bài hát.",
+        error: "Chưa tải được playlist. Bạn vẫn nghe được mọi bài hát.",
+      }[state.playlistStatus];
+      playlistList.innerHTML = `<div class="empty-state" role="status">${text || "Chưa có playlist nào."}</div>`;
+      if (state.playlistStatus === "error") {
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn btn-quiet";
+        retry.textContent = "Thử lại";
+        retry.addEventListener("click", loadPlaylists);
+        playlistList.append(retry);
+      }
       return;
     }
 
@@ -898,7 +915,13 @@
 
   function closeLoginModal() {
     loginModal?.close();
+    document.getElementById("loginForm").reset();
+    loginPassword.type = "password";
   }
+
+  document.getElementById("showPassword").addEventListener("change", (event) => {
+    loginPassword.type = event.target.checked ? "text" : "password";
+  });
 
   async function submitLogin() {
     const loginError = document.getElementById("loginError");
@@ -913,12 +936,15 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           username: loginUsername?.value.trim(),
-          password: loginPassword?.value,
+          password: loginPassword?.value.trim(),
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || "Đăng nhập thất bại.");
+      if (!res.ok) {
+        const hint = res.status === 401 ? " Lưu ý chữ hoa và chữ thường." : "";
+        throw new Error((data.message || "Đăng nhập thất bại.") + hint);
+      }
 
       setAuth(data.token, data.user);
       state.user = data.user;
@@ -1175,8 +1201,9 @@
       }
     }
 
+    // Nhạc nằm ngay trên trang, không cần chờ máy chủ playlist.
+    renderAll();
     await loadPlaylists();
-    renderFinderResults();
   }
 
   init().catch((e) => {
