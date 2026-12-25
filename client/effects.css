@@ -1,0 +1,252 @@
+/* Hiệu ứng dựng sẵn. Cách dùng: .claude/skills/hieu-ung/SKILL.md */
+
+/* ===== Chữ chạy ngang ===== */
+.fx-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fx-marquee-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee var(--fx-duration, 20s) linear infinite;
+}
+
+.fx-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--fx-gap, 40px);
+  padding-right: var(--fx-gap, 40px);
+  white-space: nowrap;
+}
+
+.fx-marquee-view:hover .fx-marquee-track,
+.fx-marquee-view:focus-within .fx-marquee-track,
+.fx-marquee.is-paused .fx-marquee-track {
+  animation-play-state: paused;
+}
+
+.fx-marquee-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fx-marquee-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+@keyframes fx-marquee {
+  to {
+    transform: translateX(var(--fx-shift, -50%));
+  }
+}
+
+/* ===== Chữ hiện dần từng từ ===== */
+.fx-word {
+  display: inline-block;
+}
+
+.fx-words-ready .fx-word {
+  opacity: 0;
+  transform: translateY(0.5em);
+}
+
+.fx-words-ready.is-shown .fx-word {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+/* ===== Ánh sáng lướt qua chữ ===== */
+.fx-shine-text {
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 40%,
+      var(--fx-shine, rgba(255, 255, 255, 0.75)) 50%,
+      transparent 60%
+    ),
+    linear-gradient(currentColor, currentColor);
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fx-shine-text 5s ease-in-out infinite;
+}
+
+@keyframes fx-shine-text {
+  from {
+    background-position:
+      120% 0,
+      0 0;
+  }
+  60%,
+  to {
+    background-position:
+      -40% 0,
+      0 0;
+  }
+}
+
+/* ===== Nền màu chuyển động ===== */
+.fx-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.fx-aurora::before,
+.fx-aurora::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      closest-side,
+      var(--fx-1, var(--blush, #f1d9df)),
+      transparent
+    )
+      20% 30% / 60% 60% no-repeat,
+    radial-gradient(closest-side, var(--fx-2, #ecb3c3), transparent) 80% 60% /
+      50% 55% no-repeat;
+  animation: fx-aurora 24s ease-in-out infinite alternate;
+}
+
+.fx-aurora::after {
+  background: radial-gradient(
+      closest-side,
+      var(--fx-3, #f6cdbf),
+      transparent
+    )
+    50% 80% / 55% 50% no-repeat;
+  animation-duration: 31s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes fx-aurora {
+  from {
+    transform: translate(-8%, -4%) rotate(0deg);
+  }
+  to {
+    transform: translate(8%, 6%) rotate(25deg);
+  }
+}
+
+/* ===== Cánh hoa rơi ===== */
+.fx-petals {
+  position: relative;
+  isolation: isolate;
+}
+
+.fx-petals-canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ===== Nút ===== */
+.fx-shine,
+.fx-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+}
+
+.fx-shine:hover::after,
+.fx-shine:focus-visible::after {
+  transform: translateX(110%);
+  transition: transform 0.7s ease-out;
+}
+
+/* Dùng thuộc tính translate để không đè transform sẵn có của nút. */
+.fx-magnetic {
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fx-ripple-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.28;
+  animation: fx-ripple 0.6s ease-out forwards;
+}
+
+@keyframes fx-ripple {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee-track,
+  .fx-shine-text,
+  .fx-aurora::before,
+  .fx-aurora::after {
+    animation: none;
+  }
+
+  .fx-marquee-view {
+    overflow-x: auto;
+  }
+
+  .fx-marquee-group[aria-hidden="true"],
+  .fx-marquee-toggle,
+  .fx-petals-canvas,
+  .fx-shine::after {
+    display: none;
+  }
+
+  .fx-shine-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

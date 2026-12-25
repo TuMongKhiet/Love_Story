@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hiệu ứng dựng sẵn</title>
+    <link rel="stylesheet" href="../../../client/styles.css" />
+    <link rel="stylesheet" href="../../../client/effects.css" />
+    <script src="../../../client/effects.js" defer></script>
+    <style>
+      .demo-stage { padding: 96px 24px; text-align: center; border-radius: var(--radius); }
+      .demo-row { display: flex; flex-wrap: wrap; gap: 16px; }
+      .demo-marquee { font: 400 1.6rem/1.4 var(--display); color: var(--wine); }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="section">
+        <h2>Chữ chạy ngang</h2>
+        <div class="demo-marquee" data-fx="marquee" data-speed="60">
+          <span>Đà Lạt, tháng 3</span><span>Ly cà phê đầu tiên</span><span>Chuyến xe đêm</span>
+        </div>
+      </section>
+      <section class="section">
+        <h2 data-fx="words">Chữ hiện dần từng từ khi cuộn tới</h2>
+        <h2 class="fx-shine-text">Ánh sáng lướt qua chữ</h2>
+      </section>
+      <section class="section">
+        <div class="demo-stage fx-aurora"><h2>Nền màu chuyển động</h2></div>
+      </section>
+      <section class="section">
+        <div class="demo-stage" data-fx="petals"><h2>Cánh hoa rơi</h2></div>
+      </section>
+      <section class="section">
+        <h2>Nút</h2>
+        <div class="demo-row">
+          <button class="btn btn-primary fx-shine" type="button">Ánh sáng lướt</button>
+          <button class="btn btn-primary" data-fx="magnetic" type="button">Hút theo chuột</button>
+          <button class="btn btn-secondary" data-fx="ripple" type="button">Gợn sóng khi bấm</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
