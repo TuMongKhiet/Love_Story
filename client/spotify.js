@@ -826,21 +826,19 @@
     </footer>`;
 
   function homeHtml() {
-    const tile = (kind, value, title) => `
-      <div class="tile" data-kind="${kind}" data-value="${escapeHtml(value)}">
-        <a href="${escapeHtml(link(kind, value))}">${coverHtml(kind, value)}<strong>${escapeHtml(title)}</strong></a>
-        <button type="button" class="round round-main card-play" data-action="play-card" aria-label="Phát ${escapeHtml(title)}">${icon("play")}</button>
-      </div>`;
-    // Ô mở nhanh chỉ hiện khi đã đăng nhập, khách thấy ngay các hàng bài hát.
-    const tiles = `
-      <div class="tiles">
-        ${tile("liked", "", "Bài hát đã thích")}
-        ${tile("all", "", "Tất cả bài hát")}
+    const chip = (kind, value, title) =>
+      `<a class="chip" data-kind="${kind}" data-value="${escapeHtml(value)}" href="${escapeHtml(link(kind, value))}">${escapeHtml(title)}</a>`;
+    // Nút mở nhanh chỉ hiện khi đã đăng nhập, khách thấy ngay các hàng bài hát.
+    const quickLinks = `
+      <nav class="chips home-chips" aria-label="Mở nhanh">
+        <a class="chip" href="#/" aria-current="page">Trang chủ</a>
+        ${chip("liked", "", "Bài hát đã thích")}
+        ${chip("all", "", "Tất cả bài hát")}
         ${state.playlists
           .slice(0, 6)
-          .map((item) => tile("playlist", item._id, item.name))
+          .map((item) => chip("playlist", item._id, item.name))
           .join("")}
-      </div>`;
+      </nav>`;
     const row = (name) => {
       const { title, cards } = sectionOf(name);
       return shelf(
@@ -854,7 +852,7 @@
     return `
       <div class="page page-home">
         <h1 class="visually-hidden">Trang chủ Luvify</h1>
-        ${state.user ? tiles : ""}
+        ${state.user ? quickLinks : ""}
         ${["daily", "artists", "recent", "top", "playlists", "regions"].map(row).join("")}
         ${homeFooter}
       </div>`;
@@ -1985,7 +1983,7 @@
   document.addEventListener("contextmenu", (event) => {
     const row = event.target.closest(".row, .mini, .card[data-track]");
     const item = event.target.closest(
-      '[data-kind="playlist"][data-value]:is(.lib-item, .card, .tile)',
+      '[data-kind="playlist"][data-value]:is(.lib-item, .card, .chip)',
     );
     if (!row && !item) return;
     event.preventDefault();
