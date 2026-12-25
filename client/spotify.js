@@ -81,7 +81,20 @@
     user: null,
     activeSuggestIndex: -1,
     currentSuggestions: [],
+    queue: [],
   };
+
+  function escapeHtml(value = "") {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return String(value).replace(/[&<>"']/g, (char) => entities[char]);
+  }
+
   const spotifyHomeBtn = document.getElementById("spotifyHomeBtn");
 
   if (spotifyHomeBtn) {
@@ -188,7 +201,16 @@
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      throw new Error(data?.message || "Yêu cầu thất bại.");
+      let message = data?.message || "Yêu cầu thất bại.";
+
+      if (response.status === 401) {
+        clearAuth();
+        applyPermissions();
+        message = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+      }
+
+      if (options.method) alert(message);
+      throw new Error(message);
     }
 
     return data;
@@ -289,6 +311,12 @@
     );
   }
 
+  // Bấm bài trong playlist thì Next/Previous chỉ đi trong playlist đó.
+  function playFrom(songs, trackId) {
+    state.queue = songs.map((song) => song.id).filter(getTrackById);
+    setCurrentTrack(trackId, true);
+  }
+
   function setCurrentTrack(trackId, autoplay = false) {
     const track = getTrackById(trackId);
     if (!track) return;
@@ -338,11 +366,13 @@
   function playAdjacent(step) {
     if (!state.tracks.length) return;
 
-    const i = state.tracks.findIndex((t) => t.id === state.currentTrackId);
-    const next =
-      i === -1 ? 0 : (i + step + state.tracks.length) % state.tracks.length;
+    const queue = state.queue.length
+      ? state.queue
+      : state.tracks.map((track) => track.id);
+    const i = queue.indexOf(state.currentTrackId);
+    const next = i === -1 ? 0 : (i + step + queue.length) % queue.length;
 
-    setCurrentTrack(state.tracks[next].id, true);
+    setCurrentTrack(queue[next], true);
   }
 
   function filteredPlaylists() {
@@ -374,18 +404,19 @@
       }`;
 
       btn.innerHTML = `
-        <div class="playlist-card__cover" style="${
-          playlist.coverImage
-            ? `background-image:url('${playlist.coverImage}')`
-            : ""
-        }">
+        <div class="playlist-card__cover">
           ${playlist.coverImage ? "" : "♪"}
         </div>
         <div class="playlist-card__meta">
-          <strong>${playlist.name}</strong>
-          <small>${getPlaylistArtistLabel(playlist)}</small>
+          <strong>${escapeHtml(playlist.name)}</strong>
+          <small>${escapeHtml(getPlaylistArtistLabel(playlist))}</small>
         </div>
       `;
+
+      if (playlist.coverImage) {
+        btn.querySelector(".playlist-card__cover").style.backgroundImage =
+          `url(${JSON.stringify(playlist.coverImage)})`;
+      }
 
       btn.addEventListener("click", () => {
         state.selectedPlaylistId = playlist._id;
@@ -462,20 +493,20 @@
       row.innerHTML = `
         <span>${index + 1}</span>
         <span class="track-main">
-          <img src="${song.cover || DEFAULT_COVER}" alt="${song.title}">
+          <img src="${escapeHtml(song.cover || DEFAULT_COVER)}" alt="${escapeHtml(song.title)}">
           <span>
-            <b>${song.title}</b>
-            <small>${song.artist}</small>
+            <b>${escapeHtml(song.title)}</b>
+            <small>${escapeHtml(song.artist)}</small>
           </span>
         </span>
-        <span>${song.artist}</span>
-        <span>${song.album || playlist.name}</span>
-        <span>${song.duration || "--:--"}</span>
+        <span>${escapeHtml(song.artist)}</span>
+        <span>${escapeHtml(song.album || playlist.name)}</span>
+        <span>${escapeHtml(song.duration || "--:--")}</span>
         <button class="row-btn ${isEditor() ? "" : "disabled-ui"}">Xóa</button>
       `;
 
       row.querySelector(".track-main")?.addEventListener("click", () => {
-        setCurrentTrack(song.id, true);
+        playFrom(songs, song.id);
       });
 
       row.querySelector(".row-btn")?.addEventListener("click", async () => {
@@ -533,13 +564,13 @@
       row.className = "finder-row";
 
       row.innerHTML = `
-        <div><img src="${track.cover || DEFAULT_COVER}" alt="${track.title}"></div>
+        <div><img src="${escapeHtml(track.cover || DEFAULT_COVER)}" alt="${escapeHtml(track.title)}"></div>
         <div class="finder-row__main">
-          <strong title="${track.title}">${track.title}</strong>
-          <small>${track.artist}</small>
+          <strong title="${escapeHtml(track.title)}">${escapeHtml(track.title)}</strong>
+          <small>${escapeHtml(track.artist)}</small>
         </div>
-        <div class="finder-row__meta" title="${playlistLabel}">${playlistLabel}</div>
-        <div>${track.duration || "--:--"}</div>
+        <div class="finder-row__meta" title="${escapeHtml(playlistLabel)}">${escapeHtml(playlistLabel)}</div>
+        <div>${escapeHtml(track.duration || "--:--")}</div>
         <button class="row-btn ${buttonDisabled ? "disabled-ui" : ""}">
           ${buttonText}
         </button>
@@ -578,7 +609,7 @@
       });
 
       row.querySelector(".finder-row__main")?.addEventListener("click", () => {
-        setCurrentTrack(track.id, true);
+        playFrom([], track.id);
       });
 
       finderResults.appendChild(row);
@@ -617,7 +648,7 @@
     if (globalTrackSearchInput) globalTrackSearchInput.value = track.title;
     if (finderInput) finderInput.value = track.title;
 
-    setCurrentTrack(track.id, true);
+    playFrom([], track.id);
     renderFinderResults();
     hideSearchSuggest();
   }
@@ -638,11 +669,11 @@
     searchSuggest.innerHTML = items
       .map(
         (track, index) => `
-          <div class="search-suggest__item" data-track-id="${track.id}" data-index="${index}">
-            <img class="search-suggest__cover" src="${track.cover || DEFAULT_COVER}" alt="${track.title}">
+          <div class="search-suggest__item" data-track-id="${escapeHtml(track.id)}" data-index="${index}">
+            <img class="search-suggest__cover" src="${escapeHtml(track.cover || DEFAULT_COVER)}" alt="${escapeHtml(track.title)}">
             <div>
-              <div class="search-suggest__title">${track.title}</div>
-              <div class="search-suggest__meta">${track.artist}</div>
+              <div class="search-suggest__title">${escapeHtml(track.title)}</div>
+              <div class="search-suggest__meta">${escapeHtml(track.artist)}</div>
             </div>
           </div>
         `,
@@ -913,9 +944,9 @@
     deletePlaylistBtn?.addEventListener("click", deletePlaylist);
 
     playSelectedBtn?.addEventListener("click", () => {
-      const p = getSelectedPlaylist();
-      const firstId = getPlaylistSongs(p)[0]?.id || state.tracks[0]?.id;
-      if (firstId) setCurrentTrack(firstId, true);
+      const songs = getPlaylistSongs(getSelectedPlaylist());
+      const firstId = songs[0]?.id || state.tracks[0]?.id;
+      if (firstId) playFrom(songs, firstId);
     });
 
     playlistSearchInput?.addEventListener("input", renderPlaylistList);

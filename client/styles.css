@@ -2170,3 +2170,35 @@ input[type="date"],
 #loginForm .form-grid {
   gap: 16px;
 }
+
+/* ===== Save notices and memory photo option ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1300;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line-medium);
+  box-shadow: var(--shadow-strong);
+}
+
+.replace-images-row {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.replace-images-row.show {
+  display: flex;
+}
+
+.replace-images-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

@@ -4,6 +4,10 @@ const BASE_URL = "https://love-story-mrnz.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
+const LOVE_TIME_ZONE = "Asia/Ho_Chi_Minh";
+const TOAST_DURATION_MS = 5000;
+let toastTimer = null;
+
 /* =========================
    HELPERS
 ========================= */
@@ -38,6 +42,11 @@ function showMessage(element, text) {
   }
   element.textContent = text;
   element.classList.add("show");
+
+  if (element === authMessage) {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => hideMessage(element), TOAST_DURATION_MS);
+  }
 }
 
 function hideMessage(element) {
@@ -87,6 +96,46 @@ function getAuthHeaders(withJson = false) {
   }
 
   return headers;
+}
+
+// Gọi API kèm token. Token hết hạn thì chuyển về trạng thái chưa đăng nhập.
+async function apiFetch(path, options = {}) {
+  const sentToken = getToken();
+  const res = await fetch(`${BASE_URL}${path}`, options);
+
+  if (res.status === 401 && sentToken && sentToken === getToken()) {
+    handleSessionExpired((options.method || "GET") !== "GET");
+  }
+
+  return res;
+}
+
+function handleSessionExpired(openLogin) {
+  const text = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+
+  removeToken();
+  removeUser();
+  updateAuthUI();
+
+  // Giữ nguyên nội dung đang nhập dở trên trang, chỉ mời đăng nhập lại.
+  if (openLogin) {
+    authModal?.classList.add("show");
+    showMessage(modalMessage, text);
+  } else {
+    syncTimelineEditorUI();
+    showMessage(authMessage, text);
+  }
+}
+
+// Bản ghi cũ lưu 00:00 UTC (tức 07:00 giờ Việt Nam). Hiểu đó là 00:00 giờ Việt Nam.
+function parseLoveStartDate(value) {
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  const iso = parsed.toISOString();
+  return iso.endsWith("T00:00:00.000Z")
+    ? new Date(`${iso.slice(0, 10)}T00:00:00+07:00`)
+    : parsed;
 }
 
 function formatDate(dateString) {
@@ -257,7 +306,7 @@ const timelineStatus = $("timelineStatus");
    STATE
 ========================= */
 
-let loveStartDate = new Date("2026-03-08T00:00:00");
+let loveStartDate = new Date("2026-03-08T00:00:00+07:00");
 
 let currentProfile = {
   quote: "",
@@ -282,6 +331,8 @@ let timelineAutoFrame = null;
 let timelineAutoOffset = 0;
 let timelineStatusTimer = null;
 let timelineUpdateTimers = new Map();
+const timelineSaveQueues = new Map();
+const unsavedTimelineIds = new Set();
 
 let isMusicPlaying = false;
 let shuffledPlaylist = [];
@@ -383,6 +434,8 @@ if (loginForm) {
 
       updateAuthUI();
       syncTimelineEditorUI();
+      // Lưu lại các box timeline bị từ chối do phiên cũ hết hạn trước khi tải lại.
+      await Promise.allSettled([...unsavedTimelineIds].map(saveTimelineEvent));
       await reloadWholePageData();
       showMessage(authMessage, "Login successful.");
     } catch (error) {
@@ -399,6 +452,9 @@ if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
     removeToken();
     removeUser();
+    timelineUpdateTimers.forEach((timer) => clearTimeout(timer));
+    timelineUpdateTimers.clear();
+    unsavedTimelineIds.clear();
 
     Object.keys(commentsCache).forEach((key) => delete commentsCache[key]);
 
@@ -458,10 +514,7 @@ function renderProfile(profile) {
   }
 
   if (profile?.loveStartDate) {
-    const parsedDate = new Date(profile.loveStartDate);
-    if (!Number.isNaN(parsedDate.getTime())) {
-      loveStartDate = parsedDate;
-    }
+    loveStartDate = parseLoveStartDate(profile.loveStartDate) || loveStartDate;
   }
 }
 
@@ -502,7 +555,7 @@ function resetProfileUI() {
 
 async function loadProfile() {
   try {
-    const res = await fetch(`${BASE_URL}/api/profile`, {
+    const res = await apiFetch(`/api/profile`, {
       headers: getAuthHeaders(),
     });
 
@@ -520,7 +573,8 @@ async function loadProfile() {
 
     renderProfile(data);
 
-    if (getToken()) {
+    // Không ghi đè nội dung đang nhập dở khi khung chỉnh sửa đang mở.
+    if (getToken() && !profileEditorPanel?.classList.contains("show")) {
       fillProfileForm(data);
     }
   } catch (error) {
@@ -642,7 +696,7 @@ if (profileForm) {
         }
       }
 
-      const res = await fetch(`${BASE_URL}/api/profile`, {
+      const res = await apiFetch(`/api/profile`, {
         method: "PUT",
         headers: getAuthHeaders(true),
         body: JSON.stringify(payload),
@@ -682,7 +736,7 @@ if (profileForm) {
 
 async function loadMemories() {
   try {
-    const res = await fetch(`${BASE_URL}/api/memories`, {
+    const res = await apiFetch(`/api/memories`, {
       headers: getAuthHeaders(),
     });
 
@@ -917,7 +971,7 @@ async function loadComments(memoryId) {
   }
 
   try {
-    const res = await fetch(`${BASE_URL}/api/comments/${memoryId}`, {
+    const res = await apiFetch(`/api/comments/${memoryId}`, {
       headers: getAuthHeaders(),
     });
 
@@ -1125,6 +1179,7 @@ if (memoryImageInput) {
 
 function resetMemoryForm() {
   $("memoryForm")?.reset();
+  $("replaceImagesRow")?.classList.remove("show");
   if ($("editingMemoryId")) $("editingMemoryId").value = "";
   if ($("memoryFormTitle")) {
     $("memoryFormTitle").textContent = "Add a new memory";
@@ -1145,6 +1200,9 @@ function resetMemoryForm() {
 function startEditMemory(id) {
   const memory = memoryCache.find((item) => item._id === id);
   if (!memory) return;
+
+  resetMemoryForm();
+  $("replaceImagesRow")?.classList.add("show");
 
   if ($("editingMemoryId")) $("editingMemoryId").value = memory._id;
   if ($("memoryTitle")) $("memoryTitle").value = memory.title || "";
@@ -1195,7 +1253,7 @@ async function deleteMemory(id) {
   if (!confirmed) return;
 
   try {
-    const res = await fetch(`${BASE_URL}/api/memories/${id}`, {
+    const res = await apiFetch(`/api/memories/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -1244,13 +1302,17 @@ if (memoryForm) {
         formData.append("images", file);
       }
 
+      if (editingId && $("replaceImages")?.checked) {
+        formData.append("replaceImages", "true");
+      }
+
       const url = editingId
-        ? `${BASE_URL}/api/memories/${editingId}`
-        : `${BASE_URL}/api/memories`;
+        ? `/api/memories/${editingId}`
+        : "/api/memories";
 
       const method = editingId ? "PUT" : "POST";
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         body: formData,
@@ -1292,7 +1354,7 @@ async function submitComment(memoryId) {
   if (!content) return;
 
   try {
-    const res = await fetch(`${BASE_URL}/api/comments/${memoryId}`, {
+    const res = await apiFetch(`/api/comments/${memoryId}`, {
       method: "POST",
       headers: getAuthHeaders(true),
       body: JSON.stringify({ content }),
@@ -1326,7 +1388,7 @@ async function deleteComment(commentId, memoryId) {
   if (!confirmed) return;
 
   try {
-    const res = await fetch(`${BASE_URL}/api/comments/${commentId}`, {
+    const res = await apiFetch(`/api/comments/${commentId}`, {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -1488,7 +1550,7 @@ function getTimelinePayload(event = {}) {
 }
 
 async function fetchTimelineEventsFromApi() {
-  const res = await fetch(`${BASE_URL}/api/timeline`, {
+  const res = await apiFetch(`/api/timeline`, {
     headers: getAuthHeaders(),
   });
 
@@ -1503,7 +1565,7 @@ async function fetchTimelineEventsFromApi() {
 }
 
 async function createTimelineEventOnServer(event = {}) {
-  const res = await fetch(`${BASE_URL}/api/timeline`, {
+  const res = await apiFetch(`/api/timeline`, {
     method: "POST",
     headers: getAuthHeaders(true),
     body: JSON.stringify(getTimelinePayload(event)),
@@ -1518,7 +1580,7 @@ async function createTimelineEventOnServer(event = {}) {
 }
 
 async function updateTimelineEventOnServer(id, event = {}) {
-  const res = await fetch(`${BASE_URL}/api/timeline/${id}`, {
+  const res = await apiFetch(`/api/timeline/${id}`, {
     method: "PUT",
     headers: getAuthHeaders(true),
     body: JSON.stringify(getTimelinePayload(event)),
@@ -1532,8 +1594,24 @@ async function updateTimelineEventOnServer(id, event = {}) {
   return normalizeTimelineEvent(data.event || data);
 }
 
+// Lưu lần lượt theo từng box để bản cũ không ghi đè bản mới hơn.
+function saveTimelineEvent(id) {
+  unsavedTimelineIds.add(id);
+  const previous = timelineSaveQueues.get(id) || Promise.resolve();
+  const next = previous
+    .catch(() => {})
+    .then(async () => {
+      const event = timelineCache.find((item) => item.id === id);
+      if (event) await updateTimelineEventOnServer(id, event);
+      unsavedTimelineIds.delete(id);
+    });
+
+  timelineSaveQueues.set(id, next);
+  return next;
+}
+
 async function deleteTimelineEventOnServer(id) {
-  const res = await fetch(`${BASE_URL}/api/timeline/${id}`, {
+  const res = await apiFetch(`/api/timeline/${id}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -1790,21 +1868,20 @@ function updateTimelineField(id, field, value, element = null) {
   );
 
   if (field === "eventDate") {
-    renderTimeline(timelineCache);
+    const label = element
+      ?.closest(".timeline-card")
+      ?.querySelector(".timeline-mini-date");
+    if (label) {
+      label.textContent = value ? formatDate(value) : "No date selected";
+    }
   }
-
-  const found = timelineCache.find((event) => event.id === id);
-  if (!found) return;
 
   clearTimeout(timelineUpdateTimers.get(id));
 
   const timer = setTimeout(async () => {
     try {
-      const updated = await updateTimelineEventOnServer(id, found);
-      timelineCache = timelineCache.map((item) =>
-        item.id === id ? updated : item,
-      );
-      renderTimeline(timelineCache);
+      // Không vẽ lại timeline ở đây để ô đang gõ giữ được con trỏ.
+      await saveTimelineEvent(id);
       showTimelineStatus("Đã cập nhật timeline.");
     } catch (error) {
       console.error("Update timeline error:", error);
@@ -1829,15 +1906,8 @@ async function selectTimelineSticker(id, sticker) {
 
   renderTimeline(timelineCache);
 
-  const found = timelineCache.find((event) => event.id === id);
-  if (!found) return;
-
   try {
-    const updated = await updateTimelineEventOnServer(id, found);
-    timelineCache = timelineCache.map((item) =>
-      item.id === id ? updated : item,
-    );
-    renderTimeline(timelineCache);
+    await saveTimelineEvent(id);
     showTimelineStatus("Đã đổi sticker cho box timeline.");
   } catch (error) {
     console.error("Update sticker error:", error);

@@ -63,7 +63,11 @@ const updateMemory = async (req, res) => {
     memory.memoryDate = memoryDate || memory.memoryDate;
 
     if (req.files && req.files.length > 0) {
-      memory.images = req.files.map((file) => file.path);
+      const uploaded = req.files.map((file) => file.path);
+      memory.images =
+        req.body.replaceImages === "true"
+          ? uploaded
+          : [...memory.images, ...uploaded];
     }
 
     await memory.save();

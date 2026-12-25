@@ -279,7 +279,7 @@
 
           <div class="gallery-toolbar">
             <button class="btn btn-secondary" id="toggleMemoryLayoutBtn">
-              Show titles only
+              Show photo card
             </button>
           </div>
 
@@ -465,6 +465,11 @@
                     multiple
                   />
 
+                  <label class="replace-images-row" id="replaceImagesRow">
+                    <input type="checkbox" id="replaceImages" />
+                    <span>Replace existing photos instead of adding</span>
+                  </label>
+
                   <div class="preview-box" id="previewBox">
                     <img id="previewImage" src="" alt="Preview image" />
                     <span id="previewText">Image preview will appear here</span>
@@ -528,6 +533,8 @@
         <div class="message" id="modalMessage"></div>
       </div>
     </div>
+
+    <div class="message toast" id="authMessage" role="status"></div>
 
     <script src="./app.js"></script>
 

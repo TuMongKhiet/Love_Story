@@ -1897,3 +1897,65 @@ body {
     display: none !important;
   }
 }
+
+/* ===== Compact mobile playerbar ===== */
+@media (max-width: 720px) {
+  .playerbar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px 12px !important;
+    padding: 10px 14px !important;
+    border-radius: 20px !important;
+  }
+
+  .playerbar__song {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .playerbar__song img,
+  #miniCover {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+  }
+
+  .playerbar__song strong,
+  #miniTitle {
+    font-size: 0.95rem !important;
+  }
+
+  .playerbar__song p,
+  #miniArtist {
+    margin-top: 2px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Đưa nút điều khiển lên cùng hàng tên bài, thanh thời gian xuống dưới. */
+  .playerbar__center {
+    display: contents !important;
+  }
+
+  .playerbar__controls {
+    width: auto !important;
+    gap: 6px !important;
+  }
+
+  .playerbar__btn {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .playerbar__play {
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  .playerbar__timeline {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Tốc độ và âm lượng: trên điện thoại dùng phím âm lượng của máy. */
+  .playerbar__extra {
+    display: none !important;
+  }
+}
