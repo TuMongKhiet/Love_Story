@@ -29,7 +29,7 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 
 ## Thư viện chuyển động
 
-Cả hai trang đã nạp sẵn GSAP 3.15.1, ScrollTrigger và Lenis 1.3.32 từ `client/assets/vendor/`, rồi tới `effects.js` và `motion.js`. Không thêm lại từ CDN. Cần plugin GSAP khác thì chép file `dist/*.min.js` cùng phiên bản từ gói npm `gsap` vào thư mục đó.
+Trang chính đã nạp sẵn GSAP 3.15.1, ScrollTrigger và Lenis 1.3.32 từ `client/assets/vendor/`, rồi tới `effects.js` và `motion.js`. Không thêm lại từ CDN. Cần plugin GSAP khác thì chép file `dist/*.min.js` cùng phiên bản từ gói npm `gsap` vào thư mục đó.
 
 `motion.js` là nơi duy nhất khởi tạo Lenis và ScrollTrigger. Mã khác dùng qua `window.LoveMotion`:
 
@@ -45,6 +45,17 @@ Luôn kiểm tra `window.LoveMotion` trước khi gọi, vì thư viện có th�
 - Bọc animation GSAP trong `gsap.matchMedia()` với `(prefers-reduced-motion: no-preference)`.
 - Ảnh có thuộc tính `width`, `height` phải có `height: auto` hoặc chiều cao đặt trong CSS, nếu không sẽ bị kéo dài.
 - Chỉ một khoảnh khắc chuyển động nổi bật mỗi trang. Đừng cho mọi phần cùng trượt lên.
+
+## Luvify
+
+Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở giữa, bảng Đang phát bên phải, thanh phát ở dưới. Điện thoại dùng thanh điều hướng dưới và bảng phát toàn màn hình. Trang này không nạp GSAP hay Lenis.
+
+- `spotify-player.js`: lớp `LuvifyPlayer`, chỉ lo phát nhạc (hàng đợi, trộn, lặp, nhớ bài đang nghe). Phát sự kiện `change`, `time`, `fail`.
+- `spotify.js`: giao diện. Trang con đi theo địa chỉ sau dấu `#` (`#/all`, `#/liked`, `#/playlist/<id>`, `#/artist/<tên>`, `#/search/<chữ>`). Nút gắn `data-action` và xử lý tập trung trong `actions`.
+- Nút phát có hai bản (thanh dưới và bảng điện thoại), nên cập nhật mọi phần tử `data-action`, `data-progress`, `data-time`, không theo id.
+- Bài đã thích và nghe gần đây lưu trong trình duyệt; playlist lưu trên máy chủ và chỉ người sửa được đổi.
+- Menu phải nằm trong hộp thoại đang mở toàn màn hình, nếu không sẽ không bấm được.
+- Dùng tên Luvify và màu riêng, không dùng logo Spotify.
 
 ## Trước khi phát hành
 
