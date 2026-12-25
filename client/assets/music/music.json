@@ -628,7 +628,7 @@
       "id": "unknown-artist-leehi-my-love",
       "filename": "leehi-my-love.mp3",
       "title": "My Love",
-      "artist": "LEEHI",
+      "artist": "Leehi",
       "duration": "3:41",
       "cover": "https://tse4.mm.bing.net/th/id/OIP.wz89qGeYRoaaRKo9IE5lAwAAAA?pid=Api&h=220&P=0"
     },
@@ -1308,7 +1308,7 @@
       "id": "unknown-artist-yoon-mirae-always",
       "filename": "yoon-mirae-always.mp3",
       "title": "ALWAYS",
-      "artist": "YOON MIRAE",
+      "artist": "Yoon Mi Rae",
       "duration": "3:25",
       "cover": "https://tse4.mm.bing.net/th/id/OIP.eQaRQzINWZFFzFsKU5uqRAHaHa?pid=Api&h=220&P=0"
     },
@@ -1469,7 +1469,7 @@
       "id": "unknown-artist-hubert-wu-遙不可及",
       "filename": "hubert-wu-遙不可及.mp3",
       "title": "遙不可及",
-      "artist": "Hubert wu",
+      "artist": "Hubert Wu",
       "duration": "3:45",
       "cover": "./assets/images/covers/hubert-wu-out-of-reach.jpg"
     },
@@ -1565,7 +1565,7 @@
       "id": "Đếm Ngày Xa Em  Only C ft. Lou Hoàng",
       "filename": "Đếm Ngày Xa Em  Only C ft. Lou Hoàng.mp3",
       "title": "Đếm Ngày Xa Em",
-      "artist": "Only C ft. Lou Hoàng",
+      "artist": "Only C, Lou Hoàng",
       "duration": "4:23",
       "cover": "./assets/images/covers/only-c-ft-lou-hoang-dem-ngay-xa-em.jpg"
     },
@@ -1621,7 +1621,7 @@
       "id": "unknown-artist-chillies-vùng-ký-ức",
       "filename": "chillies-vùng-ký-ức.mp3",
       "title": "Vùng Ký Ức",
-      "artist": "Chillies-",
+      "artist": "Chillies",
       "duration": "5:28",
       "cover": "https://tse2.mm.bing.net/th/id/OIP.OaSqvPY9LGlerfDVBGnzCAHaHa?pid=Api&h=220&P=0"
     },
@@ -1773,7 +1773,7 @@
       "id": "unknown-artist-sơn-tùng-m-tp-cơn-mưa-ngang-qua",
       "filename": "sơn-tùng-m-tp-cơn-mưa-ngang-qua.mp3",
       "title": "Cơn mưa ngang qua",
-      "artist": "Sơn Tùng M-TP-",
+      "artist": "Sơn Tùng M-TP",
       "duration": "3:54",
       "cover": "./assets/images/covers/son-tung-m-tp-con-mua-ngang-qua.jpg"
     },
@@ -1797,7 +1797,7 @@
       "id": "unknown-artist-vũ-anh-nhớ-ra-solo-version",
       "filename": "vũ-anh-nhớ-ra-solo-version.mp3",
       "title": "Anh nhớ ra (solo version)",
-      "artist": "Vũ",
+      "artist": "Vũ.",
       "duration": "3:31",
       "cover": "./assets/images/covers/vu-anh-nho-ra-solo-version.jpg"
     },
@@ -1829,7 +1829,7 @@
       "id": "unknown-artist-温奕心,-宋普照,-张博文-一路生花",
       "filename": "温奕心,-宋普照,-张博文-一路生花.mp3",
       "title": "一路生花",
-      "artist": " 温奕心, 宋普照, 张博文",
+      "artist": "温奕心, 宋普照, 张博文",
       "duration": "4:16",
       "cover": "https://tse2.mm.bing.net/th/id/OIP.Urq9MKANM6UM0Jg8_XDZQQHaHa?pid=Api&h=220&P=0"
     },

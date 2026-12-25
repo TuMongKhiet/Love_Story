@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Luvify, nhạc của Nhật & Bình</title>
     <meta name="description" content="Nghe nhạc của Nhật và Bình." />
-    <meta name="theme-color" content="#170c12" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="./assets/images/cover.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Yeseva+One&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./spotify.css" />
@@ -37,6 +37,7 @@
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7 1.500 1.500L12 18 3.500 9.500z" /></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.600-1.600L10.200 12l6.400-6.400z" /></symbol>
       <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 2v6l4.500 2.700 1-1.700-3.500-2.100V7z" /></symbol>
       <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /></symbol>
     </svg>
 
@@ -81,7 +82,7 @@
           </button>
         </div>
         <div class="chips" role="group" aria-label="Lọc thư viện">
-          <button class="chip" type="button" data-filter="playlists" aria-pressed="true">Playlist</button>
+          <button class="chip" type="button" data-filter="playlists" aria-pressed="false">Playlist</button>
           <button class="chip" type="button" data-filter="artists" aria-pressed="false">Nghệ sĩ</button>
         </div>
         <input id="librarySearch" type="search" aria-label="Tìm trong thư viện" placeholder="Tìm trong thư viện…" autocomplete="off" />
@@ -117,6 +118,8 @@
           </div>
         </div>
       </dialog>
+
+      <button type="button" class="side-strip panel" data-action="panel-now" aria-label="Mở bảng đang phát"><svg aria-hidden="true"><use href="#i-back" /></svg></button>
 
       <footer class="playerbar" aria-label="Trình phát">
         <div class="now">

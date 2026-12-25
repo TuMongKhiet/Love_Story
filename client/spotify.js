@@ -12,6 +12,23 @@
   const LIKED_KEY = "luvify_liked_v1";
   const RECENT_KEY = "luvify_recent_v1";
   const PANEL_KEY = "luvify_panel_v1";
+  const FOLLOWED_KEY = "luvify_followed_v1";
+  const PLAYS_KEY = "luvify_plays_v1";
+  const COMPACT_KEY = "luvify_compact_v1";
+  const ARTIST_PREVIEW = 5;
+  const SEARCH_PREVIEW = 4;
+  const SORTS = {
+    custom: "Thứ tự mặc định",
+    title: "Tên bài",
+    artist: "Nghệ sĩ",
+    duration: "Thời lượng",
+  };
+  const SEARCH_KINDS = {
+    all: "Tất cả",
+    tracks: "Bài hát",
+    artists: "Nghệ sĩ",
+    playlists: "Playlist",
+  };
 
   const $ = (id) => document.getElementById(id);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -31,7 +48,12 @@
     user: null,
     liked: readList(LIKED_KEY),
     recent: readList(RECENT_KEY),
-    libraryFilter: "playlists",
+    followed: readList(FOLLOWED_KEY),
+    plays: new Map(readList(PLAYS_KEY)),
+    compact: readList(COMPACT_KEY).length > 0,
+    libraryFilter: "",
+    searchKind: "all",
+    artistExpanded: false,
     panelTab: "now",
     route: { name: "home", value: "" },
     // Danh sách đang hiện ở khung giữa: { context, tracks, playlist }.
@@ -373,13 +395,98 @@
     paintPlaying();
   }
 
+  // Số lần nghe chỉ đếm trên thiết bị này.
   function rememberRecent(id) {
     if (state.recent[0] === id) return;
+    state.plays.set(id, (state.plays.get(id) || 0) + 1);
+    store(PLAYS_KEY, [...state.plays]);
     state.recent = [id, ...state.recent.filter((item) => item !== id)].slice(
       0,
       RECENT_LIMIT,
     );
     store(RECENT_KEY, state.recent);
+  }
+
+  const isFollowed = (name) => state.followed.includes(name);
+
+  function toggleFollow(name) {
+    const followed = isFollowed(name);
+    state.followed = followed
+      ? state.followed.filter((item) => item !== name)
+      : [name, ...state.followed];
+    store(FOLLOWED_KEY, state.followed);
+    notify(followed ? `Đã bỏ theo dõi ${name}.` : `Đã theo dõi ${name}.`);
+    renderLibrary();
+    const button = view.querySelector('[data-action="follow"]');
+    if (button) paintFollow(button, name);
+  }
+
+  function paintFollow(button, name) {
+    button.textContent = isFollowed(name) ? "Đang theo dõi" : "Theo dõi";
+    button.setAttribute("aria-pressed", String(isFollowed(name)));
+  }
+
+  async function copyLink(route) {
+    try {
+      await navigator.clipboard.writeText(new URL(route, location.href).href);
+      notify("Đã sao chép liên kết.");
+    } catch {
+      notify("Trình duyệt không cho sao chép. Hãy chép địa chỉ trên thanh trình duyệt.");
+    }
+  }
+
+  /* ===== Màu nền lấy từ ảnh bìa ===== */
+
+  const tints = new Map();
+
+  function luminance(rgb) {
+    const [r, g, b] = rgb.map((value) => {
+      const part = value / 255;
+      return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  async function coverTint(src) {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = src;
+    await image.decode();
+
+    const size = 16;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, size, size);
+    const { data } = context.getImageData(0, 0, size, size);
+
+    // Điểm ảnh càng tươi càng nặng, nếu không mọi bìa đều ra màu xám.
+    const total = [0, 0, 0];
+    let weights = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const pixel = [data[i], data[i + 1], data[i + 2]];
+      const weight = Math.max(...pixel) - Math.min(...pixel) + 8;
+      pixel.forEach((value, channel) => (total[channel] += value * weight));
+      weights += weight;
+    }
+    let color = total.map((value) => value / weights);
+    // Giữ nền đủ tối để chữ trắng luôn đọc được.
+    while (luminance(color) > 0.1) color = color.map((value) => value * 0.92);
+    return `rgb(${color.map(Math.round).join(" ")})`;
+  }
+
+  async function applyTint() {
+    const { hash } = location;
+    const src = view.querySelector("[data-tint]")?.dataset.tint;
+    view.style.removeProperty("--glow");
+    if (!src) return;
+    try {
+      if (!tints.has(src)) tints.set(src, await coverTint(src));
+      if (location.hash === hash) view.style.setProperty("--glow", tints.get(src));
+    } catch {
+      // Trang chứa ảnh không cho đọc màu thì giữ màu mặc định.
+    }
   }
 
   /* ===== Các danh sách có thể phát ===== */
@@ -456,14 +563,36 @@
           <strong data-action="play-row">${title}</strong>
           <span>${artistLinks(track)}</span>
         </div>
+        <span class="row-plays">${playsText(track.id)}</span>
         ${likeButton(track)}
         <span class="row-time">${escapeHtml(track.duration)}</span>
         <button type="button" class="round more" data-action="track-menu" aria-haspopup="menu" aria-label="Tùy chọn cho ${title}">${icon("more")}</button>
       </li>`;
   }
 
+  const playsText = (id) =>
+    state.plays.has(id) ? `${state.plays.get(id)} lần nghe` : "";
+
   const rowsHtml = (tracks) =>
-    `<ol class="rows">${tracks.map(rowHtml).join("")}</ol>`;
+    `<ol class="rows ${state.compact ? "is-compact" : ""}">${tracks.map(rowHtml).join("")}</ol>`;
+
+  const rowsHead = `
+    <div class="rows-head" aria-hidden="true">
+      <span>#</span><span>Tiêu đề</span>${icon("clock")}
+    </div>`;
+
+  // Thanh dính ở đầu khung, hiện khi nút phát lớn đã cuộn khuất.
+  const stickyBar = (title) => `
+    <div class="sticky-bar" inert>
+      <button type="button" class="round round-main" data-action="play-list" aria-label="Phát ${escapeHtml(title)}">${icon("play", "i-play")}${icon("pause", "i-pause")}</button>
+      <strong>${escapeHtml(title)}</strong>
+    </div>`;
+
+  const bigPlay = (title, disabled) => `
+    <button type="button" class="round round-main round-big" data-action="play-list" aria-label="Phát ${escapeHtml(title)}" ${disabled ? "disabled" : ""}>
+      ${icon("play", "i-play")}${icon("pause", "i-pause")}
+    </button>
+    <button type="button" class="round toggle" data-action="shuffle" aria-label="Trộn bài" aria-pressed="${player.shuffle}">${icon("shuffle")}</button>`;
 
   function cardHtml(kind, value, title, subtitle) {
     return `
@@ -486,19 +615,19 @@
       `${playlist.songs.length} bài hát`,
     );
 
-  const trackCard = (track) => `
+  const trackCard = (track, action = "play-shelf") => `
     <div class="card" data-track="${escapeHtml(track.id)}">
-      <button type="button" class="card-track" data-action="play-shelf">
+      <button type="button" class="card-track" data-action="${action}">
         <span class="cover"><img src="${escapeHtml(track.cover)}" alt="" loading="lazy" /></span>
         <strong>${escapeHtml(track.title)}</strong>
         <span>${escapeHtml(track.artist)}</span>
       </button>
     </div>`;
 
-  const shelf = (title, cards, name = "") =>
+  const shelf = (title, cards, name = "", more = "") =>
     cards.length
       ? `<section class="shelf" ${name ? `data-shelf="${name}"` : ""}>
-          <h2>${title}</h2>
+          <div class="shelf-head"><h2>${title}</h2>${more ? `<a href="${more}">Xem tất cả</a>` : ""}</div>
           <div class="cards">${cards.join("")}</div>
         </section>`
       : "";
@@ -513,18 +642,19 @@
     return "Chào buổi tối";
   }
 
-  // Mỗi ngày một bộ gợi ý, tải lại trang trong ngày vẫn giữ nguyên.
-  function dailyPicks() {
+  // Mỗi ngày một thứ tự, tải lại trang trong ngày vẫn giữ nguyên.
+  function dailyOrder(items, keyOf) {
     const day = new Date().toDateString();
     const score = (text) =>
       [...(day + text)].reduce(
         (hash, char) => (Math.imul(hash, 31) + char.codePointAt(0)) >>> 0,
         7,
       );
-    return [...state.tracks]
-      .sort((a, b) => score(a.id) - score(b.id))
-      .slice(0, CARD_LIMIT);
+    return [...items].sort((a, b) => score(keyOf(a)) - score(keyOf(b)));
   }
+
+  const dailyPicks = () =>
+    dailyOrder(state.tracks, (track) => track.id).slice(0, CARD_LIMIT);
 
   const topArtists = () =>
     [...state.artists]
@@ -549,9 +679,60 @@
             .map((item) => tile("playlist", item._id, item.name))
             .join("")}
         </div>
-        ${shelf("Nghe gần đây", tracksOf(state.recent).slice(0, CARD_LIMIT).map(trackCard), "recent")}
-        ${shelf("Gợi ý hôm nay", dailyPicks().map(trackCard), "daily")}
-        ${shelf("Nghệ sĩ nhiều bài nhất", topArtists().slice(0, CARD_LIMIT).map(artistCard))}
+        ${shelf("Nghe gần đây", tracksOf(state.recent).slice(0, CARD_LIMIT).map((track) => trackCard(track)), "recent")}
+        ${shelf("Gợi ý hôm nay", dailyPicks().map((track) => trackCard(track)), "daily")}
+        ${shelf("Nghệ sĩ nhiều bài nhất", topArtists().slice(0, CARD_LIMIT).map(artistCard), "", "#/search")}
+      </div>`;
+  }
+
+  /* Trang nghệ sĩ: ảnh lớn, bài hát, nghệ sĩ hát cùng, playlist có mặt. */
+  function artistHtml(name) {
+    const context = contextFor("artist", name);
+    if (!context.ids.length) {
+      return `<div class="page"><p class="muted">Không tìm thấy nghệ sĩ này.</p></div>`;
+    }
+    const plays = (track) => state.plays.get(track.id) || 0;
+    const tracks = tracksOf(context.ids).sort((a, b) => plays(b) - plays(a));
+    context.ids = idsOf(tracks);
+    state.list = { context, tracks };
+
+    const cover = tracks[0].cover;
+    const shown = state.artistExpanded ? tracks : tracks.slice(0, ARTIST_PREVIEW);
+    const partners = [...new Set(tracks.flatMap((track) => track.artists))].filter(
+      (item) => item !== name,
+    );
+    const playlists = state.playlists.filter((item) =>
+      playlistIds(item).some((id) => context.ids.includes(id)),
+    );
+    const others = dailyOrder([...state.artists.keys()], (item) => item).filter(
+      (item) => item !== name && !partners.includes(item),
+    );
+
+    return `
+      <div class="page page-list page-artist" data-tint="${escapeHtml(cover)}">
+        ${stickyBar(name)}
+        <header class="banner">
+          <img class="banner-back" src="${escapeHtml(cover)}" alt="" />
+          <img class="banner-photo" src="${escapeHtml(cover)}" alt="" />
+          <div>
+            <p>Nghệ sĩ</p>
+            <h1>${escapeHtml(name)}</h1>
+            <p>${formatTotal(tracks)}</p>
+          </div>
+        </header>
+        <div class="page-body">
+          <div class="list-tools">
+            ${bigPlay(name)}
+            <button type="button" class="btn" data-action="follow" data-value="${escapeHtml(name)}" aria-pressed="${isFollowed(name)}">${isFollowed(name) ? "Đang theo dõi" : "Theo dõi"}</button>
+            <button type="button" class="round" data-action="artist-menu" data-value="${escapeHtml(name)}" aria-haspopup="menu" aria-label="Tùy chọn cho ${escapeHtml(name)}">${icon("more")}</button>
+          </div>
+          <h2>Bài hát</h2>
+          ${rowsHtml(shown)}
+          ${tracks.length > ARTIST_PREVIEW ? `<button type="button" class="see-more" data-action="see-more" aria-expanded="${state.artistExpanded}">${state.artistExpanded ? "Thu gọn" : "Xem thêm"}</button>` : ""}
+          ${shelf(`Hát cùng ${escapeHtml(name)}`, partners.map(artistCard))}
+          ${shelf(`Playlist có ${escapeHtml(name)}`, playlists.map(playlistCard))}
+          ${shelf("Nghệ sĩ khác", others.slice(0, 6).map(artistCard), "", "#/search")}
+        </div>
       </div>`;
   }
 
@@ -561,10 +742,24 @@
       return `<div class="page"><h1>Tìm kiếm</h1>${shelf("Duyệt theo nghệ sĩ", topArtists().map(artistCard))}</div>`;
     }
 
+    const query = words.join(" ");
     const matches = (key) => words.every((word) => key.includes(word));
-    const tracks = state.tracks.filter((track) => matches(track.key));
-    const artists = topArtists().filter((name) => matches(searchable(name)));
-    const playlists = state.playlists.filter((item) => matches(searchable(item.name)));
+    // Tên bắt đầu bằng chữ đang tìm đứng trước, rồi tới tên có chứa chữ đó.
+    const rank = (name) => {
+      const key = searchable(name);
+      if (key.startsWith(query)) return 0;
+      return key.includes(query) ? 1 : 2;
+    };
+    const byRank = (nameOf) => (a, b) => rank(nameOf(a)) - rank(nameOf(b));
+    const tracks = state.tracks
+      .filter((track) => matches(track.key))
+      .sort(byRank((track) => track.title));
+    const artists = topArtists()
+      .filter((name) => matches(searchable(name)))
+      .sort(byRank((name) => name));
+    const playlists = state.playlists
+      .filter((item) => matches(searchable(item.name)))
+      .sort(byRank((item) => item.name));
 
     state.list = {
       context: { name: `Tìm "${text}"`, route: location.hash, ids: idsOf(tracks) },
@@ -573,13 +768,48 @@
     if (!tracks.length && !artists.length && !playlists.length) {
       return `<div class="page"><h1>Không tìm thấy "${escapeHtml(text)}"</h1><p class="muted">Thử gõ ít chữ hơn, hoặc gõ không dấu.</p></div>`;
     }
-    return `
-      <div class="page">
-        <h1 class="visually-hidden">Kết quả cho "${escapeHtml(text)}"</h1>
-        ${tracks.length ? `<h2>Bài hát</h2>${rowsHtml(tracks)}` : ""}
+
+    const kind = state.searchKind;
+    const none = `<p class="empty">Không có kết quả ở mục này.</p>`;
+    const sections = {
+      all: () => `
+        <div class="search-top">
+          <section><h2>Kết quả hàng đầu</h2>${topResult(tracks, artists, playlists, rank)}</section>
+          ${tracks.length ? `<section><h2>Bài hát</h2>${rowsHtml(tracks.slice(0, SEARCH_PREVIEW))}</section>` : ""}
+        </div>
         ${shelf("Nghệ sĩ", artists.slice(0, CARD_LIMIT).map(artistCard))}
-        ${shelf("Playlist", playlists.map(playlistCard))}
+        ${shelf("Playlist", playlists.map(playlistCard))}`,
+      tracks: () => (tracks.length ? rowsHead + rowsHtml(tracks) : none),
+      artists: () => shelf("Nghệ sĩ", artists.map(artistCard)) || none,
+      playlists: () => shelf("Playlist", playlists.map(playlistCard)) || none,
+    };
+    return `
+      <div class="page page-search">
+        <h1 class="visually-hidden">Kết quả cho "${escapeHtml(text)}"</h1>
+        <div class="chips" role="group" aria-label="Lọc kết quả">
+          ${Object.entries(SEARCH_KINDS)
+            .map(
+              ([key, label]) =>
+                `<button type="button" class="chip" data-action="search-kind" data-value="${key}" aria-pressed="${key === kind}">${label}</button>`,
+            )
+            .join("")}
+        </div>
+        ${sections[kind]()}
       </div>`;
+  }
+
+  function topResult(tracks, artists, playlists, rank) {
+    const [name] = artists;
+    const [playlist] = playlists;
+    const [track] = tracks;
+    const best = [
+      name && { rank: rank(name), html: () => cardHtml("artist", name, name, "Nghệ sĩ") },
+      playlist && { rank: rank(playlist.name), html: () => playlistCard(playlist) },
+      track && { rank: rank(track.title), html: () => trackCard(track, "play-row") },
+    ]
+      .filter(Boolean)
+      .sort((a, b) => a.rank - b.rank)[0];
+    return `<div class="top-result">${best.html()}</div>`;
   }
 
   function sortedTracks() {
@@ -611,7 +841,7 @@
     const tracks = tracksOf(context.ids);
     state.list = { context, tracks, playlist };
 
-    const label = { artist: "Nghệ sĩ", playlist: "Playlist" }[kind] || "Bộ sưu tập";
+    const label = { playlist: "Playlist" }[kind] || "Bộ sưu tập";
     const empty = {
       liked: "Bấm trái tim cạnh một bài hát để lưu vào đây.",
       playlist: isEditor()
@@ -620,7 +850,8 @@
     }[kind];
 
     return `
-      <div class="page page-list" data-kind="${kind}">
+      <div class="page page-list" data-kind="${kind}" ${tracks.length && playlist ? `data-tint="${escapeHtml(tracks[0].cover)}"` : ""}>
+        ${stickyBar(context.name)}
         <header class="hero">
           ${coverHtml(kind, value)}
           <div>
@@ -631,26 +862,12 @@
           </div>
         </header>
         <div class="list-tools">
-          <button type="button" class="round round-main round-big" data-action="play-list" aria-label="Phát ${escapeHtml(context.name)}" ${tracks.length ? "" : "disabled"}>
-            ${icon("play", "i-play")}${icon("pause", "i-pause")}
-          </button>
-          <button type="button" class="round toggle" data-action="shuffle" aria-label="Trộn bài" aria-pressed="${player.shuffle}">${icon("shuffle")}</button>
+          ${bigPlay(context.name, !tracks.length)}
           ${playlist ? `<button type="button" class="round editor-only" data-action="playlist-menu" data-value="${escapeHtml(value)}" aria-haspopup="menu" aria-label="Tùy chọn playlist">${icon("more")}</button>` : ""}
           <input type="search" id="listFilter" aria-label="Tìm trong danh sách" placeholder="Tìm trong danh sách…" value="${escapeHtml(state.listFilter)}" autocomplete="off" />
-          <select id="listSort" aria-label="Sắp xếp">
-            ${[
-              ["custom", "Thứ tự mặc định"],
-              ["title", "Tên bài"],
-              ["artist", "Nghệ sĩ"],
-              ["duration", "Thời lượng"],
-            ]
-              .map(
-                ([key, text]) =>
-                  `<option value="${key}" ${key === state.listSort ? "selected" : ""}>${text}</option>`,
-              )
-              .join("")}
-          </select>
+          <button type="button" class="btn btn-quiet" data-action="view-menu" aria-haspopup="menu"><span id="listSort">${SORTS[state.listSort]}</span>${icon("queue")}</button>
         </div>
+        ${tracks.length ? rowsHead : ""}
         <div id="listRows">${tracks.length ? rowsHtml(sortedTracks()) : `<p class="empty">${empty || ""}</p>`}</div>
       </div>`;
   }
@@ -669,10 +886,29 @@
     if (!state.tracks.length) return;
 
     if (name === "search") view.innerHTML = searchHtml(value);
-    else if (["all", "liked", "artist", "playlist"].includes(name)) {
+    else if (name === "artist") view.innerHTML = artistHtml(value);
+    else if (["all", "liked", "playlist"].includes(name)) {
       view.innerHTML = listHtml(name, value);
     } else view.innerHTML = homeHtml();
     paintPlaying();
+    void applyTint();
+    watchSticky();
+  }
+
+  let stickyWatcher = null;
+  function watchSticky() {
+    stickyWatcher?.disconnect();
+    const bar = view.querySelector(".sticky-bar");
+    if (!bar) return;
+    stickyWatcher = new IntersectionObserver(
+      ([entry]) => {
+        const passed = !entry.isIntersecting && entry.boundingClientRect.top < 200;
+        bar.classList.toggle("is-shown", passed);
+        bar.inert = !passed;
+      },
+      { root: main },
+    );
+    stickyWatcher.observe(view.querySelector(".round-big"));
   }
 
   /* ===== Thư viện ===== */
@@ -695,8 +931,17 @@
     if (state.libraryFilter === "artists") {
       list.innerHTML = [...state.artists.keys()]
         .filter(matches)
-        .sort((a, b) => a.localeCompare(b, "vi"))
-        .map((name) => libraryItem("artist", name, name, "Nghệ sĩ"))
+        .sort(
+          (a, b) => isFollowed(b) - isFollowed(a) || a.localeCompare(b, "vi"),
+        )
+        .map((name) =>
+          libraryItem(
+            "artist",
+            name,
+            name,
+            isFollowed(name) ? "Nghệ sĩ, đang theo dõi" : "Nghệ sĩ",
+          ),
+        )
         .join("");
       list.scrollTop = scroll;
       return;
@@ -712,6 +957,9 @@
         `${item.songs.length} bài hát`,
         item.favorite,
       ]),
+      ...(state.libraryFilter ? [] : state.followed)
+        .filter((name) => state.artists.has(name))
+        .map((name) => ["artist", name, name, "Nghệ sĩ"]),
     ].filter(([, , title]) => matches(title));
 
     const status = {
@@ -847,7 +1095,7 @@
 
     for (const tab of ["now", "queue"]) {
       document
-        .querySelector(`[data-action="panel-${tab}"]`)
+        .querySelector(`.extra [data-action="panel-${tab}"]`)
         .setAttribute(
           "aria-pressed",
           String(sidePanel.open && state.panelTab === tab),
@@ -914,7 +1162,7 @@
     menu.innerHTML = items
       .map(
         (item, index) =>
-          `<button type="button" role="menuitem" tabindex="-1" data-index="${index}" class="${item.danger ? "is-danger" : ""}">${escapeHtml(item.label)}</button>`,
+          `<button type="button" ${item.checked === undefined ? 'role="menuitem"' : `role="menuitemradio" aria-checked="${item.checked}"`} tabindex="-1" data-index="${index}" class="${item.danger ? "is-danger" : ""}">${escapeHtml(item.label)}</button>`,
       )
       .join("");
     // Hộp thoại đang mở khóa mọi thứ bên ngoài, nên menu phải nằm trong nó.
@@ -1008,6 +1256,10 @@
         },
       },
     ];
+    items.push({
+      label: "Sao chép liên kết",
+      run: () => copyLink(link("playlist", id)),
+    });
     if (!isEditor()) return items;
     return [
       ...items,
@@ -1018,6 +1270,48 @@
       },
       { label: "Xóa playlist", danger: true, run: () => deletePlaylist(id) },
     ];
+  }
+
+  function artistMenu(name) {
+    return [
+      {
+        label: "Thêm tất cả vào hàng đợi",
+        run: () => {
+          player.enqueue(state.list.context.ids);
+          notify(`Đã thêm các bài của ${name} vào hàng đợi.`);
+        },
+      },
+      {
+        label: isFollowed(name) ? "Bỏ theo dõi" : "Theo dõi",
+        run: () => toggleFollow(name),
+      },
+      { label: "Sao chép liên kết", run: () => copyLink(link("artist", name)) },
+    ];
+  }
+
+  function viewMenu() {
+    const sorts = Object.entries(SORTS).map(([key, label]) => ({
+      label,
+      checked: key === state.listSort,
+      run: () => {
+        state.listSort = key;
+        $("listSort").textContent = label;
+        renderListRows();
+      },
+    }));
+    const layouts = [
+      ["Xem dạng danh sách", false],
+      ["Xem dạng gọn", true],
+    ].map(([label, compact]) => ({
+      label,
+      checked: compact === state.compact,
+      run: () => {
+        state.compact = compact;
+        store(COMPACT_KEY, compact ? [1] : []);
+        renderListRows();
+      },
+    }));
+    return [...sorts, ...layouts];
   }
 
   menu.addEventListener("click", (event) => {
@@ -1173,6 +1467,7 @@
     state.route = readRoute();
     state.listFilter = "";
     state.listSort = "custom";
+    state.artistExpanded = false;
 
     const { name, value } = state.route;
     document.body.dataset.view = name;
@@ -1268,6 +1563,20 @@
       openMenuAt(event, button, trackMenu(trackIdOf(button))),
     "playlist-menu": (button, event) =>
       openMenuAt(event, button, playlistMenu(button.dataset.value)),
+    "artist-menu": (button, event) =>
+      openMenuAt(event, button, artistMenu(button.dataset.value)),
+    "view-menu": (button, event) => openMenuAt(event, button, viewMenu()),
+    follow: (button) => toggleFollow(button.dataset.value),
+    "see-more": () => {
+      state.artistExpanded = !state.artistExpanded;
+      renderView();
+      view.querySelector(".see-more").focus({ preventScroll: true });
+    },
+    "search-kind": (button) => {
+      state.searchKind = button.dataset.value;
+      renderView();
+      view.querySelector('.chip[aria-pressed="true"]').focus();
+    },
     "open-now": () => openPanel("now"),
     "panel-now": () => togglePanel("now"),
     "panel-queue": () => togglePanel("queue"),
@@ -1386,9 +1695,14 @@
   $("librarySearch").addEventListener("input", renderLibrary);
   all("[data-filter]").forEach((button) =>
     button.addEventListener("click", () => {
-      state.libraryFilter = button.dataset.filter;
+      // Bấm lại bộ lọc đang chọn thì bỏ lọc, giống Spotify.
+      const { filter } = button.dataset;
+      state.libraryFilter = state.libraryFilter === filter ? "" : filter;
       all("[data-filter]").forEach((item) =>
-        item.setAttribute("aria-pressed", String(item === button)),
+        item.setAttribute(
+          "aria-pressed",
+          String(item.dataset.filter === state.libraryFilter),
+        ),
       );
       renderLibrary();
     }),
@@ -1401,12 +1715,6 @@
     state.listFilter = event.target.value;
     renderListRows();
   });
-  view.addEventListener("change", (event) => {
-    if (event.target.id !== "listSort") return;
-    state.listSort = event.target.value;
-    renderListRows();
-  });
-
   all("[data-progress]").forEach((input) =>
     input.addEventListener("input", () => player.seek(input.value / 100)),
   );
