@@ -1,0 +1,2 @@
+# Nhạc phát từ Cloudinary (trường src trong music.json), không đưa lên Vercel.
+assets/music/*.mp3
