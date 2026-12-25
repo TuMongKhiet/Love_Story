@@ -140,6 +140,37 @@ function handleSessionExpired(openLogin) {
   }
 }
 
+/* Máy chủ miễn phí ngủ khi vắng khách, lần mở đầu có thể chờ gần một phút.
+   Báo rõ đang tải hay lỗi, để khách không tưởng là trang chưa có gì. */
+const SLOW_LOAD_MS = 5000;
+const slowLoadTimers = new Map();
+
+function showLoading(element, text) {
+  element.innerHTML = `<p class="empty" role="status">${text}</p>`;
+  clearTimeout(slowLoadTimers.get(element));
+  slowLoadTimers.set(
+    element,
+    setTimeout(() => {
+      element.firstElementChild.textContent =
+        "Máy chủ đang khởi động, có thể mất khoảng một phút…";
+    }, SLOW_LOAD_MS),
+  );
+}
+
+function endLoading(element) {
+  clearTimeout(slowLoadTimers.get(element));
+}
+
+function showLoadError(element, text, retry) {
+  endLoading(element);
+  element.innerHTML = `
+    <div class="empty" role="status">
+      <p>${text}</p>
+      <button type="button" class="btn btn-secondary">Thử lại</button>
+    </div>`;
+  element.querySelector("button").addEventListener("click", retry);
+}
+
 // Bản ghi cũ lưu 00:00 UTC (tức 07:00 giờ Việt Nam). Hiểu đó là 00:00 giờ Việt Nam.
 function parseLoveStartDate(value) {
   const parsed = new Date(value);
@@ -390,6 +421,10 @@ if (authModal) {
   });
 }
 
+$("showPassword").addEventListener("change", (event) => {
+  $("loginPassword").type = event.target.checked ? "text" : "password";
+});
+
 const loginForm = $("loginForm");
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
@@ -411,7 +446,12 @@ if (loginForm) {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        showMessage(modalMessage, data.message || "Đăng nhập thất bại.");
+        const hint =
+          res.status === 401 ? " Lưu ý chữ hoa và chữ thường." : "";
+        showMessage(
+          modalMessage,
+          (data.message || "Đăng nhập thất bại.") + hint,
+        );
         return;
       }
 
@@ -419,6 +459,7 @@ if (loginForm) {
       setUser(data.user);
 
       loginForm.reset();
+      $("loginPassword").type = "password";
       authModal.close();
 
       updateAuthUI();
@@ -682,14 +723,22 @@ async function deleteTimelineEventOnServer(id) {
 }
 
 async function loadTimeline() {
+  if (!timelineCache.length) showLoading(timelineList, "Đang tải dòng thời gian…");
   try {
     const remoteEvents = await fetchTimelineEventsFromApi();
+    endLoading(timelineList);
     timelineCache = sortTimelineEvents(remoteEvents);
     renderTimeline(timelineCache);
   } catch (error) {
     console.error("Load timeline error:", error);
-    timelineCache = [];
-    renderTimeline(timelineCache);
+    endLoading(timelineList);
+    // Đã có dữ liệu trên màn hình thì giữ lại, không xóa vì một lần mất mạng.
+    if (timelineCache.length) return;
+    showLoadError(
+      timelineList,
+      "Chưa tải được dòng thời gian.",
+      reloadWholePageData,
+    );
   }
 }
 

@@ -4,6 +4,11 @@
 const SLIDE_INTERVAL_MS = 5000;
 const MAX_UPLOAD = 10;
 
+// Giới hạn mỗi ảnh của gói Cloudinary miễn phí là 10 MB và 25 triệu điểm ảnh.
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+const MAX_PHOTO_PIXELS = 25_000_000;
+const SHRUNK_PHOTO_EDGE = 3000;
+
 let memoryCache = [];
 const commentsCache = {};
 let currentSlideIndex = 0;
@@ -56,11 +61,17 @@ document.addEventListener(
 /* ===== Tải và vẽ danh sách ===== */
 
 async function loadMemories() {
+  if (!memoryCache.length) {
+    showLoading(memoryGrid, "Đang tải kỷ niệm…");
+    $("slideshowEmpty").textContent = "Đang tải ảnh…";
+  }
   try {
     const res = await apiFetch("/api/memories", { headers: getAuthHeaders() });
     const data = await res.json().catch(() => []);
-    if (!res.ok) return;
+    if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
 
+    endLoading(memoryGrid);
+    $("slideshowEmpty").textContent = "Chưa có ảnh nào";
     memoryCache = Array.isArray(data) ? data : [];
     renderMemories();
     renderMemoryReel();
@@ -68,6 +79,15 @@ async function loadMemories() {
     startSlideshowAuto();
   } catch (error) {
     console.error("Load memories error:", error);
+    endLoading(memoryGrid);
+    // Đã có album trên màn hình thì giữ lại.
+    if (memoryCache.length) return;
+    $("slideshowEmpty").textContent = "Chưa tải được ảnh";
+    showLoadError(
+      memoryGrid,
+      "Chưa tải được kỷ niệm. Máy chủ có thể đang khởi động.",
+      reloadWholePageData,
+    );
   }
 }
 
@@ -419,6 +439,36 @@ function renderPhotoPreviews() {
   $("photoPreviews").innerHTML = [...kept, ...added].join("");
 }
 
+// Ảnh vượt giới hạn thì thu nhỏ trước khi tải lên. Ảnh vừa đủ giữ nguyên bản gốc.
+async function fitForUpload(file) {
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) return file;
+
+  const { width, height } = bitmap;
+  if (file.size <= MAX_PHOTO_BYTES && width * height <= MAX_PHOTO_PIXELS) {
+    bitmap.close();
+    return file;
+  }
+
+  const scale = Math.min(1, SHRUNK_PHOTO_EDGE / Math.max(width, height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  const blob = await new Promise((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.9),
+  );
+  if (!blob) return file;
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+    type: "image/jpeg",
+  });
+}
+
 function clearNewPhotos() {
   newPhotos.forEach((photo) => URL.revokeObjectURL(photo.url));
   newPhotos = [];
@@ -518,12 +568,15 @@ $("memoryForm").addEventListener("submit", async (event) => {
   formData.append("description", $("memoryDescription").value.trim());
   formData.append("memoryDate", $("memoryDate").value);
   if (editingId) formData.append("keepImages", JSON.stringify(keptImages));
-  newPhotos.forEach((photo) => formData.append("images", photo.file));
-
   const button = $("saveMemoryBtn");
   const label = button.textContent;
   button.disabled = true;
   button.textContent = "Đang lưu…";
+
+  // Lần lượt từng ảnh để điện thoại không hết bộ nhớ.
+  for (const { file } of [...newPhotos]) {
+    formData.append("images", await fitForUpload(file));
+  }
 
   const saved = await sendChange(
     editingId ? `/api/memories/${editingId}` : "/api/memories",
