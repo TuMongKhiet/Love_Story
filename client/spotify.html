@@ -20,6 +20,15 @@
   <body data-view="home">
     <svg hidden>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 3 10.500V21h6.500v-6h5v6H21V10.500z" /></symbol>
+      <symbol id="i-home-line" viewBox="0 0 24 24"><path d="M12 3 3 10.500V21h6.500v-6h5v6H21V10.500zm0 2.600 7 5.800V19h-2.500v-6h-9v6H5v-7.600z" /></symbol>
+      <symbol id="i-browse" viewBox="0 0 24 24"><path d="M6 3h12v2H6zM4 7h16v2H4zM2 11h20l-1.500 10h-17zm2.300 2 .9 6h13.600l.9-6zM9 15h6v2H9z" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM4 21c0-4.400 3.600-7 8-7s8 2.600 8 7h-2c0-3.200-2.700-5-6-5s-6 1.800-6 5z" /></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 4l11-2v14.500a3.500 3.500 0 1 1-2-3.200V7l-7 1.300v10.200a3.500 3.500 0 1 1-2-3.200z" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 7H7a5 5 0 0 0 0 10h3v-2H7a3 3 0 0 1 0-6h3zm4 0v2h3a3 3 0 0 1 0 6h-3v2h3a5 5 0 0 0 0-10zM8 11h8v2H8z" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M16.500 3 21 7.500 8.500 20H4v-4.500zm0 2.800L6 16.300V18h1.700L18.200 7.500z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7zm2.200 2 .6 8h6.400l.6-8z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M8 3h8v2l-1 1v5l3 3v2h-5v6h-2v-6H6v-2l3-3V6L8 5z" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 16l7-7 7 7 1.500-1.500L12 6l-8.500 8.500z" /></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.500 3a7.500 7.500 0 1 0 4.700 13.400l4.700 4.700 1.500-1.500-4.700-4.700A7.500 7.500 0 0 0 10.500 3zm0 2.100a5.400 5.400 0 1 1 0 10.800 5.400 5.400 0 0 1 0-10.800z" /></symbol>
       <symbol id="i-lib" viewBox="0 0 24 24"><path d="M3 3h2.200v18H3zM8 3h2.200v18H8zM13.300 3.700l2-.7 5.700 17.300-2 .7z" /></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" /></symbol>
@@ -45,16 +54,10 @@
 
     <div class="app">
       <header class="topbar">
-        <div class="topbar-start">
-          <a class="brand" href="./index.html" translate="no" aria-label="Luvify, về trang chính">Luvify</a>
-          <div class="history">
-            <button type="button" class="round" data-action="back" aria-label="Quay lại"><svg aria-hidden="true"><use href="#i-back" /></svg></button>
-            <button type="button" class="round" data-action="forward" aria-label="Đi tới"><svg aria-hidden="true"><use href="#i-fwd" /></svg></button>
-          </div>
-        </div>
+        <a class="brand" href="#/" translate="no" aria-label="Luvify, về trang chủ">Luvify</a>
 
         <div class="topbar-search">
-          <a class="round home-link" href="#/" aria-label="Trang chủ Luvify"><svg aria-hidden="true"><use href="#i-home" /></svg></a>
+          <a class="round home-link" href="#/" aria-label="Trang chủ"><svg aria-hidden="true" class="home-line"><use href="#i-home-line" /></svg><svg aria-hidden="true" class="home-solid"><use href="#i-home" /></svg></a>
           <form class="search-box" id="searchForm" role="search">
             <svg aria-hidden="true"><use href="#i-search" /></svg>
             <input
@@ -64,10 +67,17 @@
               placeholder="Bạn muốn nghe gì?"
               autocomplete="off"
             />
+            <kbd aria-hidden="true">Ctrl</kbd><kbd aria-hidden="true">K</kbd>
+            <a class="round browse-link" href="#/search" aria-label="Duyệt tìm"><svg aria-hidden="true"><use href="#i-browse" /></svg></a>
           </form>
         </div>
 
         <div class="topbar-user">
+          <nav class="topbar-links" aria-label="Trang chính">
+            <a href="./index.html">Trang chính</a>
+            <a class="wide-only" href="./index.html#gallery">Album ảnh</a>
+            <a class="wide-only" href="./index.html#timeline">Dòng thời gian</a>
+          </nav>
           <span id="userBadge" hidden></span>
           <button id="loginBtn" class="btn btn-main" type="button">Đăng nhập</button>
           <button id="logoutBtn" class="btn" type="button" hidden>Đăng xuất</button>
@@ -76,10 +86,8 @@
 
       <aside class="library panel" aria-label="Thư viện">
         <div class="library-head">
-          <h2><svg aria-hidden="true"><use href="#i-lib" /></svg> Thư viện</h2>
-          <button id="createPlaylistBtn" class="btn editor-only" type="button">
-            <svg aria-hidden="true"><use href="#i-plus" /></svg> Tạo playlist
-          </button>
+          <h2><button type="button" id="libraryToggle" data-action="narrow-library" aria-expanded="true" aria-controls="libraryList"><svg aria-hidden="true"><use href="#i-lib" /></svg><span>Thư viện</span></button></h2>
+          <button id="createPlaylistBtn" class="round" type="button" data-action="new-playlist" aria-label="Tạo playlist"><svg aria-hidden="true"><use href="#i-plus" /></svg></button>
         </div>
         <div class="chips" role="group" aria-label="Lọc thư viện">
           <button class="chip" type="button" data-filter="playlists" aria-pressed="false">Playlist</button>
@@ -170,6 +178,15 @@
       </nav>
     </div>
 
+    <div id="tip" class="tip" popover="manual" aria-hidden="true"></div>
+    <div id="coach" class="coach" popover="auto" role="dialog" aria-labelledby="coachTitle">
+      <h2 id="coachTitle">Tạo playlist</h2>
+      <p>Đăng nhập để tạo và sửa playlist.</p>
+      <div>
+        <button type="button" data-action="coach-close">Để sau</button>
+        <button type="button" class="btn btn-main" data-action="coach-login">Đăng nhập</button>
+      </div>
+    </div>
     <div id="menu" class="menu" role="menu" popover="auto"></div>
 
     <dialog id="playlistModal" class="modal" aria-labelledby="playlistModalTitle">
