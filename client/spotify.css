@@ -1525,6 +1525,31 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+/* Khung giữa có thể hẹp dù màn hình rộng (khi mở bảng Đang phát), nên đo theo khung. */
+#view {
+  container-type: inline-size;
+}
+
+@container (max-width: 760px) {
+  .search-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 640px) {
+  .page-artist .row-plays {
+    display: none;
+  }
+
+  .page-artist .row {
+    grid-template-columns: 44px 44px minmax(0, 1fr) 44px 48px 44px;
+  }
+
+  .page-artist .is-compact .row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px 48px 44px;
+  }
+}
+
 /* ===== Điện thoại ===== */
 @media (max-width: 800px) {
   .app {
