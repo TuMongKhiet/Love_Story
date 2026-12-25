@@ -56,6 +56,9 @@ Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở
 - Bài đã thích và nghe gần đây lưu trong trình duyệt; playlist lưu trên máy chủ và chỉ người sửa được đổi.
 - Menu phải nằm trong hộp thoại đang mở toàn màn hình, nếu không sẽ không bấm được.
 - Dùng tên Luvify và màu riêng, không dùng logo Spotify.
+- Nền đen trung tính, hồng rượu chỉ để nhấn. Đầu trang lấy màu từ bìa qua `[data-tint]` và biến `--glow`; ảnh bìa phải cho phép CORS, nếu không thì giữ màu mặc định.
+- Theo dõi nghệ sĩ, số lần nghe và kiểu xem Gọn lưu theo từng thiết bị. Không bịa số người nghe, album hay tiểu sử.
+- Mỗi nghệ sĩ một cách viết tên trong `music.json`, nhiều người thì ngăn bằng dấu phẩy, nếu không sẽ tách thành hai trang.
 
 ## Trước khi phát hành
 

@@ -1,20 +1,20 @@
-/* Luvify: bố cục ba cột như ứng dụng nghe nhạc, màu và chữ của trang chính. */
+/* Luvify: bố cục ba cột như ứng dụng nghe nhạc, nền trung tính, điểm nhấn hồng của trang chính. */
 :root {
-  --film: #170c12;
-  --panel: #23141c;
-  --raised: #35212b;
-  --hover: #45303a;
-  --text: #fbeef2;
-  --muted: #cdaab6;
+  --film: #000000;
+  --panel: #121212;
+  --raised: #242424;
+  --hover: #333333;
+  --text: #ffffff;
+  --muted: #b3b3b3;
   --rose: #ee8ba6;
   --wine: #6d1f3c;
-  --track: #80666f;
-  --soft: #ecd0d9;
+  --track: #6b6b6b;
+  --soft: #e6e6e6;
   --glow: #531e35;
   --berry: #8a3355;
   --blush: #ffc2d2;
   --danger: #ffb1b1;
-  --line: rgba(251, 238, 242, 0.14);
+  --line: rgba(255, 255, 255, 0.14);
   --display: "Yeseva One", Georgia, serif;
   --body: "Be Vietnam Pro", system-ui, sans-serif;
   --radius: 10px;
@@ -57,8 +57,8 @@ ol {
 
 h1,
 h2 {
-  font-family: var(--display);
-  font-weight: 400;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -69,7 +69,7 @@ h1 {
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 
 h3 {
@@ -461,6 +461,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .library-head h2 {
+  letter-spacing: 0;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -606,11 +608,11 @@ input[type="range"]::-moz-range-thumb {
 
 .tile {
   border-radius: 6px;
-  background: rgba(251, 238, 242, 0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .tile:hover {
-  background: rgba(251, 238, 242, 0.18);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .tile a {
@@ -714,9 +716,11 @@ input[type="range"]::-moz-range-thumb {
   min-width: 0;
 }
 
-.hero h1 {
+.hero h1,
+.banner h1 {
   margin: 4px 0 10px;
-  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  font-size: clamp(2rem, 5vw, 4.8rem);
+  line-height: 1.1;
 }
 
 .hero .muted {
@@ -735,9 +739,207 @@ input[type="range"]::-moz-range-thumb {
   margin-left: auto;
 }
 
-.list-tools select {
+.list-tools .btn {
   flex: none;
-  width: auto;
+}
+
+.btn-quiet {
+  border-color: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ===== Thanh dính ===== */
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  margin: -24px -24px -40px;
+  padding: 0 24px;
+  background: var(--glow);
+  opacity: 0;
+}
+
+.sticky-bar.is-shown {
+  opacity: 1;
+}
+
+.sticky-bar strong {
+  overflow: hidden;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Trang nghệ sĩ ===== */
+.page-artist {
+  padding: 0;
+}
+
+.page-artist .sticky-bar {
+  margin: 0 0 -64px;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(260px, 42vh, 400px);
+  padding: 24px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.banner > div {
+  max-width: 62%;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+}
+
+.banner img {
+  position: absolute;
+  z-index: -1;
+  height: 100%;
+}
+
+.banner-back {
+  inset: 0;
+  width: 100%;
+  filter: blur(28px) brightness(0.45);
+  scale: 1.2;
+}
+
+.banner-photo {
+  top: 0;
+  right: 0;
+  width: min(60%, 520px);
+  mask-image: linear-gradient(to right, transparent, black 45%);
+}
+
+.page-body {
+  padding: 0 24px 24px;
+  background: linear-gradient(var(--glow), transparent 260px);
+}
+
+.page-body .list-tools {
+  margin-top: 0;
+  padding-top: 24px;
+}
+
+.page-artist .rows {
+  margin-top: 10px;
+}
+
+.page-artist .row {
+  grid-template-columns: 44px 44px minmax(0, 1fr) 110px 44px 48px 44px;
+}
+
+.row-plays {
+  display: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.page-artist .row-plays {
+  display: block;
+}
+
+.see-more {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.see-more:hover,
+.shelf-head a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.shelf-head a {
+  flex: none;
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* ===== Tìm kiếm ===== */
+.search-top {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.search-top > :only-child {
+  grid-column: 1 / -1;
+}
+
+.search-top h2 {
+  margin-bottom: 10px;
+}
+
+.top-result .card {
+  padding: 20px;
+  background: var(--raised);
+}
+
+.top-result .card:hover {
+  background: var(--hover);
+}
+
+.top-result .cover {
+  width: 110px;
+}
+
+.top-result strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.top-result .card-play {
+  bottom: 20px;
+}
+
+.search-top .row {
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px 48px 44px;
+}
+
+.page-search .rows-head {
+  margin-top: 20px;
+}
+
+/* ===== Nút mở lại bảng ===== */
+.side-strip {
+  grid-area: side;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  color: var(--muted);
+}
+
+.side-strip:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.side-panel[open] + .side-strip {
+  display: none;
 }
 
 .empty {
@@ -747,6 +949,29 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ===== Hàng bài hát ===== */
+.rows-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 48px 44px;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin-bottom: 10px;
+  padding-right: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.rows-head span:first-child {
+  text-align: center;
+}
+
+.rows-head svg {
+  width: 17px;
+  height: 17px;
+  justify-self: end;
+}
+
 .row {
   display: grid;
   grid-template-columns: 44px 44px minmax(0, 1fr) 44px 48px 44px;
@@ -761,7 +986,7 @@ input[type="range"]::-moz-range-thumb {
 
 .row:hover,
 .row:focus-within {
-  background: rgba(251, 238, 242, 0.09);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .row img,
@@ -857,6 +1082,28 @@ input[type="range"]::-moz-range-thumb {
 .lib-item.is-drop {
   outline: 2px solid var(--rose);
   outline-offset: -2px;
+}
+
+/* Dạng gọn: một dòng mỗi bài, không ảnh. */
+.is-compact .row {
+  grid-template-columns: 44px minmax(0, 1fr) 44px 48px 44px;
+  min-height: 44px;
+  contain-intrinsic-size: auto 44px;
+}
+
+.page-artist .is-compact .row {
+  grid-template-columns: 44px minmax(0, 1fr) 110px 44px 48px 44px;
+}
+
+.is-compact .row > img {
+  display: none;
+}
+
+.is-compact .row-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
 }
 
 /* ===== Bảng Đang phát ===== */
@@ -1090,6 +1337,15 @@ input[type="range"]::-moz-range-thumb {
   outline-offset: -3px;
 }
 
+.menu [aria-checked="true"] {
+  color: var(--rose);
+}
+
+.menu [aria-checked="true"]::after {
+  content: "✓";
+  float: right;
+}
+
 .menu .is-danger {
   color: var(--danger);
 }
@@ -1188,6 +1444,10 @@ input[type="range"]::-moz-range-thumb {
 
 /* ===== Chuyển động ===== */
 @media (prefers-reduced-motion: no-preference) {
+  .sticky-bar {
+    transition: opacity 0.2s ease-out;
+  }
+
   .round,
   .btn,
   .card-play {
@@ -1244,6 +1504,14 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 1000px) {
+  .side-strip {
+    display: none;
+  }
+
+  .search-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .history {
     display: none;
   }
@@ -1368,18 +1636,58 @@ input[type="range"]::-moz-range-thumb {
     margin: 0;
   }
 
-  .list-tools select {
-    order: 1;
-  }
-
   .row {
     grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
     padding: 0;
   }
 
   .row-play,
-  .row-time {
+  .row-time,
+  .rows-head,
+  .page-artist .row-plays {
     display: none;
+  }
+
+  .page-artist .row,
+  .search-top .row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+  }
+
+  .is-compact .row,
+  .page-artist .is-compact .row {
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+  }
+
+  .sticky-bar {
+    height: 56px;
+    margin: -16px -16px -40px;
+    padding: 0 16px;
+  }
+
+  .page-artist {
+    padding: 0;
+  }
+
+  .page-artist .sticky-bar {
+    margin: 0 0 -56px;
+  }
+
+  .banner {
+    min-height: 300px;
+    padding: 16px;
+  }
+
+  .banner > div {
+    max-width: none;
+  }
+
+  .banner-photo {
+    width: 100%;
+    mask-image: linear-gradient(black 40%, transparent);
+  }
+
+  .page-body {
+    padding: 0 16px 16px;
   }
 
   .playerbar {
