@@ -7,7 +7,7 @@ const getCommentsByMemory = async (req, res) => {
     const { memoryId } = req.params;
 
     const comments = await Comment.find({ memory: memoryId })
-      .populate("user", "username role")
+      .populate("user", "username displayName role")
       .sort({ createdAt: -1 });
 
     return res.status(200).json(comments);
@@ -60,7 +60,7 @@ const createComment = async (req, res) => {
 
     const populatedComment = await Comment.findById(comment._id).populate(
       "user",
-      "username role",
+      "username displayName role",
     );
 
     return res.status(201).json({
@@ -81,7 +81,7 @@ const deleteComment = async (req, res) => {
 
     const comment = await Comment.findById(commentId).populate(
       "user",
-      "username role",
+      "username displayName role",
     );
 
     if (!comment) {

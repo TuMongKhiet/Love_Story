@@ -2,6 +2,22 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 
+// Hai tài khoản, mỗi người một tài khoản, khai báo bằng biến môi trường.
+// PARTNER_* có thể để trống: khi đó website chạy với một tài khoản như trước.
+const getAccounts = () =>
+  [
+    {
+      username: (process.env.EDITOR_USERNAME || "").trim(),
+      password: process.env.EDITOR_PASSWORD || "",
+      displayName: (process.env.EDITOR_DISPLAY_NAME || "Nhật").trim(),
+    },
+    {
+      username: (process.env.PARTNER_USERNAME || "").trim(),
+      password: process.env.PARTNER_PASSWORD || "",
+      displayName: (process.env.PARTNER_DISPLAY_NAME || "Bình").trim(),
+    },
+  ].filter((account) => account.username && account.password);
+
 const generateToken = (user) => {
   return jwt.sign(
     {
@@ -22,11 +38,10 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   try {
-    const editorUsername = (process.env.EDITOR_USERNAME || "").trim();
-    const editorPassword = process.env.EDITOR_PASSWORD || "";
+    const accounts = getAccounts();
     const jwtSecret = process.env.JWT_SECRET || "";
 
-    if (!editorUsername || !editorPassword || !jwtSecret) {
+    if (!accounts.length || !jwtSecret) {
       return res.status(500).json({
         message: "Thieu cau hinh dang nhap hoac JWT_SECRET trong bien moi truong.",
       });
@@ -36,27 +51,36 @@ const login = async (req, res) => {
 
     if (!username || !password) {
       return res.status(400).json({
-        message: "Vui long nhap day du tai khoan va mat khau.",
+        message: "Vui lòng nhập đầy đủ tài khoản và mật khẩu.",
       });
     }
 
-    if (username !== editorUsername || password !== editorPassword) {
+    const account = accounts.find(
+      (item) => item.username === username && item.password === password,
+    );
+
+    if (!account) {
       return res.status(401).json({
-        message: "Sai tai khoan hoac mat khau.",
+        message: "Sai tài khoản hoặc mật khẩu.",
       });
     }
 
-    let user = await User.findOne({ username: editorUsername });
+    let user = await User.findOne({ username: account.username });
 
     if (!user) {
-      const hashedPassword = await bcrypt.hash(`${editorPassword}|${jwtSecret}`, 10);
+      const hashedPassword = await bcrypt.hash(`${account.password}|${jwtSecret}`, 10);
       user = await User.create({
-        username: editorUsername,
+        username: account.username,
+        displayName: account.displayName,
         password: hashedPassword,
         role: "admin",
       });
-    } else if (user.role !== "admin") {
+    } else if (
+      user.role !== "admin" ||
+      user.displayName !== account.displayName
+    ) {
       user.role = "admin";
+      user.displayName = account.displayName;
       await user.save();
     }
 
@@ -68,6 +92,7 @@ const login = async (req, res) => {
       user: {
         id: user._id,
         username: user.username,
+        displayName: user.displayName,
         role: user.role,
       },
     });

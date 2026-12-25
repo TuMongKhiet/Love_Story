@@ -1,498 +1,331 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nhat & Binh - Love Story</title>
-    <link rel="icon" type="image/png" href="./assets/images/Nen.jpg" />
+    <title>Nhật & Bình</title>
+    <meta name="description" content="Album kỷ niệm của Phước Nhật và Bội Bình." />
+    <meta name="theme-color" content="#f8eff1" />
+    <link rel="icon" type="image/jpeg" href="./assets/images/Nen.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+    <script src="./album.js" defer></script>
+    <script src="./milestones.js" defer></script>
   </head>
   <body>
     <header class="navbar">
       <div class="container nav-inner">
-        <div class="brand">
-          <a href="./index.html">Nhat & Binh</a>
-        </div>
+        <a class="brand" href="#hero">Nhật & Bình</a>
 
         <button
           class="nav-toggle"
           id="navToggle"
           type="button"
-          aria-label="Open menu"
+          aria-label="Mở menu"
           aria-expanded="false"
           aria-controls="mobileNav"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
 
         <div class="nav-panel" id="mobileNav">
-          <nav class="nav-links" aria-label="Primary">
-            <a href="#hero">Home</a>
-            <a href="#counter">Counter</a>
-            <a href="#about">About Us</a>
-            <a href="#gallery">Moments</a>
-            <a href="#timeline">Timeline</a>
-            <a href="#vault">Love Vault</a>
+          <nav class="nav-links" aria-label="Điều hướng chính">
+            <a href="#upcoming">Sắp tới</a>
+            <a href="#about">Hai đứa mình</a>
+            <a href="#gallery">Kỷ niệm</a>
+            <a href="#timeline">Dòng thời gian</a>
+            <a href="./spotify.html">Luvify</a>
+            <a href="#vault" id="vaultNavLink" hidden>Chỉnh sửa</a>
           </nav>
 
           <div class="nav-actions">
-            <button class="btn btn-secondary" id="openAuthBtn">Log in</button>
-            <button class="btn btn-primary" id="logoutBtn">Log out</button>
+            <span class="user-name" id="userName" hidden></span>
+            <button class="btn btn-secondary" id="openAuthBtn" type="button">
+              Đăng nhập
+            </button>
+            <button class="btn btn-secondary" id="logoutBtn" type="button">
+              Đăng xuất
+            </button>
           </div>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="hero" id="hero">
-        <div class="floating-heart h1">❤</div>
-        <div class="floating-heart h2">❤</div>
-        <div class="floating-heart h3">❤</div>
-
-        <div class="container hero-content">
-          <p class="hero-tag">08 / 03 / 2026 — The Day Love Begins</p>
-
-          <h1 id="heroNames">
-            Cao Doan Phuoc Nhat <br />
-            &amp; <br />
-            Quan Boi Binh
-          </h1>
-
+      <section class="hero container" id="hero">
+        <div class="hero-text">
+          <h1>Phước Nhật <span>&</span> Bội Bình</h1>
           <p class="hero-quote" id="heroQuote">
-            “Every moment with you is a miracle.”
+            “Mọi khoảnh khắc bên em đều là phép màu.”
           </p>
 
-          <div class="hero-buttons">
-            <a href="#counter" class="btn btn-primary"
-              >Watch the love journey</a
-            >
-            <a href="#vault" class="btn btn-secondary">Open Love Vault</a>
-          </div>
-
-          <div class="music-wrap">
-            <audio id="bgMusic" preload="auto" playsinline></audio>
-
-            <div class="music-player glass-card">
-              <div class="music-player-top">
-                <div class="music-track-meta">
-                  <div
-                    class="music-status-icon"
-                    id="musicPlayingIcon"
-                    aria-hidden="true"
-                  >
-                    <div class="music-bars">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
-                  </div>
-
-                  <div class="music-track-text">
-                    <div class="music-track-label">Now playing</div>
-                    <div class="music-track-name" id="currentTrackName">
-                      No song playing yet
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="music-player-controls">
-                <button
-                  type="button"
-                  class="btn btn-secondary music-control-btn"
-                  id="prevSongBtn"
-                >
-                  Previous
-                </button>
-
-                <button
-                  type="button"
-                  class="btn btn-primary music-control-btn"
-                  id="toggleMusicBtn"
-                >
-                  Play music
-                </button>
-
-                <button
-                  type="button"
-                  class="btn btn-secondary music-control-btn"
-                  id="nextSongBtn"
-                >
-                  Next
-                </button>
-              </div>
+          <div class="counter" id="counter">
+            <p class="counter-since">Bên nhau từ ngày 08/03/2026, đã được</p>
+            <div class="counter-main">
+              <div><b id="years">0</b><span>năm</span></div>
+              <div><b id="months">0</b><span>tháng</span></div>
+              <div><b id="days">0</b><span>ngày</span></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="counter">
-        <div class="container">
-          <div class="glass-card counter-box">
-            <div class="heart-beat"></div>
-            <h2>We have been together for</h2>
-            <p class="section-text">
-              Love is made of time, memories, and the little moments you keep
-              choosing each other.
+            <p class="counter-clock">
+              <b id="hours">0</b> giờ <b id="minutes">0</b> phút
+              <b id="seconds">0</b> giây
             </p>
-
-            <div class="counter-grid">
-              <div class="counter-item">
-                <div class="num" id="years">0</div>
-                <div class="label">Years</div>
-              </div>
-              <div class="counter-item">
-                <div class="num" id="months">0</div>
-                <div class="label">Months</div>
-              </div>
-              <div class="counter-item">
-                <div class="num" id="days">0</div>
-                <div class="label">Days</div>
-              </div>
-              <div class="counter-item">
-                <div class="num" id="hours">0</div>
-                <div class="label">Hours</div>
-              </div>
-              <div class="counter-item">
-                <div class="num" id="minutes">0</div>
-                <div class="label">Minutes</div>
-              </div>
-              <div class="counter-item">
-                <div class="num" id="seconds">0</div>
-                <div class="label">Seconds</div>
-              </div>
-            </div>
           </div>
         </div>
+
+        <figure class="film hero-film">
+          <div class="film-frame hero-photo">
+            <img
+              src="./assets/images/Nen.jpg"
+              alt="Nhật ôm Bình từ phía sau"
+              width="1441"
+              height="2561"
+            />
+          </div>
+        </figure>
       </section>
 
-      <section class="section" id="about">
-        <div class="container">
-          <h2 class="section-title">About us</h2>
-          <p class="section-subtitle">
-            Ordinary things become beautiful when they are shared together.
-          </p>
+      <section class="container player" aria-label="Nhạc nền">
+        <audio id="bgMusic" preload="none" playsinline></audio>
+        <div class="player-controls">
+          <button
+            type="button"
+            class="icon-btn"
+            id="prevSongBtn"
+            aria-label="Bài trước"
+          >
+            <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn icon-btn-main"
+            id="toggleMusicBtn"
+            aria-label="Phát nhạc"
+          >
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+            <svg class="i-pause" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="nextSongBtn"
+            aria-label="Bài tiếp theo"
+          >
+            <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+          </button>
+        </div>
+        <p class="player-track" id="currentTrackName">Chưa phát bài nào</p>
+        <a class="text-link" href="./spotify.html">Mở Luvify</a>
+      </section>
 
-          <div class="about-grid">
-            <div class="glass-card person-card">
-              <div class="avatar">
-                <img src="./assets/images/avatar.jpg" alt="Portrait of Nhat" />
-              </div>
+      <section class="section container" id="upcoming">
+        <h2>Ngày sắp tới</h2>
+        <div class="upcoming" id="upcomingList"></div>
+      </section>
 
-              <h3>Cao Doan Phuoc Nhat</h3>
-
-              <div class="info-block">
-                <strong>Date of birth</strong>
-                <p>01/11/2005</p>
-              </div>
-
-              <div class="info-block">
-                <strong>Preferences</strong>
-                <p id="maleHobbies">Not updated yet</p>
-              </div>
-
-              <div class="note-block">
-                <strong>Message</strong>
-                <p id="maleMessage">Not updated</p>
-              </div>
-
-              <div class="person-actions">
+      <section class="section container" id="about">
+        <h2>Hai đứa mình</h2>
+        <div class="about-grid">
+          <article class="person">
+            <img
+              class="person-photo"
+              src="./assets/images/avatar.jpg"
+              alt="Chân dung Nhật"
+              loading="lazy"
+            />
+            <div class="person-body">
+              <h3>Cao Đoàn Phước Nhật</h3>
+              <p class="person-birth">Sinh ngày 01/11/2005</p>
+              <h4>Sở thích</h4>
+              <p class="prewrap" id="maleHobbies">Chưa cập nhật</p>
+              <h4>Lời nhắn</h4>
+              <p class="prewrap" id="maleMessage">Chưa cập nhật</p>
+              <div class="person-actions editor-only">
                 <button
                   type="button"
-                  class="mini-edit-btn"
+                  class="text-link"
                   onclick="openProfileEditorAndFocus('profileMaleHobbies')"
                 >
-                  Edit hobbies
+                  Sửa sở thích
                 </button>
-
                 <button
                   type="button"
-                  class="mini-edit-btn"
+                  class="text-link"
                   onclick="openProfileEditorAndFocus('profileMaleMessage')"
                 >
-                  Edit message
+                  Sửa lời nhắn
                 </button>
               </div>
             </div>
+          </article>
 
-            <div class="glass-card person-card">
-              <div class="avatar">
-                <img
-                  src="./assets/images/avatar_em.jpg"
-                  alt="Portrait of Binh"
-                />
-              </div>
-
-              <h3>Quan Boi Binh</h3>
-
-              <div class="info-block">
-                <strong>Date of birth</strong>
-                <p>08/02/2004</p>
-              </div>
-
-              <div class="info-block">
-                <strong>Preferences</strong>
-                <p id="femaleHobbies">Not updated yet</p>
-              </div>
-
-              <div class="note-block">
-                <strong>Message</strong>
-                <p id="femaleMessage">Not updated</p>
-              </div>
-
-              <div class="person-actions">
+          <article class="person">
+            <img
+              class="person-photo"
+              src="./assets/images/avatar_em.jpg"
+              alt="Chân dung Bình"
+              loading="lazy"
+            />
+            <div class="person-body">
+              <h3>Quan Bội Bình</h3>
+              <p class="person-birth">Sinh ngày 08/02/2004</p>
+              <h4>Sở thích</h4>
+              <p class="prewrap" id="femaleHobbies">Chưa cập nhật</p>
+              <h4>Lời nhắn</h4>
+              <p class="prewrap" id="femaleMessage">Chưa cập nhật</p>
+              <div class="person-actions editor-only">
                 <button
                   type="button"
-                  class="mini-edit-btn"
+                  class="text-link"
                   onclick="openProfileEditorAndFocus('profileFemaleHobbies')"
                 >
-                  Edit hobbies
+                  Sửa sở thích
                 </button>
-
                 <button
                   type="button"
-                  class="mini-edit-btn"
+                  class="text-link"
                   onclick="openProfileEditorAndFocus('profileFemaleMessage')"
                 >
-                  Edit message
+                  Sửa lời nhắn
                 </button>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="gallery">
-        <div class="container">
-          <h2 class="section-title">Our moments</h2>
-          <p class="section-subtitle">
-            A featured slideshow on top and your full memory collection below.
-          </p>
+      <section class="section container" id="gallery">
+        <div class="section-head">
+          <h2>Kỷ niệm</h2>
+          <button class="btn btn-secondary" id="toggleMemoryLayoutBtn" type="button">
+            Chỉ xem tiêu đề
+          </button>
+        </div>
 
-          <div class="gallery-toolbar">
-            <button class="btn btn-secondary" id="toggleMemoryLayoutBtn">
-              Show photo card
+        <div class="film slideshow" id="slideshow">
+          <div class="film-frame slideshow-frame">
+            <img id="slideshowImage" src="" alt="" hidden />
+            <p class="slideshow-empty" id="slideshowEmpty">Chưa có ảnh nào</p>
+          </div>
+          <div class="slideshow-bar">
+            <button
+              type="button"
+              class="icon-btn"
+              id="prevSlideBtn"
+              aria-label="Ảnh trước"
+            >
+              <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.6-1.6L10.200 12l6.400-6.400z" /></svg>
+            </button>
+            <button type="button" class="slideshow-caption" id="slideshowCaption">
+              <strong id="slideshowTitleText"></strong>
+              <span id="slideshowDateText"></span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="nextSlideBtn"
+              aria-label="Ảnh tiếp theo"
+            >
+              <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
             </button>
           </div>
-
-          <div class="glass-card slideshow-card slideshow-card-wide">
-            <div class="slideshow-main">
-              <img id="slideshowImage" src="" alt="Memory slideshow image" />
-              <div class="slideshow-empty" id="slideshowEmpty">
-                No photos to display yet
-              </div>
-            </div>
-
-            <div class="slideshow-controls">
-              <button class="btn btn-secondary" id="prevSlideBtn">
-                Previous photo
-              </button>
-              <button class="btn btn-primary" id="nextSlideBtn">
-                Next photo
-              </button>
-            </div>
-
-            <div class="slideshow-info">
-              <div class="slideshow-info-main">
-                <div class="slideshow-date" id="slideshowDateText">
-                  No date yet
-                </div>
-                <h3 class="slideshow-title" id="slideshowTitleText">
-                  No memories yet
-                </h3>
-                <p class="slideshow-desc" id="slideshowDescText">
-                  Add a memory to start the slideshow.
-                </p>
-              </div>
-
-              <div class="slideshow-comments-box">
-                <h4>Recent comments</h4>
-                <div id="slideshowCommentsPreview">No comments yet.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="memory-grid" id="memoryGrid"></div>
         </div>
+
+        <div class="album-grid" id="memoryGrid"></div>
       </section>
 
-      <section class="section" id="timeline">
-        <div class="container">
-          <h2 class="section-title">Love timeline</h2>
-          <p class="section-subtitle">
-            A ribbon of important dates and moments that keeps moving
-            beautifully.
-          </p>
+      <section class="section container" id="timeline">
+        <div class="section-head">
+          <h2>Dòng thời gian</h2>
+          <button
+            type="button"
+            class="btn btn-secondary editor-only"
+            id="timelineModeToggleBtn"
+          >
+            Sửa dòng thời gian
+          </button>
+        </div>
 
-          <div class="timeline-shell glass-card">
-            <div class="timeline-shell-head">
-              <div>
-                <div class="timeline-kicker">Important days to remember</div>
-                <h3 class="timeline-shell-title">Our milestones</h3>
-                <p class="timeline-editor-hint" id="timelineEditorHint">
-                  You are in view mode. The timeline scrolls continuously and
-                  cannot be edited here.
-                </p>
-              </div>
+        <div class="timeline-editor-actions" id="timelineEditorActions">
+          <button type="button" class="btn btn-primary" id="addTimelineCardBtn">
+            Thêm mốc
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetTimelineBtn">
+            Thay bằng 3 mốc mẫu
+          </button>
+          <p class="timeline-status" id="timelineStatus" role="status"></p>
+        </div>
+        <div id="timelineList"></div>
+      </section>
 
-              <div class="timeline-top-actions">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  id="timelineModeToggleBtn"
-                >
-                  Edit timeline
-                </button>
-              </div>
-            </div>
+      <section class="section container" id="vault" hidden>
+        <h2>Góc chỉnh sửa</h2>
 
-            <div class="timeline-editor-actions" id="timelineEditorActions">
+        <div id="editorArea" class="editor-grid">
+          <form id="memoryForm" class="form-card">
+            <h3 id="memoryFormTitle">Thêm kỷ niệm</h3>
+            <input type="hidden" id="editingMemoryId" value="" />
+
+            <label for="memoryTitle">Tiêu đề</label>
+            <input type="text" id="memoryTitle" required />
+
+            <label for="memoryDate">Ngày</label>
+            <input type="date" id="memoryDate" required />
+
+            <label for="memoryDescription">Mô tả</label>
+            <textarea id="memoryDescription" rows="4"></textarea>
+
+            <label for="memoryImage">Ảnh (tối đa 10 ảnh mỗi lần lưu)</label>
+            <input
+              type="file"
+              id="memoryImage"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+            />
+            <div class="photo-previews" id="photoPreviews"></div>
+
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary" id="saveMemoryBtn">
+                Lưu kỷ niệm
+              </button>
               <button
                 type="button"
                 class="btn btn-secondary"
-                id="addTimelineCardBtn"
+                id="cancelEditBtn"
+                hidden
               >
-                + Add box
-              </button>
-
-              <button
-                type="button"
-                class="btn btn-secondary"
-                id="resetTimelineBtn"
-              >
-                Reset sample boxes
+                Hủy sửa
               </button>
             </div>
+          </form>
 
-            <div class="timeline-status" id="timelineStatus"></div>
-
-            <div
-              class="timeline-scroll-wrap timeline-view-mode"
-              id="timelineScrollWrap"
-            >
-              <div class="timeline-list" id="timelineList"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="vault">
-        <div class="container">
-          <h2 class="section-title">Love Vault</h2>
-          <p class="section-subtitle">
-            A private place to update profiles, add memories, and manage the
-            shared story of both of you.
-          </p>
-
-          <div id="editorArea">
-            <button class="btn btn-primary" id="openProfileModalBtn">
-              Edit profile
+          <div class="form-card">
+            <h3>Hồ sơ hai đứa</h3>
+            <button class="btn btn-secondary" id="openProfileModalBtn" type="button">
+              Sửa hồ sơ
             </button>
 
             <div class="profile-editor-panel" id="profileEditorPanel">
-              <div class="glass-card form-card">
-                <h3>Update your profile details</h3>
-
-                <form id="profileForm">
-                  <div class="form-grid">
-                    <input
-                      type="text"
-                      id="profileQuote"
-                      placeholder="Love quote"
-                    />
-
-                    <textarea
-                      id="profileMaleHobbies"
-                      placeholder="Nhat's preferences"
-                    ></textarea>
-
-                    <textarea
-                      id="profileFemaleHobbies"
-                      placeholder="Binh's preferences"
-                    ></textarea>
-
-                    <textarea
-                      id="profileMaleMessage"
-                      placeholder="Nhat's message"
-                    ></textarea>
-
-                    <textarea
-                      id="profileFemaleMessage"
-                      placeholder="Binh's message"
-                    ></textarea>
-                  </div>
-
-                  <button type="submit" class="btn btn-primary full">
-                    Save profile
-                  </button>
-                </form>
-              </div>
-            </div>
-            <br />
-            <div class="glass-card form-card">
-              <h3 id="memoryFormTitle">Add a new memory</h3>
-
-              <form id="memoryForm">
-                <input type="hidden" id="editingMemoryId" value="" />
-
-                <div class="form-grid">
-                  <input
-                    type="text"
-                    id="memoryTitle"
-                    placeholder="Memory title"
-                    required
-                  />
-
-                  <input type="date" id="memoryDate" required />
-
-                  <textarea
-                    id="memoryDescription"
-                    placeholder="Describe the moment"
-                  ></textarea>
-
-                  <input
-                    type="file"
-                    id="memoryImage"
-                    accept="image/*"
-                    multiple
-                  />
-
-                  <label class="replace-images-row" id="replaceImagesRow">
-                    <input type="checkbox" id="replaceImages" />
-                    <span>Replace existing photos instead of adding</span>
-                  </label>
-
-                  <div class="preview-box" id="previewBox">
-                    <img id="previewImage" src="" alt="Preview image" />
-                    <span id="previewText">Image preview will appear here</span>
-                  </div>
-                </div>
-
-                <div class="button-row">
-                  <button
-                    type="submit"
-                    class="btn btn-primary full"
-                    id="saveMemoryBtn"
-                  >
-                    Save memory
-                  </button>
-
-                  <button
-                    type="button"
-                    class="btn btn-secondary full"
-                    id="cancelEditBtn"
-                  >
-                    Cancel editing
-                  </button>
-                </div>
+              <form id="profileForm">
+                <label for="profileQuote">Câu nói ở đầu trang</label>
+                <input type="text" id="profileQuote" />
+                <label for="profileMaleHobbies">Sở thích của Nhật</label>
+                <textarea id="profileMaleHobbies" rows="3"></textarea>
+                <label for="profileFemaleHobbies">Sở thích của Bình</label>
+                <textarea id="profileFemaleHobbies" rows="3"></textarea>
+                <label for="profileMaleMessage">Lời nhắn của Nhật</label>
+                <textarea id="profileMaleMessage" rows="3"></textarea>
+                <label for="profileFemaleMessage">Lời nhắn của Bình</label>
+                <textarea id="profileFemaleMessage" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary">Lưu hồ sơ</button>
               </form>
             </div>
           </div>
@@ -500,54 +333,81 @@
       </section>
     </main>
 
+    <dialog class="album" id="albumDialog" aria-labelledby="albumTitle">
+      <button type="button" class="album-close" id="albumClose" aria-label="Đóng">
+        ×
+      </button>
+      <div class="album-stage" id="albumStage">
+        <img id="albumImage" src="" alt="" />
+        <button
+          type="button"
+          class="icon-btn album-prev"
+          id="albumPrev"
+          aria-label="Ảnh trước"
+        >
+          <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.600-1.600L10.200 12l6.400-6.400z" /></svg>
+        </button>
+        <button
+          type="button"
+          class="icon-btn album-next"
+          id="albumNext"
+          aria-label="Ảnh tiếp theo"
+        >
+          <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
+        </button>
+        <span class="album-count" id="albumCount"></span>
+      </div>
+      <div class="album-side">
+        <p class="album-date" id="albumDate"></p>
+        <h3 id="albumTitle"></h3>
+        <p class="prewrap" id="albumDescription"></p>
+        <div class="album-thumbs" id="albumThumbs"></div>
+        <div class="album-actions editor-only">
+          <button type="button" class="btn btn-secondary" id="albumEdit">
+            Sửa kỷ niệm
+          </button>
+          <button type="button" class="btn btn-danger" id="albumDelete">
+            Xóa
+          </button>
+        </div>
+        <h4>Bình luận</h4>
+        <div id="albumComments"></div>
+        <form class="comment-form editor-only" id="commentForm">
+          <input
+            type="text"
+            id="commentInput"
+            aria-label="Viết bình luận"
+            placeholder="Viết bình luận"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Gửi</button>
+        </form>
+      </div>
+    </dialog>
+
     <div class="modal" id="authModal">
-      <div class="modal-card">
-        <button class="close-btn" id="closeModalBtn" aria-label="Close">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Đăng nhập">
+        <button class="album-close" id="closeModalBtn" type="button" aria-label="Đóng">
           ×
         </button>
-        <h3>Your private editing space</h3>
-        <p class="mini-text">Log in to edit shared content on the website.</p>
-
-        <div class="tab-panel active" id="loginPanel">
-          <form id="loginForm">
-            <div class="form-grid">
-              <input
-                type="text"
-                id="loginUsername"
-                placeholder="Username"
-                required
-              />
-
-              <input
-                type="password"
-                id="loginPassword"
-                placeholder="Password"
-                required
-              />
-            </div>
-
-            <button type="submit" class="btn btn-primary full">Log in</button>
-          </form>
-        </div>
-
-        <div class="message" id="modalMessage"></div>
+        <h3>Đăng nhập</h3>
+        <p>Dành cho Nhật và Bình để thêm ảnh, viết bình luận và sửa trang.</p>
+        <form id="loginForm">
+          <label for="loginUsername">Tài khoản</label>
+          <input type="text" id="loginUsername" autocomplete="username" required />
+          <label for="loginPassword">Mật khẩu</label>
+          <input
+            type="password"
+            id="loginPassword"
+            autocomplete="current-password"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        </form>
+        <div class="message" id="modalMessage" role="alert"></div>
       </div>
     </div>
 
     <div class="message toast" id="authMessage" role="status"></div>
-
-    <script src="./app.js"></script>
-
-    <a
-      href="./spotify.html"
-      class="spotify-sidebar-btn"
-      aria-label="Mở trang nhạc"
-    >
-      <span class="spotify-sidebar-btn__icon">♫</span>
-      <span class="spotify-sidebar-btn__meta">
-        <strong>Spotify</strong>
-        <small>Music Space</small>
-      </span>
-    </a>
   </body>
 </html>
