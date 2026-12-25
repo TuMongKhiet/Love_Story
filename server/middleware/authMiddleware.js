@@ -18,6 +18,20 @@ const protect = (req, res, next) => {
   }
 };
 
+// Dùng cho trang ai cũng xem được nhưng có phần chỉ dành cho người đã đăng nhập.
+protect.optional = (req, res, next) => {
+  const [scheme, token] = (req.headers.authorization || "").split(" ");
+
+  if (scheme === "Bearer" && token) {
+    try {
+      req.user = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+      req.user = null;
+    }
+  }
+  next();
+};
+
 protect.requireAdmin = (req, res, next) => {
   if (!req.user || (req.user.role !== "admin" && req.user.role !== "editor")) {
     return res.status(403).json({

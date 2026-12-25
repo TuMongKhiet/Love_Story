@@ -2,21 +2,8 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 
-// Hai tài khoản, mỗi người một tài khoản, khai báo bằng biến môi trường.
-// PARTNER_* có thể để trống: khi đó website chạy với một tài khoản như trước.
-const getAccounts = () =>
-  [
-    {
-      username: (process.env.EDITOR_USERNAME || "").trim(),
-      password: process.env.EDITOR_PASSWORD || "",
-      displayName: (process.env.EDITOR_DISPLAY_NAME || "Nhật").trim(),
-    },
-    {
-      username: (process.env.PARTNER_USERNAME || "").trim(),
-      password: process.env.PARTNER_PASSWORD || "",
-      displayName: (process.env.PARTNER_DISPLAY_NAME || "Bình").trim(),
-    },
-  ].filter((account) => account.username && account.password);
+// Cả website chỉ có một tài khoản, khai báo bằng biến môi trường.
+const DISPLAY_NAME = "Nhật & Bình";
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -38,10 +25,11 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   try {
-    const accounts = getAccounts();
+    const editorUsername = (process.env.EDITOR_USERNAME || "").trim();
+    const editorPassword = process.env.EDITOR_PASSWORD || "";
     const jwtSecret = process.env.JWT_SECRET || "";
 
-    if (!accounts.length || !jwtSecret) {
+    if (!editorUsername || !editorPassword || !jwtSecret) {
       return res.status(500).json({
         message: "Thieu cau hinh dang nhap hoac JWT_SECRET trong bien moi truong.",
       });
@@ -55,32 +43,25 @@ const login = async (req, res) => {
       });
     }
 
-    const account = accounts.find(
-      (item) => item.username === username && item.password === password,
-    );
-
-    if (!account) {
+    if (username !== editorUsername || password !== editorPassword) {
       return res.status(401).json({
         message: "Sai tài khoản hoặc mật khẩu.",
       });
     }
 
-    let user = await User.findOne({ username: account.username });
+    let user = await User.findOne({ username: editorUsername });
 
     if (!user) {
-      const hashedPassword = await bcrypt.hash(`${account.password}|${jwtSecret}`, 10);
+      const hashedPassword = await bcrypt.hash(`${editorPassword}|${jwtSecret}`, 10);
       user = await User.create({
-        username: account.username,
-        displayName: account.displayName,
+        username: editorUsername,
+        displayName: DISPLAY_NAME,
         password: hashedPassword,
         role: "admin",
       });
-    } else if (
-      user.role !== "admin" ||
-      user.displayName !== account.displayName
-    ) {
+    } else if (user.role !== "admin" || user.displayName !== DISPLAY_NAME) {
       user.role = "admin";
-      user.displayName = account.displayName;
+      user.displayName = DISPLAY_NAME;
       await user.save();
     }
 

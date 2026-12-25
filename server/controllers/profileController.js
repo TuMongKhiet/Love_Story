@@ -9,6 +9,8 @@ const ALLOWED_PROFILE_FIELDS = [
   "femaleMessage",
 ];
 
+const PRIVATE_PROFILE_FIELDS = ["maleHobbies", "femaleHobbies"];
+
 const getProfile = async (req, res) => {
   try {
     const profile = await CoupleProfile.findOneAndUpdate(
@@ -25,7 +27,12 @@ const getProfile = async (req, res) => {
       },
     );
 
-    return res.status(200).json(profile);
+    const data = profile.toObject();
+    if (!req.user) {
+      PRIVATE_PROFILE_FIELDS.forEach((field) => delete data[field]);
+    }
+
+    return res.status(200).json(data);
   } catch (error) {
     return res.status(500).json({
       message: "Lỗi khi lấy hồ sơ.",
