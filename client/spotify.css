@@ -26,6 +26,36 @@ body:not(.is-editor) .editor-only {
 
 html {
   color-scheme: dark;
+  scrollbar-gutter: stable;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(238, 139, 166, 0.2);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--rose);
+  color: var(--film);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 body {
@@ -99,6 +129,11 @@ select {
   background: none;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.btn:active,
+.round:active {
+  scale: 0.96;
 }
 
 .btn-quiet:hover {
@@ -196,6 +231,7 @@ select {
   inset: calc(100% + 6px) 0 auto;
   max-height: 60vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--raised);
@@ -340,9 +376,20 @@ small,
 }
 
 .playlist-hero {
+  --fx-1: #6d1f3c;
+  --fx-2: #8a3355;
+  --fx-3: #5a2b3a;
+  --fx-state: paused;
   display: flex;
   align-items: flex-end;
   gap: 28px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.is-music-playing .playlist-hero {
+  --fx-state: running;
 }
 
 .playlist-hero .playlist-cover {
@@ -391,9 +438,24 @@ small,
   grid-template-columns: 48px minmax(0, 1.6fr) minmax(0, 1fr) auto auto;
 }
 
+/* Danh sách dài: hàng ngoài màn hình không cần vẽ. */
+.finder-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 68px;
+}
+
 .track-row:hover,
 .finder-row:hover {
   background: var(--panel);
+}
+
+.track-main,
+.finder-row__main {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
 }
 
 .track-main {
@@ -409,10 +471,6 @@ small,
   width: 48px;
   height: 48px;
   object-fit: cover;
-}
-
-.finder-row__main {
-  cursor: pointer;
 }
 
 .track-main b,
@@ -484,7 +542,7 @@ small,
   align-items: center;
   gap: 20px;
   min-height: var(--player-height);
-  padding: 14px 24px;
+  padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--panel);
 }
@@ -542,12 +600,62 @@ input[type="range"] {
 
 /* ===== Hộp thoại ===== */
 .modal {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 20px;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+
+.modal[open] {
   display: grid;
   place-items: center;
-  padding: 20px;
+}
+
+.modal::backdrop {
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] .modal-card {
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @starting-style {
+    .modal[open] .modal-card {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
+.form-error {
+  margin-top: 12px;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  inset: auto auto calc(var(--player-height) + 20px) 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  transform: translateX(-50%);
 }
 
 .modal-overlay {
@@ -594,7 +702,7 @@ input[type="range"] {
   .playerbar {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 14px;
-    padding: 10px 16px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   }
 
   .player-time {
@@ -652,6 +760,7 @@ input[type="range"] {
 
   .playlist-hero {
     gap: 16px;
+    padding: 16px;
   }
 
   .playlist-hero .playlist-cover {

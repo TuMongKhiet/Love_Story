@@ -2,26 +2,35 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Nhật & Bình</title>
     <meta name="description" content="Album kỷ niệm của Phước Nhật và Bội Bình." />
     <meta name="theme-color" content="#f8eff1" />
     <link rel="icon" type="image/jpeg" href="./assets/images/Nen.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assets/vendor/lenis.css" />
+    <link rel="stylesheet" href="./effects.css" />
+    <script src="./assets/vendor/gsap.min.js" defer></script>
+    <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./assets/vendor/lenis.min.js" defer></script>
+    <script src="./effects.js" defer></script>
+    <script src="./motion.js" defer></script>
     <script src="./app.js" defer></script>
     <script src="./album.js" defer></script>
     <script src="./milestones.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Bỏ qua thanh điều hướng</a>
     <header class="navbar">
       <div class="container nav-inner">
-        <a class="brand" href="#hero">Nhật & Bình</a>
+        <a class="brand" href="#hero" translate="no">Nhật & Bình</a>
 
         <button
           class="nav-toggle"
@@ -46,7 +55,12 @@
 
           <div class="nav-actions">
             <span class="user-name" id="userName" hidden></span>
-            <button class="btn btn-secondary" id="openAuthBtn" type="button">
+            <button
+              class="btn btn-secondary"
+              id="openAuthBtn"
+              type="button"
+              data-fx="ripple"
+            >
               Đăng nhập
             </button>
             <button class="btn btn-secondary" id="logoutBtn" type="button">
@@ -57,7 +71,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero container" id="hero">
         <div class="hero-text">
           <h1>Phước Nhật <span>&</span> Bội Bình</h1>
@@ -86,6 +100,7 @@
               alt="Nhật ôm Bình từ phía sau"
               width="1441"
               height="2561"
+              fetchpriority="high"
             />
           </div>
         </figure>
@@ -100,16 +115,17 @@
             id="prevSongBtn"
             aria-label="Bài trước"
           >
-            <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
           </button>
           <button
             type="button"
             class="icon-btn icon-btn-main"
             id="toggleMusicBtn"
+            data-fx="magnetic ripple"
             aria-label="Phát nhạc"
           >
-            <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
-            <svg class="i-pause" viewBox="0 0 24 24">
+            <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+            <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
             </svg>
           </button>
@@ -119,12 +135,19 @@
             id="nextSongBtn"
             aria-label="Bài tiếp theo"
           >
-            <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
           </button>
         </div>
         <p class="player-track" id="currentTrackName">Chưa phát bài nào</p>
         <a class="text-link" href="./spotify.html">Mở Luvify</a>
       </section>
+
+      <section
+        class="film reel-band"
+        id="memoryReel"
+        aria-label="Tên các kỷ niệm"
+        hidden
+      ></section>
 
       <section class="section container" id="upcoming">
         <h2>Ngày sắp tới</h2>
@@ -139,6 +162,8 @@
               class="person-photo"
               src="./assets/images/avatar.jpg"
               alt="Chân dung Nhật"
+              width="960"
+              height="960"
               loading="lazy"
             />
             <div class="person-body">
@@ -174,6 +199,8 @@
               class="person-photo"
               src="./assets/images/avatar_em.jpg"
               alt="Chân dung Bình"
+              width="1080"
+              height="1920"
               loading="lazy"
             />
             <div class="person-body">
@@ -209,7 +236,12 @@
       <section class="section container" id="gallery">
         <div class="section-head">
           <h2>Kỷ niệm</h2>
-          <button class="btn btn-secondary" id="toggleMemoryLayoutBtn" type="button">
+          <button
+            class="btn btn-secondary"
+            id="toggleMemoryLayoutBtn"
+            type="button"
+            data-fx="ripple"
+          >
             Chỉ xem tiêu đề
           </button>
         </div>
@@ -223,10 +255,23 @@
             <button
               type="button"
               class="icon-btn"
+              id="toggleSlideBtn"
+              aria-label="Dừng tự chuyển ảnh"
+            >
+              <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M7 4v16l13-8z" />
+              </svg>
+              <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
               id="prevSlideBtn"
               aria-label="Ảnh trước"
             >
-              <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.6-1.6L10.200 12l6.400-6.400z" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.6-1.6L10.200 12l6.400-6.400z" /></svg>
             </button>
             <button type="button" class="slideshow-caption" id="slideshowCaption">
               <strong id="slideshowTitleText"></strong>
@@ -238,7 +283,7 @@
               id="nextSlideBtn"
               aria-label="Ảnh tiếp theo"
             >
-              <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
             </button>
           </div>
         </div>
@@ -279,13 +324,13 @@
             <input type="hidden" id="editingMemoryId" value="" />
 
             <label for="memoryTitle">Tiêu đề</label>
-            <input type="text" id="memoryTitle" required />
+            <input type="text" id="memoryTitle" name="title" autocomplete="off" required />
 
             <label for="memoryDate">Ngày</label>
-            <input type="date" id="memoryDate" required />
+            <input type="date" id="memoryDate" name="memoryDate" autocomplete="off" required />
 
             <label for="memoryDescription">Mô tả</label>
-            <textarea id="memoryDescription" rows="4"></textarea>
+            <textarea id="memoryDescription" name="description" rows="4"></textarea>
 
             <label for="memoryImage">Ảnh (tối đa 10 ảnh mỗi lần lưu)</label>
             <input
@@ -297,7 +342,11 @@
             <div class="photo-previews" id="photoPreviews"></div>
 
             <div class="button-row">
-              <button type="submit" class="btn btn-primary" id="saveMemoryBtn">
+              <button
+                type="submit"
+                class="btn btn-primary fx-shine"
+                id="saveMemoryBtn"
+              >
                 Lưu kỷ niệm
               </button>
               <button
@@ -320,15 +369,15 @@
             <div class="profile-editor-panel" id="profileEditorPanel">
               <form id="profileForm">
                 <label for="profileQuote">Câu nói ở đầu trang</label>
-                <input type="text" id="profileQuote" />
+                <input type="text" id="profileQuote" name="quote" autocomplete="off" />
                 <label for="profileMaleHobbies">Sở thích của Nhật</label>
-                <textarea id="profileMaleHobbies" rows="3"></textarea>
+                <textarea id="profileMaleHobbies" name="maleHobbies" rows="3"></textarea>
                 <label for="profileFemaleHobbies">Sở thích của Bình</label>
-                <textarea id="profileFemaleHobbies" rows="3"></textarea>
+                <textarea id="profileFemaleHobbies" name="femaleHobbies" rows="3"></textarea>
                 <label for="profileMaleMessage">Lời nhắn của Nhật</label>
-                <textarea id="profileMaleMessage" rows="3"></textarea>
+                <textarea id="profileMaleMessage" name="maleMessage" rows="3"></textarea>
                 <label for="profileFemaleMessage">Lời nhắn của Bình</label>
-                <textarea id="profileFemaleMessage" rows="3"></textarea>
+                <textarea id="profileFemaleMessage" name="femaleMessage" rows="3"></textarea>
                 <button type="submit" class="btn btn-primary">Lưu hồ sơ</button>
               </form>
             </div>
@@ -349,7 +398,7 @@
           id="albumPrev"
           aria-label="Ảnh trước"
         >
-          <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.600-1.600L10.200 12l6.400-6.400z" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 1.600-1.600L10.200 12l6.400-6.400z" /></svg>
         </button>
         <button
           type="button"
@@ -357,7 +406,7 @@
           id="albumNext"
           aria-label="Ảnh tiếp theo"
         >
-          <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8-1.600-1.600L13.800 12 7.400 5.600z" /></svg>
         </button>
         <span class="album-count" id="albumCount"></span>
       </div>
@@ -380,8 +429,9 @@
           <input
             type="text"
             id="commentInput"
+            name="comment"
             aria-label="Viết bình luận"
-            placeholder="Viết bình luận"
+            placeholder="Viết bình luận…"
             autocomplete="off"
           />
           <button type="submit" class="btn btn-primary">Gửi</button>
@@ -389,29 +439,40 @@
       </div>
     </dialog>
 
-    <div class="modal" id="authModal">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Đăng nhập">
+    <dialog class="modal" id="authModal" aria-labelledby="authTitle">
+      <div class="modal-card">
         <button class="album-close" id="closeModalBtn" type="button" aria-label="Đóng">
           ×
         </button>
-        <h3>Đăng nhập</h3>
+        <h3 id="authTitle">Đăng nhập</h3>
         <p>Dành cho Nhật và Bình. Khách vẫn xem trang và nghe nhạc bình thường.</p>
         <form id="loginForm">
           <label for="loginUsername">Tài khoản</label>
-          <input type="text" id="loginUsername" autocomplete="username" required />
+          <input
+            type="text"
+            id="loginUsername"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
           <label for="loginPassword">Mật khẩu</label>
           <input
             type="password"
             id="loginPassword"
+            name="password"
             autocomplete="current-password"
             required
           />
-          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+          <button type="submit" class="btn btn-primary fx-shine" id="loginSubmitBtn">
+            Đăng nhập
+          </button>
         </form>
         <div class="message" id="modalMessage" role="alert"></div>
       </div>
-    </div>
+    </dialog>
 
-    <div class="message toast" id="authMessage" role="status"></div>
+    <div class="message toast" id="authMessage" role="status" popover="manual"></div>
   </body>
 </html>

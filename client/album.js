@@ -63,6 +63,7 @@ async function loadMemories() {
 
     memoryCache = Array.isArray(data) ? data : [];
     renderMemories();
+    renderMemoryReel();
     showSlide(currentSlideIndex);
     startSlideshowAuto();
   } catch (error) {
@@ -93,6 +94,23 @@ function renderMemories() {
     .join("");
 }
 
+// Dải chữ chạy: tên và ngày kỷ niệm, như chữ in trên mép cuộn phim.
+function renderMemoryReel() {
+  const reel = $("memoryReel");
+  reel.hidden = !memoryCache.length;
+  reel.innerHTML = `
+    <div data-fx="marquee" data-speed="45">
+      ${memoryCache
+        .slice(0, 20)
+        .map(
+          (memory) =>
+            `<span class="reel-item">${escapeHtml(memory.title)} <small>${formatDate(memory.memoryDate)}</small></span>`,
+        )
+        .join("")}
+    </div>`;
+  window.LoveFX?.init(reel);
+}
+
 memoryGrid.addEventListener("click", (event) => {
   const card = event.target.closest(".album-card");
   if (card) openAlbum(card.dataset.memoryId);
@@ -115,7 +133,7 @@ function getSlideshowItems() {
   );
 }
 
-function showSlide(index) {
+function showSlide(index, direction = 0) {
   const items = getSlideshowItems();
 
   $("slideshowEmpty").hidden = items.length > 0;
@@ -127,22 +145,44 @@ function showSlide(index) {
   currentSlideIndex = (index + items.length) % items.length;
   const { memory, img } = items[currentSlideIndex];
 
-  setPhoto(slideshowImage, img, 1400, memory.title);
+  const swap = () => setPhoto(slideshowImage, img, 1400, memory.title);
+  if (direction && items.length > 1 && window.LoveMotion) {
+    window.LoveMotion.slide(slideshowImage, direction, swap);
+  } else {
+    swap();
+  }
   $("slideshowTitleText").textContent = memory.title;
   $("slideshowDateText").textContent = formatDate(memory.memoryDate);
 }
 
+let slideshowPaused = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+function setSlideshowPaused(paused) {
+  slideshowPaused = paused;
+  const button = $("toggleSlideBtn");
+  button.classList.toggle("is-playing", !paused);
+  button.setAttribute(
+    "aria-label",
+    paused ? "Tự chuyển ảnh" : "Dừng tự chuyển ảnh",
+  );
+  startSlideshowAuto();
+}
+
 function startSlideshowAuto() {
   clearInterval(slideInterval);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (slideshowPaused) return;
 
   slideInterval = setInterval(() => {
-    if (!document.hidden && !albumDialog.open) showSlide(currentSlideIndex + 1);
+    if (!document.hidden && !albumDialog.open) {
+      showSlide(currentSlideIndex + 1, 1);
+    }
   }, SLIDE_INTERVAL_MS);
 }
 
 function moveSlide(step) {
-  showSlide(currentSlideIndex + step);
+  showSlide(currentSlideIndex + step, step);
   startSlideshowAuto();
 }
 
@@ -151,6 +191,10 @@ function openCurrentSlide() {
   if (item) openAlbum(item.memory._id, item.imageIndex);
 }
 
+$("toggleSlideBtn").addEventListener("click", () =>
+  setSlideshowPaused(!slideshowPaused),
+);
+setSlideshowPaused(slideshowPaused);
 $("prevSlideBtn").addEventListener("click", () => moveSlide(-1));
 $("nextSlideBtn").addEventListener("click", () => moveSlide(1));
 $("slideshowCaption").addEventListener("click", openCurrentSlide);
@@ -393,6 +437,7 @@ memoryImageInput.addEventListener("change", () => {
       .slice(0, room)
       .map((file) => ({ file, url: URL.createObjectURL(file) })),
   );
+  dirtyForms.add($("memoryForm"));
   // Để trống ô chọn: danh sách thật nằm ở newPhotos, chọn thêm lần nữa vẫn được.
   memoryImageInput.value = "";
   renderPhotoPreviews();
@@ -408,8 +453,11 @@ $("photoPreviews").addEventListener("click", (event) => {
   renderPhotoPreviews();
 });
 
+trackUnsaved($("memoryForm"));
+
 function resetMemoryForm() {
   $("memoryForm").reset();
+  dirtyForms.delete($("memoryForm"));
   $("editingMemoryId").value = "";
   $("memoryFormTitle").textContent = "Thêm kỷ niệm";
   $("saveMemoryBtn").textContent = "Lưu kỷ niệm";
@@ -436,7 +484,7 @@ function startEditMemory(id) {
   keptImages = [...(memory.images || [])];
   renderPhotoPreviews();
 
-  $("memoryForm").scrollIntoView({ block: "start" });
+  scrollToElement($("memoryForm"), -16);
 }
 
 $("albumEdit").addEventListener("click", () => {

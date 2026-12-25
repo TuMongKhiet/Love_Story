@@ -7,7 +7,7 @@ description: Hiệu ứng dựng sẵn bằng CSS và JS thuần cho website lov
 
 Hai file `client/effects.css` và `client/effects.js`, không cần thư viện nào. Mở `demo.html` cạnh file này để xem tất cả.
 
-Nạp vào trang, sau file CSS chính:
+Hai trang hiện có đã nạp sẵn. Trang mới thì thêm sau file CSS chính:
 
 ```html
 <link rel="stylesheet" href="./effects.css" />
@@ -31,7 +31,8 @@ Một phần tử nhận nhiều hiệu ứng: `data-fx="magnetic ripple"`. Vớ
 
 - Mỗi màn hình tối đa một nền động và một hiệu ứng chữ.
 - Màu lấy từ biến của trang (`--rose`, `--blush`, `--wine`), đổi bằng `--fx-1`, `--fx-2`, `--fx-3`.
-- Hiệu ứng tự tắt khi người xem chọn giảm chuyển động. Chữ chạy tự có nút tạm dừng, đừng gỡ nút này.
+- Hiệu ứng tự tắt khi người xem chọn giảm chuyển động. Chữ chạy và cánh hoa tự có nút tạm dừng, đừng gỡ nút này.
+- Dừng nền chuyển động bằng `--fx-state: paused`. Trang Luvify chỉ cho nền chạy khi nhạc đang phát.
 - Không dùng `fx-shine` cho phần tử cần `overflow` hiển thị ra ngoài.
 
 ## Về React Bits

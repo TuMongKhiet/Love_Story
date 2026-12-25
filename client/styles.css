@@ -24,8 +24,43 @@
 }
 
 html {
+  color-scheme: light;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+}
+
+/* Lenis tự làm mượt, để cả hai cùng chạy thì trang bị giật. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+a,
+button,
+input,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(201, 72, 111, 0.18);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--wine);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 body {
@@ -71,6 +106,7 @@ p {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -126,7 +162,14 @@ button {
   border: 1px solid transparent;
   border-radius: var(--radius);
   font-weight: 600;
-  transition: background-color 0.15s;
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
+}
+
+.btn:active,
+.icon-btn:active {
+  scale: 0.96;
 }
 
 .btn:disabled {
@@ -304,11 +347,8 @@ textarea {
   position: absolute;
   inset-inline: 8px;
   height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--hole) 0 14px,
-    transparent 14px 30px
-  );
+  background: linear-gradient(90deg, var(--hole) 14px, transparent 14px) repeat-x
+    calc(var(--reel-scroll, 0px) + var(--reel-slide, 0px)) 0 / 30px 100%;
 }
 
 .film::before {
@@ -365,6 +405,30 @@ textarea {
   margin: -64.6% 0 0 -5.5%;
 }
 
+/* Mở trang: cuộn phim kéo khung ảnh vào đúng chỗ, một lần duy nhất. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-film::before,
+  .hero-film::after {
+    animation: reel-in 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .hero-photo img {
+    animation: frame-in 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+@keyframes reel-in {
+  from {
+    background-position-x: 600px;
+  }
+}
+
+@keyframes frame-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 .counter {
   margin-top: 32px;
   padding-top: 22px;
@@ -416,6 +480,25 @@ textarea {
   gap: 4px;
 }
 
+/* Dải chữ chạy tên kỷ niệm */
+.reel-band {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.reel-band .fx-marquee {
+  padding-inline: 16px max(16px, env(safe-area-inset-right));
+}
+
+.reel-item {
+  font: 400 1.35rem/1.5 var(--display);
+}
+
+.reel-item small {
+  margin-left: 8px;
+  color: #d9b9c4;
+  font: 400 0.9rem var(--body);
+}
+
 .icon-btn-main {
   background: var(--wine);
   color: #fff;
@@ -451,6 +534,8 @@ textarea {
 }
 
 .upcoming-next {
+  --fx-1: rgba(233, 150, 175, 0.55);
+  --fx-2: rgba(201, 72, 111, 0.75);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -495,6 +580,7 @@ textarea {
 
 .upcoming li b {
   color: var(--wine);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -551,6 +637,12 @@ textarea {
   height: 100%;
   object-fit: contain;
   cursor: pointer;
+}
+
+.slideshow-frame .slide-old {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .slideshow-bar {
@@ -704,6 +796,23 @@ textarea {
   grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .album[open],
+  .modal[open] .modal-card {
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @starting-style {
+    .album[open],
+    .modal[open] .modal-card {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
 .album.no-photo[open] {
   grid-template-columns: 1fr;
 }
@@ -774,6 +883,7 @@ textarea {
   min-height: 0;
   padding: 28px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .album-date {
@@ -877,6 +987,8 @@ textarea {
   left: 155px;
   width: 2px;
   background: var(--line);
+  transform: scaleY(var(--draw, 1));
+  transform-origin: top;
 }
 
 .timeline-view time {
@@ -1015,17 +1127,24 @@ textarea {
 
 /* ===== Đăng nhập và thông báo ===== */
 .modal {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: none;
-  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
   padding: 20px;
+  border: 0;
+  overscroll-behavior: contain;
   background: rgba(33, 19, 26, 0.72);
+  color: var(--ink);
 }
 
-.modal.show {
+.modal[open] {
   display: grid;
+  place-items: center;
+}
+
+.modal::backdrop {
+  background: none;
 }
 
 .modal-card {
@@ -1055,9 +1174,8 @@ textarea {
 
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 50;
+  inset: auto auto calc(24px + env(safe-area-inset-bottom)) 50%;
+  border: 0;
   width: max-content;
   max-width: calc(100vw - 32px);
   margin: 0;

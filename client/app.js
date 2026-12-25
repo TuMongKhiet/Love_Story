@@ -28,6 +28,13 @@ if (navToggle && navbar) {
     });
   });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !navbar.classList.contains("menu-open")) return;
+    navbar.classList.remove("menu-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.focus();
+  });
+
   window.addEventListener("resize", () => {
     if (window.innerWidth > 1000) {
       navbar.classList.remove("menu-open");
@@ -44,6 +51,9 @@ function showMessage(element, text) {
   element.classList.add("show");
 
   if (element === authMessage) {
+    // Mở lại để thông báo luôn nằm trên hộp thoại đang mở.
+    if (element.matches(":popover-open")) element.hidePopover();
+    element.showPopover();
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => hideMessage(element), TOAST_DURATION_MS);
   }
@@ -53,6 +63,9 @@ function hideMessage(element) {
   if (!element) return;
   element.textContent = "";
   element.classList.remove("show");
+  if (element === authMessage && element.matches(":popover-open")) {
+    element.hidePopover();
+  }
 }
 
 function getToken() {
@@ -119,7 +132,7 @@ function handleSessionExpired(openLogin) {
 
   // Giữ nguyên nội dung đang nhập dở trên trang, chỉ mời đăng nhập lại.
   if (openLogin) {
-    authModal?.classList.add("show");
+    authModal.showModal();
     showMessage(modalMessage, text);
   } else {
     syncTimelineEditorUI();
@@ -166,6 +179,30 @@ function getImageSrc(img) {
   if (img.startsWith("http") || img.startsWith("data:")) return img;
   return `${BASE_URL}${img}`;
 }
+
+function scrollToElement(element, offset = 0) {
+  if (!window.LoveMotion) {
+    element.scrollIntoView({ block: "center" });
+    return;
+  }
+  // Chờ một khung hình để hộp thoại vừa đóng kịp mở khóa cuộn.
+  // Đo lại trang vì khung vừa mở làm trang dài ra.
+  requestAnimationFrame(() => {
+    window.LoveMotion.lenis.resize();
+    window.LoveMotion.lenis.scrollTo(element, { offset });
+  });
+}
+
+/* Nội dung nhập dở: hỏi lại trước khi rời trang. */
+const dirtyForms = new Set();
+
+function trackUnsaved(form) {
+  form.addEventListener("input", () => dirtyForms.add(form));
+}
+
+window.addEventListener("beforeunload", (event) => {
+  if (dirtyForms.size || unsavedTimelineIds.size) event.preventDefault();
+});
 
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => {
@@ -333,22 +370,22 @@ function updateAuthUI() {
 
 if (openAuthBtn) {
   openAuthBtn.addEventListener("click", () => {
-    authModal?.classList.add("show");
+    authModal.showModal();
   });
 }
 
 if (closeModalBtn) {
   closeModalBtn.addEventListener("click", () => {
-    authModal?.classList.remove("show");
-    hideMessage(modalMessage);
+    authModal.close();
   });
 }
+
+authModal.addEventListener("close", () => hideMessage(modalMessage));
 
 if (authModal) {
   authModal.addEventListener("click", (event) => {
     if (event.target === authModal) {
-      authModal.classList.remove("show");
-      hideMessage(modalMessage);
+      authModal.close();
     }
   });
 }
@@ -357,6 +394,9 @@ const loginForm = $("loginForm");
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const button = $("loginSubmitBtn");
+    button.disabled = true;
+    button.textContent = "Đang đăng nhập…";
 
     try {
       const username = $("loginUsername")?.value.trim() || "";
@@ -379,8 +419,7 @@ if (loginForm) {
       setUser(data.user);
 
       loginForm.reset();
-      hideMessage(modalMessage);
-      authModal?.classList.remove("show");
+      authModal.close();
 
       updateAuthUI();
       syncTimelineEditorUI();
@@ -392,8 +431,11 @@ if (loginForm) {
       console.error("Login error:", error);
       showMessage(
         modalMessage,
-        "Không kết nối được với máy chủ.",
+        "Không kết nối được với máy chủ. Hãy kiểm tra mạng rồi thử lại.",
       );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Đăng nhập";
     }
   });
 }
@@ -454,6 +496,8 @@ function setProfileEditorOpen(isOpen) {
     fillProfileForm();
   }
   profileEditorPanel.classList.toggle("show", isOpen);
+  openProfileModalBtn.setAttribute("aria-expanded", String(isOpen));
+  if (!isOpen) dirtyForms.delete($("profileForm"));
   openProfileModalBtn.textContent = isOpen ? "Đóng" : "Sửa hồ sơ";
 }
 
@@ -472,13 +516,15 @@ async function loadProfile() {
 function openProfileEditorAndFocus(fieldId) {
   setProfileEditorOpen(true);
   const field = $(fieldId);
-  field.scrollIntoView({ block: "center" });
+  scrollToElement(field, -60);
   field.focus({ preventScroll: true });
 }
 
 openProfileModalBtn.addEventListener("click", () => {
   setProfileEditorOpen(!profileEditorPanel.classList.contains("show"));
 });
+
+trackUnsaved($("profileForm"));
 
 $("profileForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -532,7 +578,7 @@ function showTimelineStatus(text) {
 function ensureTimelineEditor() {
   if (canEditTimeline()) return true;
 
-  authModal?.classList.add("show");
+  authModal.showModal();
   showMessage(modalMessage, "Đăng nhập để sửa dòng thời gian.");
   return false;
 }
@@ -673,6 +719,7 @@ function renderTimeline(events) {
           .join("")}
       </ol>
     `;
+    window.LoveMotion?.timeline(timelineList);
     return;
   }
 
@@ -689,6 +736,7 @@ function renderTimeline(events) {
                       type="button"
                       class="timeline-sticker-btn ${sticker === event.icon ? "active" : ""}"
                       aria-label="Chọn biểu tượng ${sticker}"
+                      aria-pressed="${sticker === event.icon}"
                       onclick="selectTimelineSticker('${event.id}', '${sticker}')"
                     >${sticker}</button>
                   `,

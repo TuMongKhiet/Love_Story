@@ -35,7 +35,7 @@
   animation-play-state: paused;
 }
 
-.fx-marquee-toggle {
+.fx-toggle {
   display: grid;
   place-items: center;
   flex: none;
@@ -49,7 +49,7 @@
   cursor: pointer;
 }
 
-.fx-marquee-toggle svg {
+.fx-toggle svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
@@ -138,6 +138,7 @@
     radial-gradient(closest-side, var(--fx-2, #ecb3c3), transparent) 80% 60% /
       50% 55% no-repeat;
   animation: fx-aurora 24s ease-in-out infinite alternate;
+  animation-play-state: var(--fx-state, running);
 }
 
 .fx-aurora::after {
@@ -164,6 +165,12 @@
 .fx-petals {
   position: relative;
   isolation: isolate;
+}
+
+.fx-petals > .fx-toggle {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
 }
 
 .fx-petals-canvas {
@@ -239,7 +246,7 @@
   }
 
   .fx-marquee-group[aria-hidden="true"],
-  .fx-marquee-toggle,
+  .fx-toggle,
   .fx-petals-canvas,
   .fx-shine::after {
     display: none;
