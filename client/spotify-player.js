@@ -1,6 +1,9 @@
 // Bộ phát nhạc của Luvify: hàng đợi, trộn bài, lặp, nhớ bài đang nghe.
 // Không đụng tới giao diện; spotify.js nghe sự kiện "change" và "time" để vẽ.
 class LuvifyPlayer extends EventTarget {
+  // Bài đang nghe chỉ nhớ trong thẻ đang mở, nên mở Luvify lại từ đầu thì thanh phát trống.
+  // Âm lượng, trộn và lặp thì nhớ lâu dài.
+  static SONG_KEY = "luvify_song_v1";
   static STORAGE_KEY = "luvify_player_v1";
   static RESTART_AFTER_SECONDS = 3;
 
@@ -10,7 +13,7 @@ class LuvifyPlayer extends EventTarget {
     this.tracks = new Map();
     this.currentId = null;
     // Nguồn đang phát: { name, route, ids }. order là thứ tự phát thực tế.
-    this.context = { name: "", route: "#/", ids: [] };
+    this.context = { name: "", route: "", ids: [] };
     this.order = [];
     this.index = -1;
     this.userQueue = [];
@@ -69,7 +72,7 @@ class LuvifyPlayer extends EventTarget {
 
   setTracks(tracks) {
     this.tracks = new Map(tracks.map((track) => [track.id, track]));
-    this.#restore(tracks);
+    this.#restore();
   }
 
   #load(id) {
@@ -91,8 +94,14 @@ class LuvifyPlayer extends EventTarget {
     }
   }
 
+  // Có gì để phát không: một bài đang chọn hoặc bài chờ trong hàng đợi.
+  get ready() {
+    return Boolean(this.current || this.userQueue.length);
+  }
+
   toggle() {
-    if (this.playing) this.audio.pause();
+    if (!this.current) this.next();
+    else if (this.playing) this.audio.pause();
     else void this.play();
   }
 
@@ -220,68 +229,68 @@ class LuvifyPlayer extends EventTarget {
     this.audio.playbackRate = rate;
   }
 
+  static #write(storage, key, value) {
+    try {
+      window[storage].setItem(key, JSON.stringify(value));
+    } catch {
+      // Trình duyệt chặn lưu trữ thì chỉ mất phần ghi nhớ, nhạc vẫn phát.
+    }
+  }
+
+  static #read(storage, key) {
+    try {
+      return JSON.parse(window[storage].getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
   save() {
+    LuvifyPlayer.#write("localStorage", LuvifyPlayer.STORAGE_KEY, {
+      shuffle: this.shuffle,
+      repeat: this.repeat,
+      volume: this.audio.volume,
+    });
     if (!this.currentId) return;
-    const data = {
+    LuvifyPlayer.#write("sessionStorage", LuvifyPlayer.SONG_KEY, {
       id: this.currentId,
       time: this.time,
       context: this.context,
       order: this.order,
       index: this.index,
       queue: this.userQueue,
-      shuffle: this.shuffle,
-      repeat: this.repeat,
-      volume: this.audio.volume,
-    };
-    try {
-      localStorage.setItem(LuvifyPlayer.STORAGE_KEY, JSON.stringify(data));
-    } catch {
-      // Trình duyệt chặn lưu trữ thì chỉ mất phần ghi nhớ, nhạc vẫn phát.
-    }
+    });
   }
 
-  #restore(tracks) {
-    if (!tracks.length) return;
-    const everything = {
-      name: "Tất cả bài hát",
-      route: "#/all",
-      ids: tracks.map((track) => track.id),
-    };
+  #restore() {
+    const settings = LuvifyPlayer.#read("localStorage", LuvifyPlayer.STORAGE_KEY);
+    this.audio.volume =
+      settings?.volume >= 0 && settings.volume <= 1 ? settings.volume : 0.7;
+    this.shuffle = settings?.shuffle === true;
+    this.repeat = ["all", "one"].includes(settings?.repeat)
+      ? settings.repeat
+      : "off";
 
-    let saved = null;
-    try {
-      saved = JSON.parse(localStorage.getItem(LuvifyPlayer.STORAGE_KEY));
-    } catch {
-      saved = null;
-    }
-
+    const saved = LuvifyPlayer.#read("sessionStorage", LuvifyPlayer.SONG_KEY);
     const known = (ids) =>
       Array.isArray(ids) && ids.length > 0 && ids.every((id) => this.tracks.has(id));
-
-    this.audio.volume =
-      saved?.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.7;
-    this.shuffle = saved?.shuffle === true;
-    this.repeat = ["all", "one"].includes(saved?.repeat) ? saved.repeat : "off";
-
     const usable =
       saved &&
       this.tracks.has(saved.id) &&
       known(saved.order) &&
       known(saved.context?.ids) &&
       saved.order[saved.index];
-    if (usable) {
-      this.context = saved.context;
-      this.order = saved.order;
-      this.index = saved.index;
-      this.userQueue = known(saved.queue) ? saved.queue : [];
-      this.#load(saved.id);
-      this.pendingTime = Number(saved.time) || 0;
-      this.#ticked();
+    if (!usable) {
+      this.#changed();
       return;
     }
-    this.context = everything;
-    this.#buildOrder(everything.ids[0]);
-    this.#load(everything.ids[0]);
+    this.context = saved.context;
+    this.order = saved.order;
+    this.index = saved.index;
+    this.userQueue = known(saved.queue) ? saved.queue : [];
+    this.#load(saved.id);
+    this.pendingTime = Number(saved.time) || 0;
+    this.#ticked();
   }
 
   // Phím nhạc trên bàn phím, tai nghe và màn hình khóa điện thoại.

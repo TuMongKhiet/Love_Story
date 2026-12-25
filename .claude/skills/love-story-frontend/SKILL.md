@@ -50,7 +50,7 @@ Luôn kiểm tra `window.LoveMotion` trước khi gọi, vì thư viện có th�
 
 Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở giữa, bảng Đang phát bên phải, thanh phát ở dưới. Điện thoại dùng thanh điều hướng dưới và bảng phát toàn màn hình. Trang này không nạp GSAP hay Lenis.
 
-- `spotify-player.js`: lớp `LuvifyPlayer`, chỉ lo phát nhạc (hàng đợi, trộn, lặp, nhớ bài đang nghe). Phát sự kiện `change`, `time`, `fail`.
+- `spotify-player.js`: lớp `LuvifyPlayer`, chỉ lo phát nhạc (hàng đợi, trộn, lặp). Bài đang nghe chỉ nhớ trong thẻ đang mở (sessionStorage), mở mới thì thanh phát trống, `body.is-empty`. Phát sự kiện `change`, `time`, `fail`.
 - `spotify.js`: giao diện. Trang con đi theo địa chỉ sau dấu `#` (`#/all`, `#/liked`, `#/playlist/<id>`, `#/artist/<tên>`, `#/search/<chữ>`). Nút gắn `data-action` và xử lý tập trung trong `actions`.
 - Nút phát có hai bản (thanh dưới và bảng điện thoại), nên cập nhật mọi phần tử `data-action`, `data-progress`, `data-time`, không theo id.
 - Bài đã thích và nghe gần đây lưu trong trình duyệt; playlist lưu trên máy chủ và chỉ người sửa được đổi.

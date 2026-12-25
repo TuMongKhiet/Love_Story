@@ -17,7 +17,7 @@
     <script src="./spotify-player.js" defer></script>
     <script src="./spotify.js" defer></script>
   </head>
-  <body data-view="home">
+  <body data-view="home" class="is-empty">
     <svg hidden>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 3 10.500V21h6.500v-6h5v6H21V10.500z" /></symbol>
       <symbol id="i-home-line" viewBox="0 0 24 24"><path d="M12 3 3 10.500V21h6.500v-6h5v6H21V10.500zm0 2.600 7 5.800V19h-2.500v-6h-9v6H5v-7.600z" /></symbol>
@@ -113,9 +113,9 @@
         <div id="sideBody" class="side-body"></div>
         <div class="side-player">
           <div class="progress">
-            <span data-time="now">0:00</span>
+            <span data-time="now">-:--</span>
             <input type="range" data-progress min="0" max="100" step="0.1" value="0" aria-label="Vị trí phát" />
-            <span data-time="total">0:00</span>
+            <span data-time="total">-:--</span>
           </div>
           <div class="controls">
             <button type="button" class="round toggle" data-action="shuffle" aria-label="Trộn bài" aria-pressed="false"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></button>
@@ -150,9 +150,9 @@
             <button type="button" class="round toggle" data-action="repeat" aria-label="Lặp lại: tắt" aria-pressed="false"><svg aria-hidden="true"><use href="#i-repeat" /></svg><span class="repeat-one" aria-hidden="true">1</span></button>
           </div>
           <div class="progress">
-            <span data-time="now">0:00</span>
+            <span data-time="now">-:--</span>
             <input type="range" data-progress min="0" max="100" step="0.1" value="0" aria-label="Vị trí phát" />
-            <span data-time="total">0:00</span>
+            <span data-time="total">-:--</span>
           </div>
         </div>
 
