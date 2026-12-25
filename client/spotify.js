@@ -15,6 +15,10 @@
   const FOLLOWED_KEY = "luvify_followed_v1";
   const PLAYS_KEY = "luvify_plays_v1";
   const COMPACT_KEY = "luvify_compact_v1";
+  const NARROW_KEY = "luvify_narrow_v1";
+  const SECTION_LIMIT = 50;
+  const RELATED_LIMIT = 10;
+  const BROWSE_ARTISTS = 12;
   const ARTIST_PREVIEW = 5;
   const SEARCH_PREVIEW = 4;
   const SORTS = {
@@ -23,6 +27,27 @@
     artist: "Nghệ sĩ",
     duration: "Thời lượng",
   };
+  const REGIONS = {
+    viet: "Nhạc Việt",
+    hoa: "Nhạc Hoa",
+    han: "Nhạc Hàn",
+    "quoc-te": "Nhạc quốc tế",
+  };
+  // Màu ô ở trang Duyệt tìm, đều đủ tối để chữ trắng đọc được.
+  const TILE_COLORS = [
+    "#c2185b",
+    "#00695c",
+    "#283593",
+    "#6a1bd1",
+    "#1e3a6e",
+    "#8d3b1f",
+    "#4f6b0f",
+    "#8c1932",
+    "#2f6d85",
+    "#a63d2a",
+    "#7b3f97",
+    "#4a4a4a",
+  ];
   const SEARCH_KINDS = {
     all: "Tất cả",
     tracks: "Bài hát",
@@ -34,6 +59,8 @@
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   const player = new LuvifyPlayer($("audioPlayer"));
+  const canHover = window.matchMedia("(hover: hover)");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(max-width: 800px)");
   const main = $("main");
   const view = $("view");
@@ -180,6 +207,27 @@
     document.body.classList.toggle("is-editor", isEditor());
   }
 
+  // Lời nhắc cạnh nút khi khách bấm tạo playlist.
+  function openCoach(button) {
+    const coach = $("coach");
+    const box = button.getBoundingClientRect();
+    coach.showPopover();
+    const { offsetWidth, offsetHeight } = coach;
+    const fits = box.right + 16 + offsetWidth < innerWidth;
+    coach.style.left = `${fits ? box.right + 16 : Math.max(8, innerWidth - offsetWidth - 8)}px`;
+    coach.style.top = `${Math.min(fits ? box.top - 20 : box.bottom + 8, innerHeight - offsetHeight - 8)}px`;
+    coach.classList.toggle("has-arrow", fits);
+  }
+
+  function paintNarrow() {
+    const narrow = document.body.classList.contains("is-narrow");
+    $("libraryToggle").setAttribute("aria-expanded", String(!narrow));
+    $("libraryToggle").setAttribute(
+      "aria-label",
+      narrow ? "Mở rộng thư viện" : "Thu gọn thư viện",
+    );
+  }
+
   function openLogin(message = "") {
     $("loginForm").reset();
     $("loginPassword").type = "password";
@@ -262,6 +310,7 @@
       artists: artist.split(/\s*,\s*/).filter(Boolean),
       duration: item.duration || "",
       seconds: minutes * 60 + seconds || 0,
+      region: item.region,
       cover: item.cover || DEFAULT_COVER,
       filename: item.filename,
       src: item.src || `./assets/music/${encodeURIComponent(item.filename)}`,
@@ -501,12 +550,49 @@
     if (name === "liked") {
       return make("Bài hát đã thích", "#/liked", tracksOf(state.liked));
     }
+    if (name === "track") {
+      return make(trackOf(value).title, link("track", value), [
+        trackOf(value),
+        ...relatedTracks(trackOf(value)),
+      ]);
+    }
+    if (name === "daily") {
+      return make("Gợi ý hôm nay", link("section", "daily"), dailyPicks());
+    }
+    if (name === "recent") {
+      return make("Nghe gần đây", link("section", "recent"), tracksOf(state.recent));
+    }
+    if (name === "top") {
+      return make("Nghe nhiều nhất", link("section", "top"), mostPlayed());
+    }
+    if (name === "region") {
+      return make(REGIONS[value], link("region", value), regionTracks(value));
+    }
     if (name === "artist") {
       return make(value, link("artist", value), state.artists.get(value) || []);
     }
     const playlist = playlistOf(value);
     if (!playlist) return null;
     return make(playlist.name, link("playlist", value), playlistTracks(playlist));
+  }
+
+  const regionTracks = (region) =>
+    state.tracks.filter((track) => track.region === region);
+
+  const mostPlayed = () =>
+    [...state.plays]
+      .sort((a, b) => b[1] - a[1])
+      .map(([id]) => trackOf(id))
+      .filter(Boolean)
+      .slice(0, SECTION_LIMIT);
+
+  // Bài cùng nghệ sĩ đứng trước, sau đó tới bài cùng vùng nhạc.
+  function relatedTracks(track) {
+    const same = track.artists.flatMap((name) => state.artists.get(name));
+    const near = dailyOrder(regionTracks(track.region), (item) => item.id);
+    return [...new Set([...same, ...near])]
+      .filter((item) => item !== track)
+      .slice(0, RELATED_LIMIT);
   }
 
   /* ===== Mảnh giao diện dùng lại ===== */
@@ -522,15 +608,26 @@
       const cover = state.artists.get(value)?.[0]?.cover || DEFAULT_COVER;
       return `<span class="cover cover-artist"><img src="${escapeHtml(cover)}" alt="" loading="lazy" /></span>`;
     }
+    if (kind === "track") return imageCover(trackOf(value).cover);
+    if (kind === "region") {
+      const covers = dailyOrder(regionTracks(value), (track) => track.id);
+      return tracksCover(covers.map((track) => track.cover));
+    }
     return playlistCover(playlistOf(value));
   }
+
+  const imageCover = (src) =>
+    `<span class="cover"><img src="${escapeHtml(src)}" alt="" loading="lazy" /></span>`;
 
   // Chưa có ảnh bìa riêng thì ghép bìa của bốn bài đầu, giống Spotify.
   function playlistCover(playlist) {
     if (playlist.coverImage) {
       return `<span class="cover"><img src="${escapeHtml(playlist.coverImage)}" alt="" /></span>`;
     }
-    const covers = playlistTracks(playlist).map((track) => track.cover);
+    return tracksCover(playlistTracks(playlist).map((track) => track.cover));
+  }
+
+  function tracksCover(covers) {
     if (!covers.length) return `<span class="cover">${icon("lib")}</span>`;
     const shown = covers.length >= 4 ? covers.slice(0, 4) : covers.slice(0, 1);
     return `<span class="cover ${shown.length === 4 ? "cover-mosaic" : ""}">${shown
@@ -560,7 +657,7 @@
         </button>
         <img src="${escapeHtml(track.cover)}" width="44" height="44" alt="" loading="lazy" />
         <div class="row-text">
-          <strong data-action="play-row">${title}</strong>
+          <strong data-action="open-track">${title}</strong>
           <span>${artistLinks(track)}</span>
         </div>
         <span class="row-plays">${playsText(track.id)}</span>
@@ -594,17 +691,30 @@
     </button>
     <button type="button" class="round toggle" data-action="shuffle" aria-label="Trộn bài" aria-pressed="${player.shuffle}">${icon("shuffle")}</button>`;
 
-  function cardHtml(kind, value, title, subtitle) {
+  // Thẻ gồm ảnh, tên và dòng phụ. Tên và ảnh mở trang riêng, nút tròn phát nhạc.
+  function cardShell({ data, href, cover, title, subtitle, action }) {
+    const name = escapeHtml(title);
+    const url = escapeHtml(href);
     return `
-      <div class="card" data-kind="${kind}" data-value="${escapeHtml(value)}">
-        <a href="${escapeHtml(link(kind, value))}">
-          ${coverHtml(kind, value)}
-          <strong>${escapeHtml(title)}</strong>
-          <span>${escapeHtml(subtitle)}</span>
-        </a>
-        <button type="button" class="round round-main card-play" data-action="play-card" aria-label="Phát ${escapeHtml(title)}">${icon("play")}</button>
+      <div class="card" ${data}>
+        <div class="card-art">
+          <a href="${url}" tabindex="-1" aria-hidden="true">${cover}</a>
+          <button type="button" class="round round-main card-play" data-action="${action}" aria-label="Phát ${name}">${icon("play", "i-play")}${icon("pause", "i-pause")}</button>
+        </div>
+        <a class="card-title" href="${url}"><strong>${name}</strong></a>
+        <span>${subtitle}</span>
       </div>`;
   }
+
+  const cardHtml = (kind, value, title, subtitle) =>
+    cardShell({
+      data: `data-kind="${kind}" data-value="${escapeHtml(value)}"`,
+      href: link(kind, value),
+      cover: coverHtml(kind, value),
+      title,
+      subtitle: escapeHtml(subtitle),
+      action: "play-card",
+    });
 
   const artistCard = (name) => cardHtml("artist", name, name, "Nghệ sĩ");
   const playlistCard = (playlist) =>
@@ -614,33 +724,44 @@
       playlist.name,
       `${playlist.songs.length} bài hát`,
     );
+  const regionCard = (region) =>
+    cardHtml(
+      "region",
+      region,
+      REGIONS[region],
+      `${regionTracks(region).length} bài hát`,
+    );
 
-  const trackCard = (track, action = "play-shelf") => `
-    <div class="card" data-track="${escapeHtml(track.id)}">
-      <button type="button" class="card-track" data-action="${action}">
-        <span class="cover"><img src="${escapeHtml(track.cover)}" alt="" loading="lazy" /></span>
-        <strong>${escapeHtml(track.title)}</strong>
-        <span>${escapeHtml(track.artist)}</span>
-      </button>
-    </div>`;
+  const trackCard = (track, action = "play-shelf") =>
+    cardShell({
+      data: `data-track="${escapeHtml(track.id)}"`,
+      href: link("track", track.id),
+      cover: imageCover(track.cover),
+      title: track.title,
+      subtitle: artistLinks(track),
+      action,
+    });
 
-  const shelf = (title, cards, name = "", more = "") =>
-    cards.length
-      ? `<section class="shelf" ${name ? `data-shelf="${name}"` : ""}>
-          <div class="shelf-head"><h2>${title}</h2>${more ? `<a href="${more}">Xem tất cả</a>` : ""}</div>
+  // Hàng cuộn ngang, có nút tròn hai bên như trang chủ Spotify.
+  function shelf(title, cards, name = "", more = "") {
+    if (!cards.length) return "";
+    return `
+      <section class="shelf" ${name ? `data-shelf="${name}"` : ""}>
+        <div class="shelf-head">
+          <h2>${more ? `<a href="${more}">${title}</a>` : title}</h2>
+          ${more ? `<a href="${more}" aria-label="Xem tất cả ${title}">Xem tất cả</a>` : ""}
+        </div>
+        <div class="shelf-body is-start">
           <div class="cards">${cards.join("")}</div>
-        </section>`
-      : "";
+          <button type="button" class="round shelf-nav" data-action="scroll-shelf" data-value="-1" aria-label="Cuộn ${title} sang trái">${icon("back")}</button>
+          <button type="button" class="round shelf-nav" data-action="scroll-shelf" data-value="1" aria-label="Cuộn ${title} sang phải">${icon("fwd")}</button>
+        </div>
+      </section>`;
+  }
+
+  const gridHtml = (cards) => `<div class="cards is-grid">${cards.join("")}</div>`;
 
   /* ===== Các trang ===== */
-
-  function greeting() {
-    const hour = new Date().getHours();
-    if (hour < 11) return "Chào buổi sáng";
-    if (hour < 14) return "Chào buổi trưa";
-    if (hour < 18) return "Chào buổi chiều";
-    return "Chào buổi tối";
-  }
 
   // Mỗi ngày một thứ tự, tải lại trang trong ngày vẫn giữ nguyên.
   function dailyOrder(items, keyOf) {
@@ -654,12 +775,55 @@
   }
 
   const dailyPicks = () =>
-    dailyOrder(state.tracks, (track) => track.id).slice(0, CARD_LIMIT);
+    dailyOrder(state.tracks, (track) => track.id).slice(0, SECTION_LIMIT);
 
   const topArtists = () =>
     [...state.artists]
       .sort((a, b) => b[1].length - a[1].length)
       .map(([name]) => name);
+
+  // Mỗi mục là một hàng ở trang chủ và một trang "Xem tất cả".
+  function sectionOf(name) {
+    const songs = (title) => ({
+      title,
+      cards: tracksOf(contextFor(name).ids).map((track) => trackCard(track)),
+    });
+    const sections = {
+      daily: () => songs("Gợi ý hôm nay"),
+      recent: () => songs("Nghe gần đây"),
+      top: () => songs("Nghe nhiều nhất"),
+      artists: () => ({
+        title: "Nghệ sĩ nổi bật",
+        cards: topArtists().map(artistCard),
+      }),
+      playlists: () => ({
+        title: "Playlist của Nhật &amp; Bình",
+        cards: state.playlists.map(playlistCard),
+      }),
+      regions: () => ({
+        title: "Nhạc theo vùng",
+        cards: Object.keys(REGIONS).map(regionCard),
+      }),
+    };
+    return Object.hasOwn(sections, name) ? sections[name]() : null;
+  }
+
+  const homeFooter = `
+    <footer class="home-footer">
+      <nav aria-label="Các mục trang chính">
+        <h2>Nhật &amp; Bình</h2>
+        <a href="./index.html">Trang chính</a>
+        <a href="./index.html#about">Về hai đứa</a>
+        <a href="./index.html#gallery">Album ảnh</a>
+        <a href="./index.html#timeline">Dòng thời gian</a>
+      </nav>
+      <nav aria-label="Luvify">
+        <h2>Luvify</h2>
+        <a href="#/all">Tất cả bài hát</a>
+        <a href="#/section/artists">Nghệ sĩ</a>
+        <a href="#/search">Duyệt tìm</a>
+      </nav>
+    </footer>`;
 
   function homeHtml() {
     const tile = (kind, value, title) => `
@@ -667,21 +831,121 @@
         <a href="${escapeHtml(link(kind, value))}">${coverHtml(kind, value)}<strong>${escapeHtml(title)}</strong></a>
         <button type="button" class="round round-main card-play" data-action="play-card" aria-label="Phát ${escapeHtml(title)}">${icon("play")}</button>
       </div>`;
+    // Ô mở nhanh chỉ hiện khi đã đăng nhập, khách thấy ngay các hàng bài hát.
+    const tiles = `
+      <div class="tiles">
+        ${tile("liked", "", "Bài hát đã thích")}
+        ${tile("all", "", "Tất cả bài hát")}
+        ${state.playlists
+          .slice(0, 6)
+          .map((item) => tile("playlist", item._id, item.name))
+          .join("")}
+      </div>`;
+    const row = (name) => {
+      const { title, cards } = sectionOf(name);
+      return shelf(
+        title,
+        cards.slice(0, CARD_LIMIT),
+        name,
+        cards.length > CARD_LIMIT / 2 ? link("section", name) : "",
+      );
+    };
 
     return `
       <div class="page page-home">
-        <h1>${greeting()}</h1>
-        <div class="tiles">
-          ${tile("liked", "", "Bài hát đã thích")}
-          ${tile("all", "", "Tất cả bài hát")}
-          ${state.playlists
-            .slice(0, 6)
-            .map((item) => tile("playlist", item._id, item.name))
+        <h1 class="visually-hidden">Trang chủ Luvify</h1>
+        ${state.user ? tiles : ""}
+        ${["daily", "artists", "recent", "top", "playlists", "regions"].map(row).join("")}
+        ${homeFooter}
+      </div>`;
+  }
+
+  function sectionHtml(name) {
+    const section = sectionOf(name);
+    if (!section) return `<div class="page"><h1>Không tìm thấy mục này</h1></div>`;
+    return `
+      <div class="page page-section" data-shelf="${escapeHtml(name)}">
+        <h1>${section.title}</h1>
+        ${section.cards.length ? gridHtml(section.cards) : `<p class="empty">Mục này chưa có gì.</p>`}
+      </div>`;
+  }
+
+  function browseHtml() {
+    const tiles = [
+      ["all", "", "Tất cả bài hát", state.tracks[0].cover],
+      ...Object.entries(REGIONS).map(([region, title]) => [
+        "region",
+        region,
+        title,
+        dailyOrder(regionTracks(region), (track) => track.id)[0].cover,
+      ]),
+      ["section", "daily", "Gợi ý hôm nay", dailyPicks()[0].cover],
+      ["section", "artists", "Nghệ sĩ nổi bật", state.artists.get(topArtists()[0])[0].cover],
+      ...state.playlists
+        .filter((item) => playlistTracks(item).length)
+        .map((item) => [
+          "playlist",
+          item._id,
+          item.name,
+          item.coverImage || playlistTracks(item)[0].cover,
+        ]),
+      ...topArtists()
+        .slice(0, BROWSE_ARTISTS)
+        .map((name) => ["artist", name, name, state.artists.get(name)[0].cover]),
+    ];
+    return `
+      <div class="page page-browse">
+        <h1>Duyệt tìm tất cả</h1>
+        <div class="browse">
+          ${tiles
+            .map(
+              ([kind, value, title, cover], index) => `
+                <a href="${escapeHtml(link(kind, value))}" style="background:${TILE_COLORS[index % TILE_COLORS.length]}">
+                  <strong>${escapeHtml(title)}</strong>
+                  <img src="${escapeHtml(cover)}" alt="" loading="lazy" />
+                </a>`,
+            )
             .join("")}
         </div>
-        ${shelf("Nghe gần đây", tracksOf(state.recent).slice(0, CARD_LIMIT).map((track) => trackCard(track)), "recent")}
-        ${shelf("Gợi ý hôm nay", dailyPicks().map((track) => trackCard(track)), "daily")}
-        ${shelf("Nghệ sĩ nhiều bài nhất", topArtists().slice(0, CARD_LIMIT).map(artistCard), "", "#/search")}
+      </div>`;
+  }
+
+  /* Trang bài hát: mở khi bấm tên bài hoặc ảnh bìa. */
+  function trackHtml(id) {
+    const track = trackOf(id);
+    if (!track) return `<div class="page"><h1>Không tìm thấy bài hát này</h1></div>`;
+    const context = contextFor("track", id);
+    const related = tracksOf(context.ids.slice(1));
+    state.list = { context, tracks: related };
+    const details = [artistLinks(track), escapeHtml(track.duration), playsText(id)];
+
+    return `
+      <div class="page page-list" data-tint="${escapeHtml(track.cover)}">
+        ${stickyBar(track.title)}
+        <header class="hero">
+          ${coverHtml("track", id)}
+          <div>
+            <p>Bài hát</p>
+            <h1>${escapeHtml(track.title)}</h1>
+            <p class="muted">${details.filter(Boolean).join(" • ")}</p>
+          </div>
+        </header>
+        <div class="list-tools" data-track="${escapeHtml(id)}">
+          ${bigPlay(track.title)}
+          ${likeButton(track)}
+          <button type="button" class="round" data-action="track-menu" aria-haspopup="menu" aria-label="Tùy chọn cho ${escapeHtml(track.title)}">${icon("more")}</button>
+        </div>
+        <div class="track-artists">
+          ${track.artists
+            .map(
+              (name) =>
+                `<a href="${escapeHtml(link("artist", name))}">${coverHtml("artist", name)}<span><small>Nghệ sĩ</small><strong>${escapeHtml(name)}</strong></span></a>`,
+            )
+            .join("")}
+        </div>
+        <h2>Đề xuất</h2>
+        <p class="muted">Dựa trên bài hát này</p>
+        ${rowsHtml(related)}
       </div>`;
   }
 
@@ -731,7 +995,7 @@
           ${tracks.length > ARTIST_PREVIEW ? `<button type="button" class="see-more" data-action="see-more" aria-expanded="${state.artistExpanded}">${state.artistExpanded ? "Thu gọn" : "Xem thêm"}</button>` : ""}
           ${shelf(`Hát cùng ${escapeHtml(name)}`, partners.map(artistCard))}
           ${shelf(`Playlist có ${escapeHtml(name)}`, playlists.map(playlistCard))}
-          ${shelf("Nghệ sĩ khác", others.slice(0, 6).map(artistCard), "", "#/search")}
+          ${shelf("Nghệ sĩ khác", others.slice(0, CARD_LIMIT).map(artistCard), "", "#/section/artists")}
         </div>
       </div>`;
   }
@@ -739,7 +1003,7 @@
   function searchHtml(text) {
     const words = searchable(text).split(/\s+/).filter(Boolean);
     if (!words.length) {
-      return `<div class="page"><h1>Tìm kiếm</h1>${shelf("Duyệt theo nghệ sĩ", topArtists().map(artistCard))}</div>`;
+      return browseHtml();
     }
 
     const query = words.join(" ");
@@ -780,8 +1044,9 @@
         ${shelf("Nghệ sĩ", artists.slice(0, CARD_LIMIT).map(artistCard))}
         ${shelf("Playlist", playlists.map(playlistCard))}`,
       tracks: () => (tracks.length ? rowsHead + rowsHtml(tracks) : none),
-      artists: () => shelf("Nghệ sĩ", artists.map(artistCard)) || none,
-      playlists: () => shelf("Playlist", playlists.map(playlistCard)) || none,
+      artists: () => (artists.length ? gridHtml(artists.map(artistCard)) : none),
+      playlists: () =>
+        playlists.length ? gridHtml(playlists.map(playlistCard)) : none,
     };
     return `
       <div class="page page-search">
@@ -828,7 +1093,7 @@
 
   function listHtml(kind, value) {
     const context = contextFor(kind, value);
-    if (!context) {
+    if (!context?.name) {
       const text = {
         loading: "Đang tải playlist…",
         error: "Chưa tải được playlist. Hãy thử lại sau ít phút.",
@@ -841,7 +1106,7 @@
     const tracks = tracksOf(context.ids);
     state.list = { context, tracks, playlist };
 
-    const label = { playlist: "Playlist" }[kind] || "Bộ sưu tập";
+    const label = kind === "playlist" ? "Playlist" : "Bộ sưu tập";
     const empty = {
       liked: "Bấm trái tim cạnh một bài hát để lưu vào đây.",
       playlist: isEditor()
@@ -850,7 +1115,7 @@
     }[kind];
 
     return `
-      <div class="page page-list" data-kind="${kind}" ${tracks.length && playlist ? `data-tint="${escapeHtml(tracks[0].cover)}"` : ""}>
+      <div class="page page-list" data-kind="${kind}" ${tracks.length && ["playlist", "region"].includes(kind) ? `data-tint="${escapeHtml(tracks[0].cover)}"` : ""}>
         ${stickyBar(context.name)}
         <header class="hero">
           ${coverHtml(kind, value)}
@@ -887,12 +1152,25 @@
 
     if (name === "search") view.innerHTML = searchHtml(value);
     else if (name === "artist") view.innerHTML = artistHtml(value);
-    else if (["all", "liked", "playlist"].includes(name)) {
+    else if (name === "section") view.innerHTML = sectionHtml(value);
+    else if (name === "track") view.innerHTML = trackHtml(value);
+    else if (["all", "liked", "playlist", "region"].includes(name)) {
       view.innerHTML = listHtml(name, value);
     } else view.innerHTML = homeHtml();
     paintPlaying();
     void applyTint();
     watchSticky();
+    all(".shelf .cards", view).forEach(markShelfEnds);
+  }
+
+  // Ẩn nút cuộn ở đầu và cuối hàng.
+  function markShelfEnds(cards) {
+    const { scrollLeft, scrollWidth, clientWidth, parentElement } = cards;
+    parentElement.classList.toggle("is-start", scrollLeft < 8);
+    parentElement.classList.toggle(
+      "is-end",
+      scrollLeft + clientWidth > scrollWidth - 8,
+    );
   }
 
   let stickyWatcher = null;
@@ -916,7 +1194,7 @@
   function libraryItem(kind, value, title, subtitle, pinned = false) {
     const active = state.route.name === kind && state.route.value === value;
     return `
-      <a class="lib-item" href="${escapeHtml(link(kind, value))}" data-kind="${kind}" data-value="${escapeHtml(value)}" ${active ? 'aria-current="page"' : ""}>
+      <a class="lib-item" href="${escapeHtml(link(kind, value))}" aria-label="${escapeHtml(title)}" data-kind="${kind}" data-value="${escapeHtml(value)}" ${active ? 'aria-current="page"' : ""}>
         ${coverHtml(kind, value)}
         <span><strong>${escapeHtml(title)}</strong><small>${pinned ? "Đã ghim, " : ""}${escapeHtml(subtitle)}</small></span>
       </a>`;
@@ -966,8 +1244,29 @@
       loading: `<p class="muted" role="status">Đang tải playlist… Bạn vẫn nghe được mọi bài hát.</p>`,
       error: `<p class="muted" role="status">Chưa tải được playlist.</p><button type="button" class="btn" data-action="retry">Thử lại</button>`,
     }[state.playlistStatus];
+    const plain = !text && !state.libraryFilter && state.playlistStatus === "ready";
+    const promo = (title, note, control) =>
+      `<section class="promo"><h3>${title}</h3><p>${note}</p>${control}</section>`;
+    const promos = plain
+      ? [
+          !state.playlists.length &&
+            promo(
+              "Tạo playlist đầu tiên",
+              "Rất dễ, chỉ cần đặt một cái tên",
+              `<button type="button" class="btn btn-main" data-action="new-playlist">Tạo playlist</button>`,
+            ),
+          !state.followed.length &&
+            promo(
+              "Tìm vài nghệ sĩ để theo dõi",
+              "Nghệ sĩ bạn theo dõi sẽ hiện ở đây",
+              `<a class="btn btn-main" href="#/section/artists">Duyệt nghệ sĩ</a>`,
+            ),
+        ]
+          .filter(Boolean)
+          .join("")
+      : "";
     list.innerHTML =
-      items.map((item) => libraryItem(...item)).join("") + (status || "");
+      items.map((item) => libraryItem(...item)).join("") + (status || "") + promos;
     list.scrollTop = scroll;
   }
 
@@ -1070,7 +1369,14 @@
 
     all("[data-track]").forEach((element) => {
       const { track } = element.dataset;
-      element.classList.toggle("is-current", track === current?.id);
+      const isCurrent = track === current?.id;
+      element.classList.toggle("is-current", isCurrent);
+      element
+        .querySelector(".card-play")
+        ?.setAttribute(
+          "aria-label",
+          `${isCurrent && playing ? "Tạm dừng" : "Phát"} ${trackOf(track).title}`,
+        );
       const like = element.querySelector(".like");
       like?.setAttribute("aria-pressed", String(isLiked(track)));
     });
@@ -1162,7 +1468,7 @@
     menu.innerHTML = items
       .map(
         (item, index) =>
-          `<button type="button" ${item.checked === undefined ? 'role="menuitem"' : `role="menuitemradio" aria-checked="${item.checked}"`} tabindex="-1" data-index="${index}" class="${item.danger ? "is-danger" : ""}">${escapeHtml(item.label)}</button>`,
+          `<button type="button" ${item.checked === undefined ? 'role="menuitem"' : `role="menuitemradio" aria-checked="${item.checked}"`} tabindex="-1" data-index="${index}" class="${item.danger ? "is-danger" : ""}">${item.icon ? icon(item.icon) : ""}<span>${escapeHtml(item.label)}</span></button>`,
       )
       .join("");
     // Hộp thoại đang mở khóa mọi thứ bên ngoài, nên menu phải nằm trong nó.
@@ -1191,6 +1497,7 @@
     const track = trackOf(id);
     const items = [
       {
+        icon: "queue",
         label: "Thêm vào hàng đợi",
         run: () => {
           player.enqueue([id]);
@@ -1198,12 +1505,14 @@
         },
       },
       {
+        icon: "heart",
         label: isLiked(id) ? "Bỏ thích" : "Thích bài này",
         run: () => toggleLike(id),
       },
     ];
     if (isEditor()) {
       items.push({
+        icon: "plus",
         label: "Thêm vào playlist…",
         run: () => showMenu(playlistChoices(id), menu.offsetLeft, menu.offsetTop),
       });
@@ -1213,32 +1522,50 @@
     if (isEditor() && playlist && playlistIds(playlist).includes(id)) {
       items.push(
         {
-          label: "Chuyển lên",
+          icon: "up",
+        label: "Chuyển lên",
           run: () => shiftInPlaylist(playlist._id, id, -1),
         },
         {
-          label: "Chuyển xuống",
+          icon: "down",
+        label: "Chuyển xuống",
           run: () => shiftInPlaylist(playlist._id, id, 1),
         },
         {
-          label: "Bỏ khỏi playlist này",
+          icon: "close",
+        label: "Bỏ khỏi playlist này",
           run: () => removeFromPlaylist(playlist._id, id),
         },
       );
     }
+    if (state.route.name !== "track" || state.route.value !== id) {
+      items.push({
+        icon: "note",
+        label: "Tới trang bài hát",
+        run: () => {
+          location.hash = link("track", id);
+        },
+      });
+    }
     track.artists.forEach((name) =>
       items.push({
+        icon: "user",
         label: `Tới nghệ sĩ ${name}`,
         run: () => {
           location.hash = link("artist", name);
         },
       }),
     );
+    items.push({
+      icon: "link",
+      label: "Sao chép liên kết",
+      run: () => copyLink(link("track", id)),
+    });
     return items;
   }
 
   const playlistChoices = (trackId) => [
-    { label: "+ Playlist mới", run: () => openPlaylistForm(null, trackId) },
+    { icon: "plus", label: "Playlist mới", run: () => openPlaylistForm(null, trackId) },
     ...state.playlists.map((item) => ({
       label: item.name,
       run: () => addToPlaylist(item._id, trackId),
@@ -1249,6 +1576,7 @@
     const playlist = playlistOf(id);
     const items = [
       {
+        icon: "queue",
         label: "Thêm vào hàng đợi",
         run: () => {
           player.enqueue(playlistIds(playlist));
@@ -1257,24 +1585,27 @@
       },
     ];
     items.push({
-      label: "Sao chép liên kết",
+      icon: "link",
+        label: "Sao chép liên kết",
       run: () => copyLink(link("playlist", id)),
     });
     if (!isEditor()) return items;
     return [
       ...items,
-      { label: "Sửa thông tin", run: () => openPlaylistForm(id) },
+      { icon: "edit", label: "Sửa thông tin", run: () => openPlaylistForm(id) },
       {
+        icon: "pin",
         label: playlist.favorite ? "Bỏ ghim" : "Ghim lên đầu",
         run: () => savePlaylist(id, { favorite: !playlist.favorite }),
       },
-      { label: "Xóa playlist", danger: true, run: () => deletePlaylist(id) },
+      { icon: "trash", label: "Xóa playlist", danger: true, run: () => deletePlaylist(id) },
     ];
   }
 
   function artistMenu(name) {
     return [
       {
+        icon: "queue",
         label: "Thêm tất cả vào hàng đợi",
         run: () => {
           player.enqueue(state.list.context.ids);
@@ -1282,10 +1613,11 @@
         },
       },
       {
+        icon: "user",
         label: isFollowed(name) ? "Bỏ theo dõi" : "Theo dõi",
         run: () => toggleFollow(name),
       },
-      { label: "Sao chép liên kết", run: () => copyLink(link("artist", name)) },
+      { icon: "link", label: "Sao chép liên kết", run: () => copyLink(link("artist", name)) },
     ];
   }
 
@@ -1521,8 +1853,6 @@
     prev: () => player.previous(),
     shuffle: () => player.toggleShuffle(),
     repeat: () => player.cycleRepeat(),
-    back: () => history.back(),
-    forward: () => history.forward(),
     retry: loadPlaylists,
     "play-row": playRow,
     "play-list": () => {
@@ -1537,16 +1867,39 @@
       else notify("Danh sách này chưa có bài nào.");
     },
     "play-shelf": (button) => {
+      const id = trackIdOf(button);
+      if (id === player.currentId) {
+        player.toggle();
+        return;
+      }
       const { shelf: name } = button.closest("[data-shelf]").dataset;
-      const daily = name === "daily";
-      player.playContext(
-        {
-          name: daily ? "Gợi ý hôm nay" : "Nghe gần đây",
-          route: "#/",
-          ids: daily ? idsOf(dailyPicks()) : [...state.recent],
-        },
-        trackIdOf(button),
-      );
+      player.playContext(contextFor(name), id);
+    },
+    "scroll-shelf": (button) => {
+      const cards = button.parentElement.querySelector(".cards");
+      cards.scrollBy({
+        left: Number(button.dataset.value) * cards.clientWidth * 0.8,
+        behavior: calm.matches ? "auto" : "smooth",
+      });
+    },
+    // Máy tính: bấm tên bài mở trang bài hát. Điện thoại: chạm để phát.
+    "open-track": (title) => {
+      if (phone.matches) playRow(title);
+      else location.hash = link("track", trackIdOf(title));
+    },
+    "new-playlist": (button) => {
+      if (isEditor()) openPlaylistForm();
+      else openCoach(button);
+    },
+    "coach-login": () => {
+      $("coach").hidePopover();
+      openLogin();
+    },
+    "coach-close": () => $("coach").hidePopover(),
+    "narrow-library": () => {
+      const narrow = document.body.classList.toggle("is-narrow");
+      store(NARROW_KEY, narrow ? [1] : []);
+      paintNarrow();
     },
     "play-artist": (button) => {
       const id = trackIdOf(button);
@@ -1685,14 +2038,42 @@
   });
 
   $("searchInput").addEventListener("input", (event) => search(event.target.value));
-  $("searchInput").addEventListener("focus", () => {
-    if (state.route.name !== "search") search($("searchInput").value);
-  });
   $("searchForm").addEventListener("submit", (event) => {
     event.preventDefault();
     main.focus();
   });
   $("librarySearch").addEventListener("input", renderLibrary);
+  // Sự kiện cuộn không nổi lên, nên nghe ở pha bắt.
+  view.addEventListener(
+    "scroll",
+    (event) => {
+      if (event.target.matches(".shelf .cards")) markShelfEnds(event.target);
+    },
+    { capture: true, passive: true },
+  );
+  window.addEventListener("resize", () =>
+    all(".shelf .cards", view).forEach(markShelfEnds),
+  );
+
+  // Chú thích nhỏ khi rê chuột vào nút chỉ có biểu tượng.
+  const tip = $("tip");
+  document.addEventListener("mouseover", (event) => {
+    const button = event.target.closest?.(".round[aria-label], #libraryToggle");
+    if (!button || !canHover.matches || button.matches(".card-play")) {
+      if (tip.matches(":popover-open")) tip.hidePopover();
+      return;
+    }
+    tip.textContent = button.getAttribute("aria-label");
+    if (!tip.matches(":popover-open")) tip.showPopover();
+    const box = button.getBoundingClientRect();
+    const left = box.left + (box.width - tip.offsetWidth) / 2;
+    const below = box.bottom + 8 + tip.offsetHeight < innerHeight;
+    tip.style.left = `${Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${below ? box.bottom + 8 : box.top - tip.offsetHeight - 8}px`;
+  });
+  document.addEventListener("mousedown", () => {
+    if (tip.matches(":popover-open")) tip.hidePopover();
+  });
   all("[data-filter]").forEach((button) =>
     button.addEventListener("click", () => {
       // Bấm lại bộ lọc đang chọn thì bỏ lọc, giống Spotify.
@@ -1727,7 +2108,6 @@
     player.setRate(Number(event.target.value)),
   );
 
-  $("createPlaylistBtn").addEventListener("click", () => openPlaylistForm());
   $("loginBtn").addEventListener("click", () => openLogin());
   $("logoutBtn").addEventListener("click", () => setUser(null));
   $("loginForm").addEventListener("submit", submitLogin);
@@ -1760,11 +2140,11 @@
   });
   sidePanel.addEventListener("close", paintPlaying);
 
-  // Lần đầu: màn hình rộng thì mở sẵn bảng, sau đó theo lựa chọn của người dùng.
+  // Lần đầu bảng thu vào mép phải như Spotify, sau đó theo lựa chọn của người dùng.
   function wantsPanel() {
     try {
       const saved = JSON.parse(localStorage.getItem(PANEL_KEY));
-      return saved ?? window.innerWidth >= 1280;
+      return saved ?? false;
     } catch {
       return false;
     }
@@ -1780,6 +2160,8 @@
   async function init() {
     state.user = readUser();
     renderUser();
+    document.body.classList.toggle("is-narrow", readList(NARROW_KEY).length > 0);
+    paintNarrow();
     try {
       await loadTracks();
     } catch (error) {
