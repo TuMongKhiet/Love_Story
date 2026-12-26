@@ -2479,6 +2479,356 @@
       "filename": "Đen - Đưa Nhau Đi Trốn ft. Linh Cáo [MV].mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236370/luvify/den-dua-nhau-di-tron-ft-linh-cao-mv-daef93.mp3",
       "region": "viet"
+    },
+    {
+      "id": "kai-dinh-vay-cuoi",
+      "filename": "kai-dinh-vay-cuoi.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/kai-dinh-vay-cuoi-05142c_aw97nl.mp3",
+      "title": "Kai Đinh x ERIK - ‘Váy Cưới’ | Lyrics Video | From the Wedding of Ms. Vien Vibi and Mr. Linh",
+      "artist": "Kai Đinh, ERIK",
+      "duration": "3:43",
+      "cover": "./assets/images/covers/kai-dinh-vay-cuoi.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "nhat-phat-ngoi-nha-hanh-phuc",
+      "filename": "nhat-phat-ngoi-nha-hanh-phuc.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/nhat-phat-ngoi-nha-hanh-phuc-aab303_vojemg.mp3",
+      "title": "Ngôi nhà hạnh phúc - Nhật Phát「Lyric Video」",
+      "artist": "Nhật Phát",
+      "duration": "3:24",
+      "cover": "./assets/images/covers/nhat-phat-ngoi-nha-hanh-phuc.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "vo-trong-tri-ngay-nao-do",
+      "filename": "vo-trong-tri-ngay-nao-do.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/vo-trong-tri-ngay-nao-do-a271df_sslnxw.mp3",
+      "title": "[AUDIO] NGÀY NÀO ĐÓ - Võ Trọng Trí",
+      "artist": "Võ Trọng Trí",
+      "duration": "2:45",
+      "cover": "./assets/images/covers/vo-trong-tri-ngay-nao-do.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "hngle-tim-em",
+      "filename": "hngle-tim-em.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/hngle-tim-em-a2ea1b_d2d8o1.mp3",
+      "title": "HNGLE FT. BẢO ANH 'TÌM EM' LYRICS",
+      "artist": "HNGLE, Bảo Anh",
+      "duration": "4:32",
+      "cover": "./assets/images/covers/hngle-tim-em.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "khac-viet-den-khi-nao",
+      "filename": "khac-viet-den-khi-nao.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/khac-viet-den-khi-nao-584ce7_ux0lu8.mp3",
+      "title": "Đến Khi Nào - Khắc Việt, CSGM x CaoTri | Official Lofi Lyrics",
+      "artist": "Khắc Việt, CSGM, CaoTri",
+      "duration": "3:45",
+      "cover": "./assets/images/covers/khac-viet-den-khi-nao.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "tinh-ha-say-hi-the-gioi-cua-anh",
+      "filename": "tinh-ha-say-hi-the-gioi-cua-anh.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316131/luvify/tinh-ha-say-hi-the-gioi-cua-anh-f91625_sfnm5u.mp3",
+      "title": "THẾ GIỚI CỦA ANH | TINH HÀ SAY HI | OFFICIAL VISUALIZER",
+      "artist": "Tinh Hà \"Say Hi\"",
+      "duration": "4:23",
+      "cover": "./assets/images/covers/tinh-ha-say-hi-the-gioi-cua-anh.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "orange-cu-the",
+      "filename": "orange-cu-the.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316131/luvify/orange-cu-the-eeac5c_sletsy.mp3",
+      "title": "[Color Coded Lyrics] CỨ THẾ - Orange ft Hoàng Dũng",
+      "artist": "Orange, Hoàng Dũng",
+      "duration": "3:52",
+      "cover": "./assets/images/covers/orange-cu-the.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "pialinh-hanh-trinh-cua-la",
+      "filename": "pialinh-hanh-trinh-cua-la.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316131/luvify/pialinh-hanh-trinh-cua-la-0fcca6_arn6av.mp3",
+      "title": "Hành Trình Của Lá - PiaLinh, Lâm Bảo Ngọc, Minh Cà Ri | Official Animation MV",
+      "artist": "PiaLinh, Lâm Bảo Ngọc, Minh Cà Ri",
+      "duration": "4:26",
+      "cover": "./assets/images/covers/pialinh-hanh-trinh-cua-la.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "tokyo-square-say-you-will",
+      "filename": "tokyo-square-say-you-will.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/tokyo-square-say-you-will-831a9c_ghrchf.mp3",
+      "title": "Say You Will - Tokyo Square (Lofi Cover) | Lyrics & Vietsub",
+      "artist": "Tokyo Square",
+      "duration": "2:57",
+      "cover": "./assets/images/covers/tokyo-square-say-you-will.jpg",
+      "region": "quoc-te"
+    },
+    {
+      "id": "nguyen-hung-lo-thuong-nhau",
+      "filename": "nguyen-hung-lo-thuong-nhau.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/nguyen-hung-lo-thuong-nhau-f92048_joqlb6.mp3",
+      "title": "Lỡ Thương Nhau (Bò Sữa Bay Original Soundtrack)",
+      "artist": "Nguyễn Hùng",
+      "duration": "3:53",
+      "cover": "./assets/images/covers/nguyen-hung-lo-thuong-nhau.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "xanh-ben-do-hanh-phuc",
+      "filename": "xanh-ben-do-hanh-phuc.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/xanh-ben-do-hanh-phuc-45efc1_ossw7k.mp3",
+      "title": "BẾN ĐỖ HẠNH PHÚC – Xanh🌿 | Official Music Video (Nhạc Cưới 2026)",
+      "artist": "Xanh",
+      "duration": "4:35",
+      "cover": "./assets/images/covers/xanh-ben-do-hanh-phuc.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "hyne-vien-da-nho",
+      "filename": "hyne-vien-da-nho.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/hyne-vien-da-nho-e32b6e_zeqfsy.mp3",
+      "title": "Viên Đá Nhỏ - Hyne Cover x TRISNE | Acoustic Lyrics",
+      "artist": "Hyne, TRISNE",
+      "duration": "4:47",
+      "cover": "./assets/images/covers/hyne-vien-da-nho.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "quan-a-p-3-phai-6-dung",
+      "filename": "quan-a-p-3-phai-6-dung.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/quan-a-p-3-phai-6-dung-793647_flpxjc.mp3",
+      "title": "Quân A.P - 3 Phải 6 Đừng | 'Hóa Điên' The New EP",
+      "artist": "Quân A.P",
+      "duration": "4:00",
+      "cover": "./assets/images/covers/quan-a-p-3-phai-6-dung.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "karen-mok-man-man-xi-huan-ni",
+      "filename": "karen-mok-man-man-xi-huan-ni.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/karen-mok-man-man-xi-huan-ni-a064ff_zx1hsv.mp3",
+      "title": "[Vietsub] Chầm chậm thích anh - Mạc Văn Uý",
+      "artist": "Karen Mok",
+      "duration": "3:40",
+      "cover": "./assets/images/covers/karen-mok-man-man-xi-huan-ni.jpg",
+      "region": "hoa"
+    },
+    {
+      "id": "quang-dang-tran-anh-van-o-day",
+      "filename": "quang-dang-tran-anh-van-o-day.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/quang-dang-tran-anh-van-o-day-41a7a4_neumg6.mp3",
+      "title": "Anh Vẫn Ở Đây - Quang Đăng Trần x ViAM - Official Music Video",
+      "artist": "Quang Đăng Trần, ViAM",
+      "duration": "4:33",
+      "cover": "./assets/images/covers/quang-dang-tran-anh-van-o-day.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "em-ellata-doan-ket",
+      "filename": "em-ellata-doan-ket.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/em-ellata-doan-ket-1a6a13_o2vuj8.mp3",
+      "title": "Em Ellata - Đoạn kết (Happy Ending) (Official Lyric Video)",
+      "artist": "Em Ellata",
+      "duration": "4:33",
+      "cover": "./assets/images/covers/em-ellata-doan-ket.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "ariel-tsai-canon-in-love",
+      "filename": "ariel-tsai-canon-in-love.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/ariel-tsai-canon-in-love-cb0b47_xbrtu8.mp3",
+      "title": "【卡農 in Love】”Canon in Love” Official MV - 蔡佩軒 Ariel Tsai",
+      "artist": "Ariel Tsai",
+      "duration": "3:26",
+      "cover": "./assets/images/covers/ariel-tsai-canon-in-love.jpg",
+      "region": "hoa"
+    },
+    {
+      "id": "vu-thinh-that-may-man",
+      "filename": "vu-thinh-that-may-man.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316134/luvify/vu-thinh-that-may-man-0ec130_qf5mf1.mp3",
+      "title": "Vũ Thịnh - THẬT MAY MẮN vì có em 'ĐỒNG HÀNH' EP | Visualizer",
+      "artist": "Vũ Thịnh",
+      "duration": "3:46",
+      "cover": "./assets/images/covers/vu-thinh-that-may-man.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "qi-yuan-yeu-em-thi-di-cung-em",
+      "filename": "qi-yuan-yeu-em-thi-di-cung-em.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316134/luvify/qi-yuan-yeu-em-thi-di-cung-em-619694_vircpq.mp3",
+      "title": "[Vietsub] Yêu em thì đi cùng em - Thất Nguyên | 爱我就跟我走 - 七元",
+      "artist": "七元",
+      "duration": "4:15",
+      "cover": "./assets/images/covers/qi-yuan-yeu-em-thi-di-cung-em.jpg",
+      "region": "hoa"
+    },
+    {
+      "id": "jin-lin-vu-lac-truong-an",
+      "filename": "jin-lin-vu-lac-truong-an.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316134/luvify/jin-lin-vu-lac-truong-an-cf11e5_povheg.mp3",
+      "title": "[Vietsub + Pinyin + Hanzi] VŨ LẠC TRƯỜNG AN (雨落长安) - KIM LÂM (金琳) | TÂN BẢNG PHONG THẦN 1 OST",
+      "artist": "金琳",
+      "duration": "3:45",
+      "cover": "./assets/images/covers/jin-lin-vu-lac-truong-an.jpg",
+      "region": "hoa"
+    },
+    {
+      "id": "unstoppable-high-kick",
+      "filename": "unstoppable-high-kick.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316135/luvify/unstoppable-high-kick-ee947e_si6u9k.mp3",
+      "title": "[Unstoppable High Kick/거침없이 하이킥] Please HELP! What's The Name Of That Song?",
+      "artist": "Unstoppable High Kick",
+      "duration": "2:50",
+      "cover": "./assets/images/covers/unstoppable-high-kick.jpg",
+      "region": "han"
+    },
+    {
+      "id": "nguyen-thac-bao-ngoc-ngay-minh-chia-tay",
+      "filename": "nguyen-thac-bao-ngoc-ngay-minh-chia-tay.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316135/luvify/nguyen-thac-bao-ngoc-ngay-minh-chia-tay-b8c4a0_qt4nqo.mp3",
+      "title": "Ngày Mình Chia Tay Remix (Bản Hot Tiktok) Nguyễn Thạc Bảo Ngọc x Đóm Remix 🎼 Xin Mưa Ngừng Rơi",
+      "artist": "Nguyễn Thạc Bảo Ngọc",
+      "duration": "3:58",
+      "cover": "./assets/images/covers/nguyen-thac-bao-ngoc-ngay-minh-chia-tay.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "hubert-wu-yat-sang-yat-sam",
+      "filename": "hubert-wu-yat-sang-yat-sam.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316135/luvify/hubert-wu-yat-sang-yat-sam-68ffce_cl0lo8.mp3",
+      "title": "胡鴻鈞 Hubert Wu - 一生一心 (TVB劇集\"天梯\"主題曲) Official Audio",
+      "artist": "Hubert Wu",
+      "duration": "3:48",
+      "cover": "./assets/images/covers/hubert-wu-yat-sang-yat-sam.jpg",
+      "region": "hoa"
+    },
+    {
+      "id": "ndmt-anh-se-la-nguoi-ra-di",
+      "filename": "ndmt-anh-se-la-nguoi-ra-di.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316135/luvify/ndmt-anh-se-la-nguoi-ra-di-e0ef00_sgokoi.mp3",
+      "title": "Anh Sẽ Là Người Ra Đi (Remake Version) - NDMT",
+      "artist": "NDMT",
+      "duration": "4:08",
+      "cover": "./assets/images/covers/ndmt-anh-se-la-nguoi-ra-di.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "the-hoang-vet-thuong-trong-long",
+      "filename": "the-hoang-vet-thuong-trong-long.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316136/luvify/the-hoang-vet-thuong-trong-long-6077b1_reyjw2.mp3",
+      "title": "Vết Thương Trong Lòng (Bản Hot Tiktok) - Qkhanh Remix 🎼 Mưa Đang Rơi Ngoài Hiên Trong Lòng Đau Remix",
+      "artist": "Thế Hoàng",
+      "duration": "4:21",
+      "cover": "./assets/images/covers/the-hoang-vet-thuong-trong-long.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "vuong-binh-thanh-pho-phia-dong",
+      "filename": "vuong-binh-thanh-pho-phia-dong.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316136/luvify/vuong-binh-thanh-pho-phia-dong-65e9c2_puftsc.mp3",
+      "title": "Thành phố phía Đông",
+      "artist": "VƯƠNG BÌNH",
+      "duration": "3:42",
+      "cover": "./assets/images/covers/vuong-binh-thanh-pho-phia-dong.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "lux-do-chi-la-thanh-pho-cua-anh",
+      "filename": "lux-do-chi-la-thanh-pho-cua-anh.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316136/luvify/lux-do-chi-la-thanh-pho-cua-anh-5881a7_k4ml6v.mp3",
+      "title": "Lux - Đó chỉ là thành phố của anh (Prod. New$oulZ) | tas release",
+      "artist": "Lux",
+      "duration": "1:54",
+      "cover": "./assets/images/covers/lux-do-chi-la-thanh-pho-cua-anh.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "thazh-remix-loi-lam-em-mang-di",
+      "filename": "thazh-remix-loi-lam-em-mang-di.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316137/luvify/thazh-remix-loi-lam-em-mang-di-3fb445_j4oxhs.mp3",
+      "title": "Lỗi Lầm Em Mang Đi (Thazh Remix) - Anh Không Biết Người Ấy Sẽ Yêu Em Như Thế Nào Remix TikTok",
+      "artist": "Thazh Remix",
+      "duration": "3:25",
+      "cover": "./assets/images/covers/thazh-remix-loi-lam-em-mang-di.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "jaykii-tinh-khuc-vang",
+      "filename": "jaykii-tinh-khuc-vang.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316136/luvify/jaykii-tinh-khuc-vang-19f66a_yqefdf.mp3",
+      "title": "TÌNH KHÚC VÀNG (COVER) - JAYKII | OFFICIAL LYRICS MV",
+      "artist": "JayKii",
+      "duration": "4:49",
+      "cover": "./assets/images/covers/jaykii-tinh-khuc-vang.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "bich-lien-gia-vo-thuong-anh-duoc-khong",
+      "filename": "bich-lien-gia-vo-thuong-anh-duoc-khong.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316137/luvify/bich-lien-gia-vo-thuong-anh-duoc-khong-ec298c_jaeayf.mp3",
+      "title": "Giả Vờ Thương Anh Được Không (Huy PT Remix) - Bích Liên Cover ♫ Anh Đưa Em Theo Với Remix TikTok",
+      "artist": "Bích Liên",
+      "duration": "6:33",
+      "cover": "./assets/images/covers/bich-lien-gia-vo-thuong-anh-duoc-khong.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "westlife-soledad",
+      "filename": "westlife-soledad.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316137/luvify/westlife-soledad-a708c7_kmyydt.mp3",
+      "title": "Westlife - Soledad (Official Audio)",
+      "artist": "Westlife",
+      "duration": "3:59",
+      "cover": "./assets/images/covers/westlife-soledad.jpg",
+      "region": "quoc-te"
+    },
+    {
+      "id": "pham-ky-dia-nguc-tran-gian",
+      "filename": "pham-ky-dia-nguc-tran-gian.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316137/luvify/pham-ky-dia-nguc-tran-gian-07cccd_r01fmi.mp3",
+      "title": "Địa Ngục Trần Gian (Thazh x Đông Remix) - Phạm Kỳ ♫ Những Cánh Hoa Rơi Theo Dòng Nước Mắt Remix",
+      "artist": "Phạm Kỳ",
+      "duration": "3:10",
+      "cover": "./assets/images/covers/pham-ky-dia-nguc-tran-gian.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "tung-anh-hanh-phuc-nhe",
+      "filename": "tung-anh-hanh-phuc-nhe.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316138/luvify/tung-anh-hanh-phuc-nhe-b3da36_tc1suj.mp3",
+      "title": "Hạnh Phúc Nhé - Tùng Anh ( Thái Hoàng Remix ) | Hot TikTok 2024 - Audio Lyrics Video",
+      "artist": "Tùng Anh",
+      "duration": "4:35",
+      "cover": "./assets/images/covers/tung-anh-hanh-phuc-nhe.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "binz-em",
+      "filename": "binz-em.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316138/luvify/binz-em-438735_jqeyvm.mp3",
+      "title": "07. Em - Binz (feat. SOOBIN) | Gặp Lại Album",
+      "artist": "Binz, SOOBIN",
+      "duration": "4:55",
+      "cover": "./assets/images/covers/binz-em.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "quyen-pink-ngu-ngon-nhe-vo-tuong-lai",
+      "filename": "quyen-pink-ngu-ngon-nhe-vo-tuong-lai.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316138/luvify/quyen-pink-ngu-ngon-nhe-vo-tuong-lai-4fb628_wmbhii.mp3",
+      "title": "Ngủ Ngon Nhé Vợ Tương Lai Remix - Quyền Pink x Duy Tuyên | BassMixHouse Quyền Pink - Hot TikTok 2023",
+      "artist": "Quyền Pink, Duy Tuyên",
+      "duration": "7:39",
+      "cover": "./assets/images/covers/quyen-pink-ngu-ngon-nhe-vo-tuong-lai.jpg",
+      "region": "viet"
     }
   ]
 }
