@@ -51,11 +51,18 @@
             <a href="#gallery">Kỷ niệm</a>
             <a href="#timeline">Dòng thời gian</a>
             <a href="./spotify.html">Luvify</a>
-            <a href="#vault" id="vaultNavLink" hidden>Chỉnh sửa</a>
           </nav>
 
           <div class="nav-actions">
             <span class="user-name" id="userName" hidden></span>
+            <button
+              class="btn btn-secondary editor-only"
+              id="editModeBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              Chỉnh sửa
+            </button>
             <button
               class="btn btn-secondary"
               id="openAuthBtn"
@@ -182,7 +189,7 @@
               </div>
               <h4>Lời nhắn</h4>
               <p class="prewrap" id="maleMessage">Chưa cập nhật</p>
-              <div class="person-actions editor-only">
+              <div class="person-actions editing-only">
                 <button
                   type="button"
                   class="text-link"
@@ -219,7 +226,7 @@
               </div>
               <h4>Lời nhắn</h4>
               <p class="prewrap" id="femaleMessage">Chưa cập nhật</p>
-              <div class="person-actions editor-only">
+              <div class="person-actions editing-only">
                 <button
                   type="button"
                   class="text-link"
@@ -303,7 +310,7 @@
           <h2>Dòng thời gian</h2>
           <button
             type="button"
-            class="btn btn-secondary editor-only"
+            class="btn btn-secondary editing-only"
             id="timelineModeToggleBtn"
           >
             Sửa dòng thời gian
@@ -320,6 +327,25 @@
           <p class="timeline-status" id="timelineStatus" role="status"></p>
         </div>
         <div id="timelineList"></div>
+      </section>
+
+      <section class="section container draw" id="draw" hidden>
+        <div>
+          <h2>Mở một kỷ niệm bất kỳ</h2>
+          <p>Mỗi lần bấm là một tấm ảnh khác trong album. Chạm vào ảnh để xem cả kỷ niệm.</p>
+          <button type="button" class="btn btn-primary" id="drawBtn">
+            Đổi tấm khác
+          </button>
+        </div>
+        <button type="button" class="film draw-film" id="drawOpen">
+          <span class="film-frame slideshow-frame">
+            <img id="drawImage" alt="" />
+          </span>
+          <span class="slideshow-caption" aria-live="polite">
+            <strong id="drawTitle"></strong>
+            <span id="drawDate"></span>
+          </span>
+        </button>
       </section>
 
       <section class="section container" id="vault" hidden>

@@ -252,7 +252,6 @@ function escapeHtml(value = "") {
    TIMELINE HELPERS
 ========================= */
 
-const TIMELINE_MODE_KEY = "love_timeline_mode_v1";
 const TIMELINE_STICKERS = ["💖", "🎀", "🧸", "✨", "🌷", "🍓", "🌙", "🫶"];
 
 function createTimelineId() {
@@ -311,15 +310,6 @@ function sortTimelineEvents(events = []) {
   });
 }
 
-function readTimelineMode() {
-  const stored = localStorage.getItem(TIMELINE_MODE_KEY);
-  return stored === "edit" ? "edit" : "view";
-}
-
-function saveTimelineMode(mode) {
-  localStorage.setItem(TIMELINE_MODE_KEY, mode === "edit" ? "edit" : "view");
-}
-
 function canEditTimeline() {
   return !!getToken();
 }
@@ -362,7 +352,9 @@ let currentProfile = {};
 let coupleBirthDates = { male: "01/11/2005", female: "08/02/2004" };
 
 let timelineCache = [];
-let timelineMode = readTimelineMode();
+let timelineMode = "view";
+// Góc chỉnh sửa chỉ hiện khi bật, mở lại trang thì luôn tắt.
+let editMode = false;
 let timelineStatusTimer = null;
 let timelineUpdateTimers = new Map();
 const timelineSaveQueues = new Map();
@@ -390,14 +382,37 @@ function updateAuthUI() {
   const loggedIn = !!user;
 
   document.body.classList.toggle("is-editor", loggedIn);
-  $("vault").hidden = !loggedIn;
-  $("vaultNavLink").hidden = !loggedIn;
+  paintEditMode();
   openAuthBtn.hidden = loggedIn;
   logoutBtn.hidden = !loggedIn;
 
   $("userName").hidden = !loggedIn;
   $("userName").textContent = user?.displayName || user?.username || "";
 }
+
+function paintEditMode() {
+  const isEditing = editMode && !!getUser();
+  document.body.classList.toggle("is-editing", isEditing);
+  $("vault").hidden = !isEditing;
+  $("editModeBtn").setAttribute("aria-pressed", String(isEditing));
+  i18n.text($("editModeBtn"), isEditing ? "Tắt chỉnh sửa" : "Chỉnh sửa");
+  renderDraw();
+}
+
+// Tắt chỉ ẩn đi, chữ đang nhập dở trong form vẫn còn khi bật lại.
+function setEditMode(isOn) {
+  if (isOn === editMode) return;
+  editMode = isOn;
+  if (!isOn && timelineMode === "edit") setTimelineMode("view");
+  paintEditMode();
+}
+
+$("editModeBtn").addEventListener("click", () => {
+  setEditMode(!editMode);
+  navbar.classList.remove("menu-open");
+  navToggle.setAttribute("aria-expanded", "false");
+  if (editMode) scrollToElement($("vault"), -68);
+});
 
 if (openAuthBtn) {
   openAuthBtn.addEventListener("click", () => {
@@ -467,7 +482,7 @@ if (loginForm) {
       // Lưu lại các mốc bị từ chối do phiên cũ hết hạn trước khi tải lại.
       await Promise.allSettled([...unsavedTimelineIds].map(saveTimelineEvent));
       await reloadWholePageData();
-      showMessage(authMessage, t("Đã đăng nhập."));
+      showMessage(authMessage, t("Đã đăng nhập. Bấm Chỉnh sửa trên thanh menu khi muốn thêm hoặc sửa."));
     } catch (error) {
       console.error("Login error:", error);
       showMessage(
@@ -492,7 +507,7 @@ if (logoutBtn) {
     Object.keys(commentsCache).forEach((key) => delete commentsCache[key]);
 
     timelineMode = "view";
-    saveTimelineMode(timelineMode);
+    editMode = false;
 
     updateAuthUI();
     syncTimelineEditorUI();
@@ -633,7 +648,6 @@ function syncTimelineEditorUI() {
 
 function setTimelineMode(mode) {
   timelineMode = mode === "edit" && ensureTimelineEditor() ? "edit" : "view";
-  saveTimelineMode(timelineMode);
   renderTimeline(timelineCache);
 }
 
