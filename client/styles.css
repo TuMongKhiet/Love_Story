@@ -8,10 +8,58 @@
   --rose: #c9486f;
   --blush: #f1d9df;
   --film: #21131a;
+  --film-text: #fbeef2;
+  --film-muted: #e3c0cb;
   --line: rgba(109, 31, 60, 0.18);
   --display: "Yeseva One", Georgia, serif;
   --body: "Be Vietnam Pro", system-ui, sans-serif;
   --radius: 10px;
+}
+
+/* ===== Bốn mùa: chỉ đổi bảng màu, bố cục giữ nguyên ===== */
+:root[data-season="ha"] {
+  --paper: #eef5ea;
+  --surface: #fbfefa;
+  --ink: #16291f;
+  --muted: #4b6357;
+  --wine: #0f5a45;
+  --wine-dark: #0a4132;
+  --rose: #c8322b;
+  --blush: #d5e8d8;
+  --film: #0f2219;
+  --film-text: #eff8f1;
+  --film-muted: #b4d3c1;
+  --line: rgba(15, 90, 69, 0.2);
+}
+
+:root[data-season="thu"] {
+  --paper: #f8e9c8;
+  --surface: #fffaf0;
+  --ink: #2f1a0e;
+  --muted: #6b4d34;
+  --wine: #7a2c14;
+  --wine-dark: #5a1e0b;
+  --rose: #b8430f;
+  --blush: #f0d7a6;
+  --film: #25140c;
+  --film-text: #fdf2de;
+  --film-muted: #e6c79a;
+  --line: rgba(122, 44, 20, 0.22);
+}
+
+:root[data-season="dong"] {
+  --paper: #eaf0f6;
+  --surface: #fbfdff;
+  --ink: #1b2236;
+  --muted: #4f5c74;
+  --wine: #2c3d66;
+  --wine-dark: #1d2b4c;
+  --rose: #b8324f;
+  --blush: #d5e1ee;
+  --film: #141c2e;
+  --film-text: #f0f5fb;
+  --film-muted: #b9c9de;
+  --line: rgba(44, 61, 102, 0.2);
 }
 
 /* ===== Nền tảng ===== */
@@ -40,7 +88,7 @@ button,
 input,
 textarea {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(201, 72, 111, 0.18);
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--rose) 18%, transparent);
 }
 
 .skip-link {
@@ -236,7 +284,7 @@ button {
 }
 
 .icon-btn:hover {
-  background: rgba(201, 72, 111, 0.18);
+  background: color-mix(in srgb, var(--rose) 18%, transparent);
 }
 
 .icon-btn svg {
@@ -424,7 +472,7 @@ textarea {
   padding-block: 30px;
   position: relative;
   background: var(--film);
-  color: #fbeef2;
+  color: var(--film-text);
 }
 
 .film::before,
@@ -448,6 +496,93 @@ textarea {
 .film-frame {
   position: relative;
   overflow: hidden;
+}
+
+/* ===== Trang trí theo mùa ===== */
+.hero-stage {
+  overflow: clip;
+}
+
+.season-branch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: clamp(210px, 33vw, 520px);
+  aspect-ratio: 560 / 250;
+  background: var(--season-branch) right top / contain no-repeat;
+  pointer-events: none;
+}
+
+.season-scene {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(300px, 32vw, 560px);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  background: var(--season-scene) 66% bottom / cover no-repeat;
+}
+
+.season-scene > .fx-toggle {
+  right: 16px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  color: var(--wine);
+}
+
+/* Hạt rơi đi sau chữ, nên nhạt bớt cho dễ đọc. */
+.hero-stage > .fx-petals-canvas {
+  opacity: 0.7;
+}
+
+.season-pick {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--ink) 18%, transparent);
+  color: var(--wine);
+  font-size: 0.92rem;
+}
+
+.season-pick span {
+  padding-inline: 14px 8px;
+  color: var(--muted);
+}
+
+.season-pick button {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font-weight: 600;
+}
+
+.season-pick button:hover {
+  background: var(--blush);
+}
+
+@media (max-width: 480px) {
+  .season-scene > .fx-toggle {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px);
+  }
+
+  .season-pick span {
+    display: none;
+  }
+
+  .season-pick button {
+    min-width: 44px;
+    padding-inline: 8px;
+  }
+}
+
+.season-pick [aria-pressed="true"],
+.season-pick [aria-pressed="true"]:hover {
+  background: var(--wine);
+  color: #fff;
 }
 
 /* ===== Mở đầu ===== */
@@ -581,7 +716,7 @@ textarea {
 
 .reel-item small {
   margin-left: 8px;
-  color: #d9b9c4;
+  color: var(--film-muted);
   font: 400 0.9rem var(--body);
 }
 
@@ -620,8 +755,6 @@ textarea {
 }
 
 .upcoming-next {
-  --fx-1: rgba(233, 150, 175, 0.55);
-  --fx-2: rgba(201, 72, 111, 0.75);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -642,7 +775,7 @@ textarea {
 }
 
 .upcoming-next span {
-  color: #f3cfd9;
+  color: var(--film-muted);
 }
 
 .upcoming ul {
@@ -694,7 +827,7 @@ textarea {
   aspect-ratio: 3 / 4;
   border: 8px solid #fff;
   object-fit: cover;
-  box-shadow: 0 6px 20px rgba(46, 26, 34, 0.14);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 .person-birth {
@@ -715,7 +848,7 @@ textarea {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   height: min(62vh, 560px);
-  background: #150b10;
+  background: color-mix(in srgb, var(--film) 70%, #000);
 }
 
 .slideshow-frame img {
@@ -757,7 +890,7 @@ textarea {
 }
 
 .slideshow-caption span {
-  color: #d9b9c4;
+  color: var(--film-muted);
   font-size: 0.9rem;
 }
 
@@ -808,12 +941,12 @@ textarea {
   padding: 10px 10px 16px;
   border: 0;
   background: #fff;
-  box-shadow: 0 3px 14px rgba(46, 26, 34, 0.1);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--ink) 10%, transparent);
   text-align: left;
 }
 
 .album-card:hover {
-  box-shadow: 0 8px 26px rgba(46, 26, 34, 0.18);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .album-cover {
@@ -841,7 +974,7 @@ textarea {
   bottom: 8px;
   padding: 2px 10px;
   border-radius: 6px;
-  background: rgba(33, 19, 26, 0.82);
+  background: color-mix(in srgb, var(--film) 82%, transparent);
   color: #fff;
   font-size: 0.85rem;
   font-style: normal;
@@ -947,7 +1080,7 @@ textarea {
 }
 
 .album::backdrop {
-  background: rgba(33, 19, 26, 0.82);
+  background: color-mix(in srgb, var(--film) 82%, transparent);
 }
 
 .album-close {
@@ -986,7 +1119,7 @@ textarea {
 .album-next {
   position: absolute;
   top: calc(50% - 22px);
-  background: rgba(255, 250, 251, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   color: var(--wine);
 }
 
@@ -1258,7 +1391,7 @@ textarea {
   padding: 20px;
   border: 0;
   overscroll-behavior: contain;
-  background: rgba(33, 19, 26, 0.72);
+  background: color-mix(in srgb, var(--film) 72%, transparent);
   color: var(--ink);
 }
 

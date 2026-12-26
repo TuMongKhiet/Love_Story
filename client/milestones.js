@@ -109,7 +109,7 @@ function renderMilestones() {
     i18n.date(new Date(item.day * DAY_MS), { timeZone: "UTC" });
 
   $("upcomingList").innerHTML = `
-    <div class="upcoming-next" data-fx="petals" data-count="18">
+    <div class="upcoming-next">
       <b>${remaining(next)}</b>
       <strong>${escapeHtml(next.label)}</strong>
       <span>${dateText(next)}</span>

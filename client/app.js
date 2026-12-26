@@ -1345,10 +1345,7 @@ document.addEventListener("i18n:change", () => {
   if (timelineCache.length) renderTimeline(timelineCache);
   updateMusicUI();
   updateCounter();
-  const petalsPaused = $("upcomingList").querySelector('[data-paused="true"]');
   renderMilestones();
-  // Người xem đã dừng cánh hoa thì vẫn để dừng.
-  if (petalsPaused) $("upcomingList").querySelector("[data-paused]")?.click();
   translateMemories();
 });
 

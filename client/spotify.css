@@ -21,6 +21,19 @@
   --radius: 8px;
 }
 
+/* Trang chủ Luvify ngả màu theo mùa, các trang khác vẫn lấy màu từ ảnh bìa. */
+[data-season="ha"] .page-home {
+  --season-tint: #124537;
+}
+
+[data-season="thu"] .page-home {
+  --season-tint: #5c2d12;
+}
+
+[data-season="dong"] .page-home {
+  --season-tint: #26395f;
+}
+
 /* ===== Nền tảng ===== */
 * {
   box-sizing: border-box;
@@ -884,7 +897,23 @@ body[data-view="search"] .browse-link {
   flex-direction: column;
   gap: 40px;
   padding: 16px 0 0;
-  background: linear-gradient(var(--raised), transparent 300px);
+  background: linear-gradient(var(--season-tint, #531e35), transparent 420px);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Cành cây theo mùa rủ xuống sau hàng ảnh bìa, chừa chỗ cho "Xem tất cả". */
+.page-home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 130px;
+  width: clamp(0px, 100% - 420px, 320px);
+  aspect-ratio: 560 / 250;
+  background: var(--season-branch, none) right top / contain no-repeat;
+  mask-image: linear-gradient(to left, transparent, #000 30%);
+  pointer-events: none;
 }
 
 .page-home > :not(.shelf, .visually-hidden) {

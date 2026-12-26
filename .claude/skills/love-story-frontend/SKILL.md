@@ -27,6 +27,16 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 - Tiêu đề Yeseva One, nội dung Be Vietnam Pro. Font thay thế phải có đủ dấu tiếng Việt.
 - Khách chỉ xem và nghe nhạc. Phần tử chỉ dành cho người sửa phải giữ class `editor-only`. Công cụ nằm ngay trên trang dùng `editing-only`: chỉ hiện khi đã đăng nhập và bật nút Chỉnh sửa (`setEditMode()` trong `app.js`), mở lại trang thì tắt.
 
+## Bốn mùa
+
+`client/season.js` (chạy trong `<head>`, không `defer`) đặt `data-season` trên `<html>` theo tháng ở Việt Nam: tháng 2-4 `xuan`, 5-7 `ha`, 8-10 `thu`, 11-1 `dong`.
+
+- Bảng màu trang chính ở đầu `styles.css`, mỗi mùa định nghĩa lại cùng một bộ biến. Vì vậy càng không được viết mã màu rời.
+- Tranh và màu hạt rơi (`--season-branch`, `--season-scene`, `--fx-1..3`) ở `seasons.css`, dùng chung hai trang. Tranh SVG ở `assets/seasons/`.
+- Luvify giữ nền đen và màu nhấn hồng, chỉ trang chủ ngả màu và có cành cây.
+- Xem thử một mùa: thêm `?season=thu` vào địa chỉ, hoặc bấm nút mùa ở cuối trang chính. Lựa chọn chỉ giữ trong thẻ đang mở. Đổi mùa phát sự kiện `season:change`.
+- Sửa giao diện thì xem lại cả bốn mùa, độ tương phản chữ tối thiểu 4,5:1.
+
 ## Hai ngôn ngữ
 
 `client/i18n.js` nạp trước mọi script khác trên cả hai trang. Viết tiếng Việt trong HTML và JS như thường, rồi thêm bản tiếng Anh vào từ điển `EN` với khóa là đúng câu tiếng Việt đó.
