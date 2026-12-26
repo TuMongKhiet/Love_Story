@@ -955,15 +955,27 @@ body[data-view="search"] .browse-link {
   padding: 0 var(--edge);
 }
 
-.shelf-head > a {
+.shelf-head > :first-child {
+  margin-right: auto;
+}
+
+.page-section > .shelf-head {
+  padding: 0;
+}
+
+.shelf-head > a,
+.shelf-clear {
   flex: none;
   padding: 8px 0;
+  border: 0;
+  background: none;
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 700;
 }
 
-.shelf-head a:hover {
+.shelf-head a:hover,
+.shelf-clear:hover {
   text-decoration: underline;
 }
 
