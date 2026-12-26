@@ -451,8 +451,11 @@
   }
 
   // Số lần nghe chỉ đếm trên thiết bị này.
+  // Nhớ riêng bài vừa ghi, để bài đang phát không tự quay lại sau khi bị xóa khỏi danh sách.
+  let countedId = state.recent[0];
   function rememberRecent(id) {
-    if (state.recent[0] === id) return;
+    if (countedId === id) return;
+    countedId = id;
     state.plays.set(id, (state.plays.get(id) || 0) + 1);
     store(PLAYS_KEY, [...state.plays]);
     state.recent = [id, ...state.recent.filter((item) => item !== id)].slice(
@@ -462,35 +465,31 @@
     store(RECENT_KEY, state.recent);
   }
 
-  // Lịch sử nghe: mỗi loại xóa riêng, không đụng tới bài đã thích và playlist.
+  // Hai hàng ghi lại việc nghe. Xóa từng bài bằng menu của bài đó.
   const HISTORY = {
     recent: {
-      ask: "Xóa danh sách nghe gần đây trên thiết bị này? Không thể hoàn tác.",
-      done: "Đã xóa danh sách nghe gần đây.",
-      clear: () => {
-        state.recent = [];
-        store(RECENT_KEY, []);
+      label: "Xóa khỏi Nghe gần đây",
+      done: "Đã xóa khỏi Nghe gần đây.",
+      remove: (id) => {
+        state.recent = state.recent.filter((item) => item !== id);
+        store(RECENT_KEY, state.recent);
       },
     },
     top: {
-      ask: "Đặt lại số lần nghe của mọi bài trên thiết bị này? Không thể hoàn tác.",
-      done: "Đã đặt lại số lần nghe.",
-      clear: () => {
-        state.plays.clear();
-        store(PLAYS_KEY, []);
+      label: "Xóa khỏi Nghe nhiều nhất",
+      done: "Đã xóa khỏi Nghe nhiều nhất.",
+      remove: (id) => {
+        state.plays.delete(id);
+        store(PLAYS_KEY, [...state.plays]);
       },
     },
   };
 
-  function clearHistory(name) {
-    const { ask, done, clear } = HISTORY[name];
-    if (!window.confirm(t(ask))) return;
-    clear();
-    if (state.route.name === "section") location.hash = "#/";
-    else renderView();
+  function forgetTrack(name, id) {
+    HISTORY[name].remove(id);
+    renderInPlace(renderView);
     paintPlaying();
-    notify(t(done));
-    main.focus({ preventScroll: true });
+    notify(t(HISTORY[name].done));
   }
 
   const isFollowed = (name) => state.followed.includes(name);
@@ -737,7 +736,7 @@
     <button type="button" class="round toggle" data-action="shuffle" aria-label="${t("Trộn bài")}" aria-pressed="${player.shuffle}">${icon("shuffle")}</button>`;
 
   // Thẻ gồm ảnh, tên và dòng phụ. Tên và ảnh mở trang riêng, nút tròn phát nhạc.
-  function cardShell({ data, href, cover, title, subtitle, action }) {
+  function cardShell({ data, href, cover, title, subtitle, action, menu = false }) {
     const name = escapeHtml(title);
     const url = escapeHtml(href);
     return `
@@ -745,6 +744,7 @@
         <div class="card-art">
           <a href="${url}" tabindex="-1" aria-hidden="true">${cover}</a>
           <button type="button" class="round round-main card-play" data-action="${action}" aria-label="${t("Phát {name}", { name })}">${icon("play", "i-play")}${icon("pause", "i-pause")}</button>
+          ${menu ? `<button type="button" class="round card-more" data-action="track-menu" aria-haspopup="menu" aria-label="${t("Tùy chọn cho {name}", { name })}">${icon("more")}</button>` : ""}
         </div>
         <a class="card-title" href="${url}"><strong>${name}</strong></a>
         <span>${subtitle}</span>
@@ -777,7 +777,7 @@
       songsText(regionTracks(region).length),
     );
 
-  const trackCard = (track, action = "play-shelf") =>
+  const trackCard = (track, action = "play-shelf", menu = false) =>
     cardShell({
       data: `data-track="${escapeHtml(track.id)}"`,
       href: link("track", track.id),
@@ -785,12 +785,10 @@
       title: track.title,
       subtitle: artistLinks(track),
       action,
+      menu,
     });
 
-  const clearButton = (name, title) =>
-    Object.hasOwn(HISTORY, name)
-      ? `<button type="button" class="shelf-clear" data-action="clear-history" data-value="${name}" aria-label="${t("Xóa lịch sử")}: ${title}">${t("Xóa lịch sử")}</button>`
-      : "";
+  const shelfOf = (element) => element.closest("[data-shelf]")?.dataset.shelf;
 
   // Hàng cuộn ngang, có nút tròn hai bên như trang chủ Spotify.
   function shelf(title, cards, name = "", more = "") {
@@ -799,7 +797,6 @@
       <section class="shelf" ${name ? `data-shelf="${name}"` : ""}>
         <div class="shelf-head">
           <h2>${more ? `<a href="${more}">${title}</a>` : title}</h2>
-          ${clearButton(name, title)}
           ${more ? `<a href="${more}" aria-label="${t("Xem tất cả")}: ${title}">${t("Xem tất cả")}</a>` : ""}
         </div>
         <div class="shelf-body is-start">
@@ -837,7 +834,9 @@
   function sectionOf(name) {
     const songs = (title) => ({
       title,
-      cards: tracksOf(contextFor(name).ids).map((track) => trackCard(track)),
+      cards: tracksOf(contextFor(name).ids).map((track) =>
+        trackCard(track, "play-shelf", Object.hasOwn(HISTORY, name)),
+      ),
     });
     const sections = {
       daily: () => songs(t("Gợi ý hôm nay")),
@@ -914,10 +913,7 @@
     if (!section) return `<div class="page"><h1>${t("Không tìm thấy mục này")}</h1></div>`;
     return `
       <div class="page page-section" data-shelf="${escapeHtml(name)}">
-        <div class="shelf-head">
-          <h1>${section.title}</h1>
-          ${section.cards.length ? clearButton(name, section.title) : ""}
-        </div>
+        <h1>${section.title}</h1>
         ${section.cards.length ? gridHtml(section.cards) : `<p class="empty">${t("Mục này chưa có gì.")}</p>`}
       </div>`;
   }
@@ -1196,6 +1192,23 @@
       ? rowsHtml(tracks)
       : `<p class="empty">${t("Không có bài nào khớp.")}</p>`;
     paintPlaying();
+  }
+
+  // Vẽ lại mà giữ nguyên vị trí đang xem, cả trang lẫn từng hàng cuộn ngang.
+  function renderInPlace(draw) {
+    const top = main.scrollTop;
+    const lefts = new Map(
+      all(".shelf", view).map((shelf) => [
+        shelf.dataset.shelf,
+        shelf.querySelector(".cards").scrollLeft,
+      ]),
+    );
+    draw();
+    main.scrollTop = top;
+    for (const shelf of all(".shelf", view)) {
+      shelf.querySelector(".cards").scrollLeft =
+        lefts.get(shelf.dataset.shelf) || 0;
+    }
   }
 
   function renderView() {
@@ -1571,7 +1584,8 @@
     );
   }
 
-  function trackMenu(id) {
+  // section là hàng chứa bài, để biết có thể xóa bài khỏi hàng đó không.
+  function trackMenu(id, section) {
     const track = trackOf(id);
     const items = [
       {
@@ -1639,6 +1653,14 @@
       label: t("Sao chép liên kết"),
       run: () => copyLink(link("track", id)),
     });
+    if (Object.hasOwn(HISTORY, section)) {
+      items.push({
+        icon: "trash",
+        label: t(HISTORY[section].label),
+        danger: true,
+        run: () => forgetTrack(section, id),
+      });
+    }
     return items;
   }
 
@@ -1987,12 +2009,11 @@
     "play-upcoming": (button) =>
       player.playUpcoming(Number(button.dataset.position)),
     dequeue: (button) => player.dequeue(Number(button.dataset.position)),
-    "clear-history": (button) => clearHistory(button.dataset.value),
     "clear-queue": () => player.clearQueue(),
     like: (button) => toggleLike(trackIdOf(button)),
     "like-current": () => toggleLike(player.currentId),
     "track-menu": (button, event) =>
-      openMenuAt(event, button, trackMenu(trackIdOf(button))),
+      openMenuAt(event, button, trackMenu(trackIdOf(button), shelfOf(button))),
     "playlist-menu": (button, event) =>
       openMenuAt(event, button, playlistMenu(button.dataset.value)),
     "artist-menu": (button, event) =>
@@ -2052,7 +2073,7 @@
     );
     if (!row && !item) return;
     event.preventDefault();
-    if (row) openMenuAt(event, row, trackMenu(row.dataset.track));
+    if (row) openMenuAt(event, row, trackMenu(row.dataset.track, shelfOf(row)));
     else openMenuAt(event, item, playlistMenu(item.dataset.value));
   });
 
@@ -2238,13 +2259,7 @@
 
   // Đổi ngôn ngữ ngay tại chỗ: giữ nhạc đang phát và vị trí đang xem.
   document.addEventListener("i18n:change", () => {
-    const top = main.scrollTop;
-    const lefts = all(".shelf .cards", view).map((cards) => cards.scrollLeft);
-    render();
-    main.scrollTop = top;
-    all(".shelf .cards", view).forEach((cards, index) => {
-      cards.scrollLeft = lefts[index];
-    });
+    renderInPlace(render);
     paintNarrow();
     onVolume();
     onTime();

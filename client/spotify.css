@@ -955,27 +955,15 @@ body[data-view="search"] .browse-link {
   padding: 0 var(--edge);
 }
 
-.shelf-head > :first-child {
-  margin-right: auto;
-}
-
-.page-section > .shelf-head {
-  padding: 0;
-}
-
-.shelf-head > a,
-.shelf-clear {
+.shelf-head > a {
   flex: none;
   padding: 8px 0;
-  border: 0;
-  background: none;
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 700;
 }
 
-.shelf-head a:hover,
-.shelf-clear:hover {
+.shelf-head a:hover {
   text-decoration: underline;
 }
 
@@ -1086,6 +1074,22 @@ body[data-view="search"] .browse-link {
 .card-art {
   position: relative;
   margin-bottom: 8px;
+}
+
+/* Máy cảm ứng không có chuột phải (iPhone cũng không có nhấn giữ), nên cần nút này. */
+.card-more {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--text);
+}
+
+@media (hover: none) {
+  .card-more {
+    display: grid;
+  }
 }
 
 .card .cover {
