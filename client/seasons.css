@@ -1,33 +1,29 @@
-/* Tranh và màu hạt rơi của bốn mùa, dùng chung cho hai trang.
+/* Tranh và màu xích đu của bốn mùa, dùng chung cho hai trang.
    Bảng màu của trang chính nằm ở đầu styles.css. */
 :root[data-season="xuan"] {
   --season-branch: url("./assets/seasons/canh-xuan.svg");
   --season-scene: url("./assets/seasons/nha-xuan.svg");
-  --fx-1: #f093ab;
-  --fx-2: #f6b3c4;
-  --fx-3: #e2698c;
+  --swing-rope: #5b3440;
+  --swing-seat: #7a2a3f;
 }
 
 :root[data-season="ha"] {
   --season-branch: url("./assets/seasons/canh-ha.svg");
   --season-scene: url("./assets/seasons/nha-ha.svg");
-  --fx-1: #e2382a;
-  --fx-2: #57ab6c;
-  --fx-3: #f0573a;
+  --swing-rope: #4a3b2c;
+  --swing-seat: #0f5a45;
 }
 
 :root[data-season="thu"] {
   --season-branch: url("./assets/seasons/canh-thu.svg");
   --season-scene: url("./assets/seasons/nha-thu.svg");
-  --fx-1: #dd6f1b;
-  --fx-2: #f2a33a;
-  --fx-3: #b8430f;
+  --swing-rope: #4a2716;
+  --swing-seat: #54210f;
 }
 
 :root[data-season="dong"] {
   --season-branch: url("./assets/seasons/canh-dong.svg");
   --season-scene: url("./assets/seasons/nha-dong.svg");
-  --fx-1: #ffffff;
-  --fx-2: #a9bfd9;
-  --fx-3: #c9d8e9;
+  --swing-rope: #3a4157;
+  --swing-seat: #4b2531;
 }

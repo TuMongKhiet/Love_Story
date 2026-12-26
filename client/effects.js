@@ -95,159 +95,6 @@
     observer.observe(root);
   }
 
-  // Mỗi mùa một hình rơi: cánh hoa, cánh phượng lẫn lá me, lá khô, bông tuyết.
-  const petalShape = (ctx, size) => {
-    ctx.beginPath();
-    ctx.moveTo(0, -size);
-    ctx.quadraticCurveTo(size, -size * 0.2, 0, size);
-    ctx.quadraticCurveTo(-size, -size * 0.2, 0, -size);
-    ctx.fill();
-  };
-  const SHAPES = {
-    xuan: petalShape,
-    ha(ctx, size, i) {
-      if (i % 3 !== 1) {
-        petalShape(ctx, size * 0.9);
-        return;
-      }
-      ctx.beginPath();
-      ctx.ellipse(0, 0, size * 0.7, size * 0.26, 0, 0, Math.PI * 2);
-      ctx.fill();
-    },
-    thu(ctx, size) {
-      const s = size * 1.25;
-      ctx.beginPath();
-      ctx.moveTo(0, -s);
-      ctx.bezierCurveTo(s * 0.8, -s * 0.5, s * 0.6, s * 0.6, 0, s);
-      ctx.bezierCurveTo(-s * 0.6, s * 0.6, -s * 0.8, -s * 0.5, 0, -s);
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(0, s * 0.9);
-      ctx.lineTo(0, s * 1.5);
-      ctx.stroke();
-    },
-    dong(ctx, size, i) {
-      if (i % 4) {
-        ctx.beginPath();
-        ctx.arc(0, 0, size * 0.36, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-      ctx.lineWidth = 1.3;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      for (let arm = 0; arm < 6; arm++) {
-        const x = Math.cos((arm * Math.PI) / 3) * size;
-        const y = Math.sin((arm * Math.PI) / 3) * size;
-        ctx.moveTo(0, 0);
-        ctx.lineTo(x, y);
-        for (const side of [-1, 1]) {
-          const a = ((arm + side * 0.75) * Math.PI) / 3;
-          ctx.moveTo(x * 0.55, y * 0.55);
-          ctx.lineTo(x * 0.55 + Math.cos(a) * size * 0.32, y * 0.55 + Math.sin(a) * size * 0.32);
-        }
-      }
-      ctx.stroke();
-    },
-  };
-
-  function petals(root) {
-    const count = Math.min(Number(root.dataset.count) || 24, 80);
-    const canvas = document.createElement("canvas");
-    canvas.className = "fx-petals-canvas";
-    canvas.setAttribute("aria-hidden", "true");
-    root.classList.add("fx-petals");
-    root.prepend(canvas);
-    root.append(
-      pauseButton(
-        { play: "Chạy hiệu ứng mùa", pause: "Dừng hiệu ứng mùa" },
-        (value) => {
-          paused = value;
-          update();
-        },
-      ),
-    );
-
-    const ctx = canvas.getContext("2d");
-    const css = getComputedStyle(root);
-    let colors = [];
-    let shape = SHAPES.xuan;
-    const readSeason = () => {
-      colors = ["#ecb3c3", "#dd8ba3", "#e2698c"].map(
-        (fallback, i) => css.getPropertyValue(`--fx-${i + 1}`).trim() || fallback,
-      );
-      shape = SHAPES[document.documentElement.dataset.season] || SHAPES.xuan;
-    };
-    readSeason();
-    document.addEventListener("season:change", readSeason);
-    const random = (min, max) => min + Math.random() * (max - min);
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let last = 0;
-    let visible = false;
-    let paused = false;
-
-    const items = Array.from({ length: count }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      size: random(5, 11),
-      fall: random(18, 42),
-      sway: random(10, 28),
-      phase: random(0, Math.PI * 2),
-      spin: random(-0.8, 0.8),
-    }));
-
-    const draw = (now) => {
-      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
-      last = now;
-      ctx.clearRect(0, 0, width, height);
-      // Màn hình hẹp thì rơi thưa hơn, để không rối chữ.
-      const shown = items.slice(0, Math.ceil(width / 26));
-      for (const [i, p] of shown.entries()) {
-        p.y += (p.fall * dt) / height;
-        if (p.y * height > height + 20) {
-          p.y = -20 / height;
-          p.x = Math.random();
-        }
-        const t = now / 1000;
-        ctx.save();
-        ctx.translate(p.x * width + Math.sin(t * 0.8 + p.phase) * p.sway, p.y * height);
-        ctx.rotate(p.phase + t * p.spin);
-        if (shape !== SHAPES.dong) ctx.scale(1, 0.55 + 0.35 * Math.sin(t + p.phase));
-        ctx.fillStyle = ctx.strokeStyle = colors[i % colors.length];
-        shape(ctx, p.size, i);
-        ctx.restore();
-      }
-      frame = requestAnimationFrame(draw);
-    };
-
-    // Chỉ vẽ khi khối đang hiện trên màn hình. Trình duyệt tự dừng khi ẩn tab.
-    const update = () => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (visible && !paused && width && height && !reduced.matches) {
-        frame = requestAnimationFrame(draw);
-      }
-    };
-
-    new ResizeObserver(() => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      update();
-    }).observe(root);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }).observe(root);
-    reduced.addEventListener("change", update);
-  }
-
   function magnetic(root) {
     if (!finePointer.matches) return;
     root.classList.add("fx-magnetic");
@@ -285,7 +132,7 @@
     });
   }
 
-  const EFFECTS = { marquee, words, petals, magnetic, ripple };
+  const EFFECTS = { marquee, words, magnetic, ripple };
   const done = new WeakMap();
 
   function init(scope = document) {
@@ -302,7 +149,7 @@
     }
   }
 
-  window.LoveFX = { init };
+  window.LoveFX = { init, pauseButton };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => init());
   } else {
