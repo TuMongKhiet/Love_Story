@@ -296,6 +296,13 @@
     "Gợi ý hôm nay": "Today’s picks",
     "Nghe gần đây": "Recently played",
     "Nghe nhiều nhất": "Most played",
+    "Xóa lịch sử": "Clear history",
+    "Xóa danh sách nghe gần đây trên thiết bị này? Không thể hoàn tác.":
+      "Clear recently played on this device? This can’t be undone.",
+    "Đã xóa danh sách nghe gần đây.": "Recently played cleared.",
+    "Đặt lại số lần nghe của mọi bài trên thiết bị này? Không thể hoàn tác.":
+      "Reset play counts for every song on this device? This can’t be undone.",
+    "Đã đặt lại số lần nghe.": "Play counts reset.",
     "Nghệ sĩ nổi bật": "Featured artists",
     "Playlist của Nhật &amp; Bình": "Nhật &amp; Bình’s playlists",
     "Nhạc theo vùng": "Music by region",

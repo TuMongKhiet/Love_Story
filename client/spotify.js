@@ -462,6 +462,37 @@
     store(RECENT_KEY, state.recent);
   }
 
+  // Lịch sử nghe: mỗi loại xóa riêng, không đụng tới bài đã thích và playlist.
+  const HISTORY = {
+    recent: {
+      ask: "Xóa danh sách nghe gần đây trên thiết bị này? Không thể hoàn tác.",
+      done: "Đã xóa danh sách nghe gần đây.",
+      clear: () => {
+        state.recent = [];
+        store(RECENT_KEY, []);
+      },
+    },
+    top: {
+      ask: "Đặt lại số lần nghe của mọi bài trên thiết bị này? Không thể hoàn tác.",
+      done: "Đã đặt lại số lần nghe.",
+      clear: () => {
+        state.plays.clear();
+        store(PLAYS_KEY, []);
+      },
+    },
+  };
+
+  function clearHistory(name) {
+    const { ask, done, clear } = HISTORY[name];
+    if (!window.confirm(t(ask))) return;
+    clear();
+    if (state.route.name === "section") location.hash = "#/";
+    else renderView();
+    paintPlaying();
+    notify(t(done));
+    main.focus({ preventScroll: true });
+  }
+
   const isFollowed = (name) => state.followed.includes(name);
 
   function toggleFollow(name) {
@@ -756,6 +787,11 @@
       action,
     });
 
+  const clearButton = (name, title) =>
+    Object.hasOwn(HISTORY, name)
+      ? `<button type="button" class="shelf-clear" data-action="clear-history" data-value="${name}" aria-label="${t("Xóa lịch sử")}: ${title}">${t("Xóa lịch sử")}</button>`
+      : "";
+
   // Hàng cuộn ngang, có nút tròn hai bên như trang chủ Spotify.
   function shelf(title, cards, name = "", more = "") {
     if (!cards.length) return "";
@@ -763,6 +799,7 @@
       <section class="shelf" ${name ? `data-shelf="${name}"` : ""}>
         <div class="shelf-head">
           <h2>${more ? `<a href="${more}">${title}</a>` : title}</h2>
+          ${clearButton(name, title)}
           ${more ? `<a href="${more}" aria-label="${t("Xem tất cả")}: ${title}">${t("Xem tất cả")}</a>` : ""}
         </div>
         <div class="shelf-body is-start">
@@ -877,7 +914,10 @@
     if (!section) return `<div class="page"><h1>${t("Không tìm thấy mục này")}</h1></div>`;
     return `
       <div class="page page-section" data-shelf="${escapeHtml(name)}">
-        <h1>${section.title}</h1>
+        <div class="shelf-head">
+          <h1>${section.title}</h1>
+          ${section.cards.length ? clearButton(name, section.title) : ""}
+        </div>
         ${section.cards.length ? gridHtml(section.cards) : `<p class="empty">${t("Mục này chưa có gì.")}</p>`}
       </div>`;
   }
@@ -1947,6 +1987,7 @@
     "play-upcoming": (button) =>
       player.playUpcoming(Number(button.dataset.position)),
     dequeue: (button) => player.dequeue(Number(button.dataset.position)),
+    "clear-history": (button) => clearHistory(button.dataset.value),
     "clear-queue": () => player.clearQueue(),
     like: (button) => toggleLike(trackIdOf(button)),
     "like-current": () => toggleLike(player.currentId),
