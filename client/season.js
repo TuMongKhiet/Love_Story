@@ -2,7 +2,6 @@
 // Mốc theo tiết khí (lập xuân, lập hạ, lập thu, lập đông) làm tròn về đầu tháng.
 (() => {
   const SEASONS = ["xuan", "ha", "thu", "dong"];
-  const KEY = "love_season";
   const root = document.documentElement;
 
   function currentSeason(date = new Date()) {
@@ -16,16 +15,10 @@
     return SEASONS[Math.floor(((month + 10) % 12) / 3)];
   }
 
-  // Mùa người xem tự chọn chỉ nhớ trong thẻ đang mở, lần sau trang lại theo lịch.
-  function chosenSeason() {
+  // Mùa người xem bấm chọn không được lưu: tải lại trang là về đúng mùa hiện tại.
+  function previewSeason() {
     const fromUrl = new URLSearchParams(location.search).get("season");
-    if (SEASONS.includes(fromUrl)) return fromUrl;
-    try {
-      const saved = sessionStorage.getItem(KEY);
-      return SEASONS.includes(saved) ? saved : null;
-    } catch {
-      return null;
-    }
+    return SEASONS.includes(fromUrl) ? fromUrl : null;
   }
 
   function paint(season) {
@@ -42,17 +35,11 @@
   }
 
   function pick(season) {
-    try {
-      if (season === currentSeason()) sessionStorage.removeItem(KEY);
-      else sessionStorage.setItem(KEY, season);
-    } catch {
-      // Trình duyệt chặn lưu trữ thì vẫn đổi được trong trang này.
-    }
     paint(season);
     document.dispatchEvent(new CustomEvent("season:change"));
   }
 
-  const start = chosenSeason() || currentSeason();
+  const start = previewSeason() || currentSeason();
   root.dataset.season = start;
   document.addEventListener("DOMContentLoaded", () => paint(start));
   document.addEventListener("click", (event) => {
