@@ -14,6 +14,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./spotify.css" />
+    <script src="./i18n.js" defer></script>
     <script src="./spotify-player.js" defer></script>
     <script src="./spotify.js" defer></script>
   </head>
@@ -78,6 +79,10 @@
             <a class="wide-only" href="./index.html#gallery">Album ảnh</a>
             <a class="wide-only" href="./index.html#timeline">Dòng thời gian</a>
           </nav>
+          <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+            <button type="button" data-lang="vi" lang="vi" aria-label="VI, Tiếng Việt" aria-pressed="true">VI</button>
+            <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+          </div>
           <span id="userBadge" hidden></span>
           <button id="loginBtn" class="btn btn-main" type="button">Đăng nhập</button>
           <button id="logoutBtn" class="btn" type="button" hidden>Đăng xuất</button>
@@ -105,7 +110,7 @@
         <div class="side-head">
           <h2 id="sideTitle">Đang phát</h2>
           <div class="chips" role="group" aria-label="Nội dung bảng">
-            <button class="chip" type="button" data-tab="now" aria-pressed="true">Bài hát</button>
+            <button class="chip" type="button" data-tab="now" data-n="1" aria-pressed="true">Bài hát</button>
             <button class="chip" type="button" data-tab="queue" aria-pressed="false">Hàng đợi</button>
           </div>
           <button type="button" class="round" data-action="close-panel" aria-label="Đóng bảng đang phát"><svg aria-hidden="true"><use href="#i-close" /></svg></button>

@@ -14,7 +14,10 @@
     let paused = false;
     const render = () => {
       button.innerHTML = paused ? ICONS.play : ICONS.pause;
-      button.setAttribute("aria-label", paused ? labels.play : labels.pause);
+      button.dataset.paused = paused;
+      const label = paused ? labels.play : labels.pause;
+      if (window.i18n) i18n.attr(button, "aria-label", label);
+      else button.setAttribute("aria-label", label);
     };
     button.type = "button";
     button.className = "fx-toggle";

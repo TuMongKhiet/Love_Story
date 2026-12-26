@@ -22,10 +22,21 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 
 ## Phong cách đã chốt
 
-- Khung phim, màu hồng rượu, giao diện hoàn toàn tiếng Việt. Trang nhạc tên Luvify, nền tối.
+- Khung phim, màu hồng rượu, giao diện mặc định tiếng Việt, có nút VI | EN ở đầu trang. Trang nhạc tên Luvify, nền tối.
 - Dùng biến ở đầu `client/styles.css` và `client/spotify.css` (`--wine`, `--rose`, `--blush`, `--film`, `--paper`, `--ink`...). Không viết mã màu rời.
 - Tiêu đề Yeseva One, nội dung Be Vietnam Pro. Font thay thế phải có đủ dấu tiếng Việt.
 - Khách chỉ xem và nghe nhạc. Phần tử chỉ dành cho người sửa phải giữ class `editor-only`.
+
+## Hai ngôn ngữ
+
+`client/i18n.js` nạp trước mọi script khác trên cả hai trang. Viết tiếng Việt trong HTML và JS như thường, rồi thêm bản tiếng Anh vào từ điển `EN` với khóa là đúng câu tiếng Việt đó.
+
+- HTML có sẵn: tự dịch chữ, `aria-label`, `placeholder`, `alt` nếu có trong từ điển.
+- JS: `t("Đã lưu.")`, `t("{n} ảnh", { n })`. Ngày tháng dùng `i18n.date()` hoặc `formatDate()`.
+- Phần tử giữ nguyên mà chỉ đổi chữ: `i18n.text(el, "Đang lưu…")`, `i18n.attr(el, "aria-label", "…")`.
+- Đổi ngôn ngữ không tải lại trang, để nhạc không ngắt. Phần vẽ bằng JS phải vẽ lại trong sự kiện `i18n:change`.
+- Không dịch chữ hai người tự viết, tên người, bài hát, playlist.
+- Thiếu bản dịch thì trang hiện tiếng Việt, không báo lỗi, nên phải tự xem lại ở chế độ EN. Chữ tiếng Anh dài ngắn khác nhau, thử thanh đầu trang từ 320 đến 1440px.
 
 ## Thư viện chuyển động
 
