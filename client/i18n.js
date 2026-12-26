@@ -83,8 +83,14 @@
     "Tên các kỷ niệm": "Memory titles",
     "Chạy chữ": "Resume scrolling text",
     "Dừng chữ chạy": "Pause scrolling text",
-    "Cho cánh hoa rơi": "Resume falling petals",
-    "Dừng cánh hoa rơi": "Pause falling petals",
+    "Chạy hiệu ứng mùa": "Play seasonal effect",
+    "Dừng hiệu ứng mùa": "Pause seasonal effect",
+    "Xem trang theo mùa": "View the page by season",
+    "Ngắm mùa": "See it in",
+    "Xuân": "Spring",
+    "Hạ": "Summer",
+    "Thu": "Autumn",
+    "Đông": "Winter",
 
     /* ===== Ngày sắp tới ===== */
     "Ngày sắp tới": "Coming up",

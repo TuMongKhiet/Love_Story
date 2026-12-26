@@ -20,7 +20,7 @@ Hai trang hiện có đã nạp sẵn. Trang mới thì thêm sau file CSS chín
 | Chữ hiện dần từng từ | `<h2 data-fx="words">`, chỉ dùng cho phần tử chứa toàn chữ |
 | Ánh sáng lướt qua chữ | `class="fx-shine-text"` |
 | Nền màu chuyển động | `class="fx-aurora"` trên khối cha |
-| Cánh hoa rơi | `data-fx="petals" data-count="24"` trên khối cha |
+| Hoa, lá hoặc tuyết rơi | `data-fx="petals" data-count="24"` trên khối cha, hình và màu tự theo mùa |
 | Nút ánh sáng lướt | `class="btn btn-primary fx-shine"` |
 | Nút hút theo chuột | `data-fx="magnetic"` |
 | Nút gợn sóng khi bấm | `data-fx="ripple"` |

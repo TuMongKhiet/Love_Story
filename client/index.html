@@ -15,8 +15,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./seasons.css" />
     <link rel="stylesheet" href="./assets/vendor/lenis.css" />
     <link rel="stylesheet" href="./effects.css" />
+    <script src="./season.js"></script>
     <script src="./i18n.js" defer></script>
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
@@ -85,40 +87,43 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero container" id="hero">
-        <div class="hero-text">
-          <h1>Phước Nhật <span>&</span> Bội Bình</h1>
-          <p class="hero-quote" id="heroQuote">
-            “Mọi khoảnh khắc bên em đều là phép màu.”
-          </p>
-
-          <div class="counter" id="counter">
-            <p class="counter-since">Bên nhau từ ngày 08/03/2026, đã được</p>
-            <div class="counter-main">
-              <div><b id="years">0</b><span>năm</span></div>
-              <div><b id="months">0</b><span>tháng</span></div>
-              <div><b id="days">0</b><span>ngày</span></div>
-            </div>
-            <p class="counter-clock">
-              <b id="hours">0</b> <span>giờ</span>
-              <b id="minutes">0</b> <span>phút</span>
-              <b id="seconds">0</b> <span>giây</span>
+      <div class="hero-stage" data-fx="petals" data-count="36">
+        <div class="season-branch" aria-hidden="true"></div>
+        <section class="hero container" id="hero">
+          <div class="hero-text">
+            <h1>Phước Nhật <span>&</span> Bội Bình</h1>
+            <p class="hero-quote" id="heroQuote">
+              “Mọi khoảnh khắc bên em đều là phép màu.”
             </p>
-          </div>
-        </div>
 
-        <figure class="film hero-film">
-          <div class="film-frame hero-photo">
-            <img
-              src="./assets/images/Nen.jpg"
-              alt="Nhật ôm Bình từ phía sau"
-              width="1441"
-              height="2561"
-              fetchpriority="high"
-            />
+            <div class="counter" id="counter">
+              <p class="counter-since">Bên nhau từ ngày 08/03/2026, đã được</p>
+              <div class="counter-main">
+                <div><b id="years">0</b><span>năm</span></div>
+                <div><b id="months">0</b><span>tháng</span></div>
+                <div><b id="days">0</b><span>ngày</span></div>
+              </div>
+              <p class="counter-clock">
+                <b id="hours">0</b> <span>giờ</span>
+                <b id="minutes">0</b> <span>phút</span>
+                <b id="seconds">0</b> <span>giây</span>
+              </p>
+            </div>
           </div>
-        </figure>
-      </section>
+
+          <figure class="film hero-film">
+            <div class="film-frame hero-photo">
+              <img
+                src="./assets/images/Nen.jpg"
+                alt="Nhật ôm Bình từ phía sau"
+                width="1441"
+                height="2561"
+                fetchpriority="high"
+              />
+            </div>
+          </figure>
+        </section>
+      </div>
 
       <section class="container player" aria-label="Nhạc nền">
         <audio id="bgMusic" preload="none" playsinline></audio>
@@ -418,6 +423,18 @@
         </div>
       </section>
     </main>
+
+    <footer class="season-scene" data-fx="petals" data-count="44">
+      <div class="container">
+        <div class="season-pick" role="group" aria-label="Xem trang theo mùa">
+          <span aria-hidden="true">Ngắm mùa</span>
+          <button type="button" data-season-pick="xuan">Xuân</button>
+          <button type="button" data-season-pick="ha">Hạ</button>
+          <button type="button" data-season-pick="thu">Thu</button>
+          <button type="button" data-season-pick="dong">Đông</button>
+        </div>
+      </div>
+    </footer>
 
     <dialog class="album" id="albumDialog" aria-labelledby="albumTitle">
       <button type="button" class="album-close" id="albumClose" aria-label="Đóng">
