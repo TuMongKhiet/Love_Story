@@ -95,3 +95,11 @@ Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở
 3. Chụp màn hình ở 390px và 1440px, cả trang chính lẫn Luvify. Kiểm tra không cuộn ngang và console không có lỗi.
 4. Thử bằng bàn phím và với chế độ giảm chuyển động.
 5. Điểm yếu chưa sửa phải ghi vào mô tả pull request để không bị quên.
+
+## Bài hát phát qua YouTube
+
+Bài trong `music.json` có trường `youtube` (mã video) thì phát bằng khung YouTube, còn lại phát file từ `src`.
+
+- `spotify-video.js` bọc trình phát YouTube thành một đối tượng dùng như thẻ `<audio>`. `LuvifyPlayer.audio` trỏ tới cái đang phát, nên đừng gọi thẳng `#audioPlayer` để phát hay tua. Âm lượng của cả hai loại lấy từ `#audioPlayer`.
+- Khung video phải luôn nhìn thấy, tối thiểu 200 x 200px, không che bằng lớp khác. `placeVideo()` trong `spotify.js` đặt nó vào bảng Đang phát hoặc cho nổi trên thanh phát. Không chuyển khung sang chỗ khác trong DOM vì video sẽ tải lại.
+- Thêm bài: điền `youtube`, `src` là link video, `filename` là `youtube-<mã>` (máy chủ playlist cần trường này), thời lượng lấy từ trình phát.

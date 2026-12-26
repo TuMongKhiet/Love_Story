@@ -7,9 +7,13 @@ class LuvifyPlayer extends EventTarget {
   static STORAGE_KEY = "luvify_player_v1";
   static RESTART_AFTER_SECONDS = 3;
 
-  constructor(audio) {
+  // file là thẻ <audio>, video là trình phát YouTube có cùng cách dùng.
+  // audio luôn trỏ tới cái đang giữ bài hiện tại.
+  constructor(file, video) {
     super();
-    this.audio = audio;
+    this.file = file;
+    this.video = video;
+    this.audio = file;
     this.tracks = new Map();
     this.currentId = null;
     // Nguồn đang phát: { name, route, ids }. order là thứ tự phát thực tế.
@@ -22,23 +26,34 @@ class LuvifyPlayer extends EventTarget {
     this.rate = 1;
     this.pendingTime = 0;
 
-    audio.addEventListener("play", () => this.#changed());
-    audio.addEventListener("pause", () => {
+    this.#listen(file);
+    this.#listen(video);
+    window.addEventListener("pagehide", () => this.save());
+    this.#bindMediaKeys();
+  }
+
+  #listen(source) {
+    const on = (name, handler) =>
+      source.addEventListener(name, () => {
+        if (source === this.audio) handler();
+      });
+    on("play", () => this.#changed());
+    on("pause", () => {
       this.#changed();
       this.save();
     });
-    audio.addEventListener("ended", () => this.next(true));
-    audio.addEventListener("loadedmetadata", () => {
-      if (this.pendingTime) audio.currentTime = this.pendingTime;
+    on("ended", () => this.next(true));
+    on("loadedmetadata", () => {
+      if (this.pendingTime) source.currentTime = this.pendingTime;
       this.pendingTime = 0;
       this.#ticked();
     });
-    audio.addEventListener("timeupdate", () => this.#ticked());
-    audio.addEventListener("error", () => {
-      if (audio.getAttribute("src")) this.dispatchEvent(new Event("fail"));
+    on("timeupdate", () => this.#ticked());
+    on("error", () => {
+      if (source === this.video || source.getAttribute("src")) {
+        this.dispatchEvent(new Event("fail"));
+      }
     });
-    window.addEventListener("pagehide", () => this.save());
-    this.#bindMediaKeys();
   }
 
   #changed() {
@@ -78,7 +93,16 @@ class LuvifyPlayer extends EventTarget {
   #load(id) {
     this.currentId = id;
     this.pendingTime = 0;
-    this.audio.src = this.current.src;
+    const { youtube, src } = this.current;
+    if (youtube) {
+      this.audio = this.video;
+      this.file.pause();
+      this.video.load(youtube);
+    } else {
+      if (this.audio === this.video) this.video.stop();
+      this.audio = this.file;
+      this.file.src = src;
+    }
     this.audio.playbackRate = this.rate;
     this.#updateMediaInfo();
     this.#changed();
@@ -249,7 +273,7 @@ class LuvifyPlayer extends EventTarget {
     LuvifyPlayer.#write("localStorage", LuvifyPlayer.STORAGE_KEY, {
       shuffle: this.shuffle,
       repeat: this.repeat,
-      volume: this.audio.volume,
+      volume: this.file.volume,
     });
     if (!this.currentId) return;
     LuvifyPlayer.#write("sessionStorage", LuvifyPlayer.SONG_KEY, {
@@ -264,7 +288,7 @@ class LuvifyPlayer extends EventTarget {
 
   #restore() {
     const settings = LuvifyPlayer.#read("localStorage", LuvifyPlayer.STORAGE_KEY);
-    this.audio.volume =
+    this.file.volume =
       settings?.volume >= 0 && settings.volume <= 1 ? settings.volume : 0.7;
     this.shuffle = settings?.shuffle === true;
     this.repeat = ["all", "one"].includes(settings?.repeat)
