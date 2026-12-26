@@ -158,6 +158,107 @@
     }
   };
 
+  // Trái tim: khối tròn nhờ màu đậm dần về đáy và một vệt sáng.
+  const heart = (light, dark) => (ctx) => {
+    const fill = ctx.createRadialGradient(-14, -18, 4, 0, 4, 58);
+    fill.addColorStop(0, light);
+    fill.addColorStop(1, dark);
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(0, 42);
+    ctx.bezierCurveTo(-18, 26, -45, 8, -44, -16);
+    ctx.bezierCurveTo(-43, -42, -10, -46, 0, -22);
+    ctx.bezierCurveTo(10, -46, 43, -42, 44, -16);
+    ctx.bezierCurveTo(45, 8, 18, 26, 0, 42);
+    ctx.fill();
+    vein(ctx, "rgba(255, 255, 255, 0.6)", 6, () => {
+      ctx.moveTo(-31, -14);
+      ctx.quadraticCurveTo(-30, -28, -19, -30);
+    });
+  };
+
+  // Bong bóng: lòng trong suốt, viền ngả hai màu của mùa, hai vệt phản sáng.
+  const bubble = (first, second) => (ctx) => {
+    const film = ctx.createRadialGradient(0, 0, 22, 0, 0, 46);
+    film.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+    film.addColorStop(0.7, "rgba(255, 255, 255, 0.28)");
+    film.addColorStop(1, "rgba(255, 255, 255, 0.5)");
+    ctx.fillStyle = film;
+    ctx.beginPath();
+    ctx.arc(0, 0, 46, 0, TAU);
+    ctx.fill();
+    const rim = ctx.createLinearGradient(-40, -40, 40, 40);
+    rim.addColorStop(0, first);
+    rim.addColorStop(0.5, second);
+    rim.addColorStop(1, first);
+    ctx.strokeStyle = rim;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(0, 0, 41, 0, TAU);
+    ctx.stroke();
+    ctx.globalAlpha = 0.85;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 45, 0, TAU);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    vein(ctx, "rgba(255, 255, 255, 0.95)", 6, () => {
+      ctx.arc(0, 0, 32, Math.PI * 1.08, Math.PI * 1.38);
+    });
+    vein(ctx, "rgba(255, 255, 255, 0.7)", 4, () => {
+      ctx.arc(0, 0, 34, Math.PI * 0.18, Math.PI * 0.3);
+    });
+  };
+
+  // Hai loại bay cùng hạt của mọi mùa, chỉ đổi màu. fall âm là bay lên.
+  const HEART = {
+    size: [17, 30],
+    fall: [20, 38],
+    flutter: 24,
+    weight: 0.8,
+    flat: 0.6,
+    upright: true,
+  };
+  const BUBBLE = {
+    size: [16, 42],
+    fall: [-16, -34],
+    flutter: 16,
+    weight: 0.9,
+    round: true,
+    floats: true,
+  };
+  const COMPANIONS = {
+    xuan: {
+      hearts: [
+        ["#f8a9bf", "#cf3f6e"],
+        ["#ffd0dc", "#e87a9a"],
+      ],
+      rim: ["#d9527c", "#b77fd0"],
+    },
+    ha: {
+      hearts: [
+        ["#ff8a6a", "#c8241b"],
+        ["#8fd0a0", "#1f7a52"],
+      ],
+      rim: ["#1f8a5c", "#e0563a"],
+    },
+    thu: {
+      hearts: [
+        ["#f7a452", "#b8430f"],
+        ["#fbd27a", "#dd8a1e"],
+      ],
+      rim: ["#c8590f", "#e0a52a"],
+    },
+    dong: {
+      hearts: [
+        ["#e8839a", "#b8324f"],
+        ["#a9c2ea", "#4a69a8"],
+      ],
+      rim: ["#4a74b4", "#9a86cc"],
+    },
+  };
+
   // weight: gió đẩy mạnh hay nhẹ. flutter: chao qua lại khi rơi. flat: độ dẹt khi nằm yên.
   const SEASONS = {
     xuan: {
@@ -213,22 +314,38 @@
   };
 
   const sprites = {};
+  function toSprite(shape, back) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 100;
+    const ctx = canvas.getContext("2d");
+    ctx.translate(50, 50);
+    shape(ctx);
+    // Mặt sau tối hơn một chút, để thấy được lúc cánh hoa lật.
+    if (back) {
+      ctx.globalCompositeOperation = "source-atop";
+      ctx.fillStyle = "rgba(60, 20, 20, 0.2)";
+      ctx.fillRect(-50, -50, 100, 100);
+    }
+    return canvas;
+  }
+
+  const companions = {};
+  function companionSprites(name) {
+    const { hearts, rim } = COMPANIONS[name];
+    return (companions[name] ||= {
+      hearts: hearts.map((colors) => {
+        const shape = heart(...colors);
+        return [toSprite(shape), toSprite(shape, true)];
+      }),
+      bubbles: [[toSprite(bubble(...rim))]],
+    });
+  }
+
   function seasonSprites(name) {
     return (sprites[name] ||= SEASONS[name].shapes.map((shape) =>
-      [false, true].map((back) => {
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 100;
-        const ctx = canvas.getContext("2d");
-        ctx.translate(50, 50);
-        shape(ctx);
-        // Mặt sau tối hơn một chút, để thấy được lúc cánh hoa lật.
-        if (back && !SEASONS[name].round) {
-          ctx.globalCompositeOperation = "source-atop";
-          ctx.fillStyle = "rgba(60, 20, 20, 0.2)";
-          ctx.fillRect(-50, -50, 100, 100);
-        }
-        return canvas;
-      }),
+      [false, true].map((back) =>
+        toSprite(shape, back && !SEASONS[name].round),
+      ),
     ));
   }
 
@@ -371,21 +488,40 @@
 
   const pointer = { x: -999, y: -999, vx: 0, vy: 0 };
 
+  const POP_TIME = 0.32;
+  function drawPop(ctx, p, progress) {
+    ctx.translate(p.x, p.y);
+    ctx.globalAlpha = p.alpha * (1 - progress);
+    ctx.strokeStyle = COMPANIONS[seasonName()].rim[0];
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    const inner = (p.size / 2) * (0.8 + progress * 0.5);
+    for (let i = 0; i < 8; i++) {
+      const angle = p.phase + (i * TAU) / 8;
+      ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+      ctx.lineTo(Math.cos(angle) * (inner + 4), Math.sin(angle) * (inner + 4));
+    }
+    ctx.stroke();
+  }
+
   /* ===== Một lớp hạt rơi ===== */
   function createLayer(canvas, { page, amount, paint }) {
     const ctx = canvas.getContext("2d");
     const layer = { width: 0, height: 0, visible: page };
     let items = [];
-    let kind;
-    let art;
 
     const reset = (p, anywhere) => {
+      const { kind, art } = p;
       // Lớp gần to, nhanh và cuộn theo trang. Lớp xa nhỏ, chậm và mờ.
       p.depth = Math.random() ** 1.6;
       p.size = kind.size[0] + (kind.size[1] - kind.size[0]) * p.depth;
       p.fall = kind.fall[0] + (kind.fall[1] - kind.fall[0]) * p.depth;
       p.x = random(-20, layer.width + 20);
-      p.y = anywhere ? random(-30, layer.height) : -30;
+      const edge = kind.floats ? layer.height + 30 : -30;
+      p.y = anywhere ? random(-30, layer.height) : edge;
+      p.pop = 0;
+      p.life = random(0.05, 0.6) * layer.height;
       p.vx = 0;
       p.vy = 0;
       p.phase = random(0, TAU);
@@ -397,7 +533,7 @@
       p.rest = null;
       p.alpha = 0.5 + 0.45 * p.depth;
       // Bông sáu cánh chỉ đẹp khi đủ to, nên phần lớn tuyết là hạt tròn.
-      if (kind.round && p.sprite === art[3]) {
+      if (art.length === 4 && kind.round && p.sprite === art[3]) {
         if (Math.random() < 0.6) p.sprite = art[0];
         else p.size += 6;
       }
@@ -406,12 +542,17 @@
 
     layer.reseed = () => {
       const name = seasonName();
-      kind = SEASONS[name];
-      art = seasonSprites(name);
-      const count = Math.round(
-        amount(layer.width, layer.height) * kind.density,
+      const total = amount(layer.width, layer.height);
+      const { hearts, bubbles } = companionSprites(name);
+      items = [
+        [SEASONS[name], seasonSprites(name), total * SEASONS[name].density],
+        [HEART, hearts, total * 0.22],
+        [BUBBLE, bubbles, total * 0.2],
+      ].flatMap(([kind, art, count]) =>
+        Array.from({ length: Math.round(count) }, () =>
+          reset({ kind, art }, true),
+        ),
       );
-      items = Array.from({ length: count }, () => reset({}, true));
     };
 
     layer.resize = () => {
@@ -430,12 +571,17 @@
     };
 
     layer.thin = () => {
-      items.length = Math.ceil(items.length * 0.6);
+      items = items.filter((_, i) => i % 5 < 3);
     };
 
     layer.step = (time, dt, scrolled) => {
       const { width, height } = layer;
       for (const p of items) {
+        const { kind } = p;
+        if (p.pop) {
+          if (time - p.pop > POP_TIME) reset(p, false);
+          continue;
+        }
         if (p.rest) {
           const { ledge, x } = p.rest;
           p.x = ledge.x + x;
@@ -464,6 +610,11 @@
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const distance = Math.hypot(dx, dy);
+          // Chạm chuột vào thì bong bóng vỡ.
+          if (kind.floats && distance < p.size / 2 + 4) {
+            p.pop = time;
+            continue;
+          }
           if (distance < 120) {
             const force = (1 - distance / 120) * near;
             pushX = pointer.vx * force * 0.5;
@@ -482,7 +633,13 @@
         const before = p.y;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.turn += (p.spin + p.vx * 0.006) * dt;
+        if (kind.upright) p.turn = 0.35 * Math.sin(beat);
+        else if (kind.floats) p.turn = 0.12 * Math.sin(beat);
+        else p.turn += (p.spin + p.vx * 0.006) * dt;
+        if (kind.floats && p.y < p.life) {
+          p.pop = time;
+          continue;
+        }
 
         if (page && p.depth > 0.35 && p.vy > 0 && !(p.skip > time)) {
           for (const ledge of ledges.values()) {
@@ -514,7 +671,7 @@
           // Cuộn nhanh thì nối vòng, để hạt vẫn rải đều chứ không dồn thành hàng.
           const span = height + 120;
           p.y = ((((p.y + 60) % span) + span) % span) - 60;
-        } else if (p.y > height + 40) {
+        } else if (!kind.floats && p.y > height + 40) {
           reset(p, false);
         }
       }
@@ -525,19 +682,27 @@
       paint?.(ctx, layer, time);
       if (reduced.matches) return;
       for (const p of items) {
+        const { kind } = p;
         const half = p.size / 2;
         ctx.save();
-        if (p.rest) {
+        if (p.pop) {
+          drawPop(ctx, p, (time - p.pop) / POP_TIME);
+        } else if (p.rest) {
           ctx.globalAlpha = p.alpha * p.fade;
           ctx.translate(p.x, p.y - half * kind.flat * 0.7);
           ctx.rotate(p.rest.ledge.angle + (kind.round ? 0 : p.rest.lean));
           ctx.scale(1.15, kind.flat);
-          if (!kind.round) ctx.rotate(p.turn);
+          if (!kind.round && !kind.upright) ctx.rotate(p.turn);
           ctx.drawImage(p.sprite[0], -half, -half, p.size, p.size);
         } else if (kind.round) {
           ctx.globalAlpha = p.alpha;
           ctx.translate(p.x, p.y);
           ctx.rotate(p.turn);
+          if (kind.floats) {
+            // Màng bong bóng rung nhẹ, lúc bẹt ngang lúc bẹt dọc.
+            const wobble = 0.045 * Math.sin(time * 3 + p.phase);
+            ctx.scale(1 + wobble, 1 - wobble);
+          }
           ctx.drawImage(p.sprite[0], -half, -half, p.size, p.size);
         } else {
           // Lật trong không gian: bề ngang co theo cos, qua mặt sau thì đổi hình.
@@ -545,7 +710,7 @@
           ctx.globalAlpha = p.alpha;
           ctx.translate(p.x, p.y);
           ctx.rotate(p.turn - p.vx * 0.006);
-          ctx.scale(Math.max(0.12, Math.abs(tilt)), 1);
+          ctx.scale(Math.max(kind.upright ? 0.35 : 0.12, Math.abs(tilt)), 1);
           ctx.drawImage(
             p.sprite[tilt < 0 ? 1 : 0],
             -half,

@@ -64,9 +64,9 @@
     "Chỉnh sửa": "Edit",
     "Tắt chỉnh sửa": "Stop editing",
     "Mọi khoảnh khắc bên em đều là phép màu.":
-      "Every moment by your side is magic.",
+      "Every moment with you is miracle",
     "“Mọi khoảnh khắc bên em đều là phép màu.”":
-      "“Every moment by your side is magic.”",
+      "“Every moment with you is miracle”",
     "Bên nhau từ ngày 08/03/2026, đã được": "Together since 8 March 2026, for",
     "năm": unit("year"),
     "tháng": unit("month"),
