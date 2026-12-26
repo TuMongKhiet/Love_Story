@@ -39,23 +39,23 @@ function getMilestones(today, startDay, birthdays, events) {
   }
   if (months % 12) {
     items.push({
-      label: `Tròn ${months} tháng bên nhau`,
+      label: t("Tròn {n} tháng bên nhau", { n: months }),
       day: dayNumber(startYear, startMonth + months, startDate),
     });
   }
 
   const hundreds = Math.max(Math.ceil((today - startDay) / 100), 1) * 100;
-  items.push({ label: `Tròn ${hundreds} ngày bên nhau`, day: startDay + hundreds });
+  items.push({ label: t("Tròn {n} ngày bên nhau", { n: hundreds }), day: startDay + hundreds });
 
   const years = Math.max(nextYearly(startDay, today).count, 1);
   items.push({
-    label: `Kỷ niệm ${years} năm yêu nhau`,
+    label: t("Kỷ niệm {n} năm yêu nhau", { n: years }),
     day: dayNumber(startYear + years, startMonth, startDate),
   });
 
   birthdays.forEach(({ name, day }) => {
     const next = nextYearly(day, today);
-    items.push({ label: `Sinh nhật ${name}, ${next.count} tuổi`, day: next.day });
+    items.push({ label: t("Sinh nhật {name}, {n} tuổi", { name, n: next.count }), day: next.day });
   });
 
   const monthDay = (day) => dayParts(day).slice(1).join("/");
@@ -68,7 +68,7 @@ function getMilestones(today, startDay, birthdays, events) {
     if (coveredDates.has(monthDay(day))) return;
     const next = nextYearly(day, today);
     items.push({
-      label: next.count ? `${next.count} năm: ${label}` : label,
+      label: next.count ? t("{n} năm: {label}", { n: next.count, label }) : label,
       day: next.day,
     });
   });
@@ -102,12 +102,11 @@ function renderMilestones() {
   ).slice(0, UPCOMING_LIMIT);
 
   const remaining = (item) =>
-    item.day === today ? "Hôm nay" : `${item.day - today} ngày nữa`;
+    item.day === today
+      ? t("Hôm nay")
+      : t("{n} ngày nữa", { n: item.day - today });
   const dateText = (item) =>
-    dayParts(item.day)
-      .reverse()
-      .map((part) => String(part).padStart(2, "0"))
-      .join("/");
+    i18n.date(new Date(item.day * DAY_MS), { timeZone: "UTC" });
 
   $("upcomingList").innerHTML = `
     <div class="upcoming-next" data-fx="petals" data-count="18">

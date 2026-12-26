@@ -304,6 +304,10 @@ textarea {
   white-space: nowrap;
 }
 
+.nav-panel {
+  margin-left: auto;
+}
+
 .nav-panel,
 .nav-links,
 .nav-actions {
@@ -347,6 +351,63 @@ textarea {
   height: 2px;
   margin-block: 5px;
   background: var(--wine);
+}
+
+/* ===== Chuyển ngôn ngữ ===== */
+.lang-switch {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 44px 44px;
+  border-radius: 999px;
+  background: var(--blush);
+  isolation: isolate;
+}
+
+/* Nền trượt sang ngôn ngữ đang chọn. */
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  z-index: -1;
+  width: 40px;
+  border-radius: inherit;
+  background: var(--wine);
+}
+
+:lang(en) > body .lang-switch::before {
+  translate: 100%;
+}
+
+.lang-switch button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--wine);
+  font: 600 0.85rem var(--body);
+  text-align: center;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  color: var(--wine-dark);
+}
+
+.lang-switch [aria-pressed="true"],
+.lang-switch [aria-pressed="true"]:hover {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lang-switch::before {
+    transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .lang-switch button {
+    transition: color 0.2s;
+  }
 }
 
 /* ===== Khung phim ===== */
@@ -1207,9 +1268,26 @@ textarea {
 }
 
 /* ===== Màn hình nhỏ ===== */
+@media (max-width: 1100px) {
+  .nav-inner,
+  .nav-panel,
+  .nav-links {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 1000px) {
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .lang-switch {
+    margin-left: auto;
+  }
+
   .nav-toggle {
     display: block;
+    order: 1;
   }
 
   .nav-panel {

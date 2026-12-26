@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assets/vendor/lenis.css" />
     <link rel="stylesheet" href="./effects.css" />
+    <script src="./i18n.js" defer></script>
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
@@ -68,6 +69,11 @@
             </button>
           </div>
         </div>
+
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" data-lang="vi" lang="vi" aria-label="VI, Tiếng Việt" aria-pressed="true">VI</button>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+        </div>
       </div>
     </header>
 
@@ -87,8 +93,9 @@
               <div><b id="days">0</b><span>ngày</span></div>
             </div>
             <p class="counter-clock">
-              <b id="hours">0</b> giờ <b id="minutes">0</b> phút
-              <b id="seconds">0</b> giây
+              <b id="hours">0</b> <span>giờ</span>
+              <b id="minutes">0</b> <span>phút</span>
+              <b id="seconds">0</b> <span>giây</span>
             </p>
           </div>
         </div>

@@ -63,7 +63,7 @@ document.addEventListener(
 async function loadMemories() {
   if (!memoryCache.length) {
     showLoading(memoryGrid, "Đang tải kỷ niệm…");
-    $("slideshowEmpty").textContent = "Đang tải ảnh…";
+    i18n.text($("slideshowEmpty"), "Đang tải ảnh…");
   }
   try {
     const res = await apiFetch("/api/memories", { headers: getAuthHeaders() });
@@ -71,7 +71,7 @@ async function loadMemories() {
     if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
 
     endLoading(memoryGrid);
-    $("slideshowEmpty").textContent = "Chưa có ảnh nào";
+    i18n.text($("slideshowEmpty"), "Chưa có ảnh nào");
     memoryCache = Array.isArray(data) ? data : [];
     renderMemories();
     renderMemoryReel();
@@ -82,7 +82,7 @@ async function loadMemories() {
     endLoading(memoryGrid);
     // Đã có album trên màn hình thì giữ lại.
     if (memoryCache.length) return;
-    $("slideshowEmpty").textContent = "Chưa tải được ảnh";
+    i18n.text($("slideshowEmpty"), "Chưa tải được ảnh");
     showLoadError(
       memoryGrid,
       "Chưa tải được kỷ niệm. Máy chủ có thể đang khởi động.",
@@ -93,7 +93,11 @@ async function loadMemories() {
 
 function renderMemories() {
   if (!memoryCache.length) {
-    memoryGrid.innerHTML = `<p class="empty">Chưa có kỷ niệm nào. Đăng nhập để thêm kỷ niệm đầu tiên.</p>`;
+    memoryGrid.innerHTML = `<p class="empty"></p>`;
+    i18n.text(
+      memoryGrid.firstElementChild,
+      "Chưa có kỷ niệm nào. Đăng nhập để thêm kỷ niệm đầu tiên.",
+    );
     return;
   }
 
@@ -103,8 +107,8 @@ function renderMemories() {
       return `
         <button type="button" class="album-card" data-memory-id="${escapeHtml(memory._id)}">
           <span class="album-cover">
-            ${images.length ? photoTag(images[0], 600, "") : "Chưa có ảnh"}
-            ${images.length > 1 ? `<em>${images.length} ảnh</em>` : ""}
+            ${images.length ? photoTag(images[0], 600, "") : t("Chưa có ảnh")}
+            ${images.length > 1 ? `<em>${t("{n} ảnh", { n: images.length })}</em>` : ""}
           </span>
           <strong>${escapeHtml(memory.title)}</strong>
           <small>${formatDate(memory.memoryDate)}</small>
@@ -124,7 +128,7 @@ function renderMemoryReel() {
         .slice(0, 20)
         .map(
           (memory) =>
-            `<span class="reel-item">${escapeHtml(memory.title)} <small>${formatDate(memory.memoryDate)}</small></span>`,
+            `<span class="reel-item">${escapeHtml(memory.title)} <small data-date="${escapeHtml(memory.memoryDate)}">${formatDate(memory.memoryDate)}</small></span>`,
         )
         .join("")}
     </div>`;
@@ -138,8 +142,21 @@ memoryGrid.addEventListener("click", (event) => {
 
 $("toggleMemoryLayoutBtn").addEventListener("click", (event) => {
   const isList = memoryGrid.classList.toggle("is-list");
-  event.currentTarget.textContent = isList ? "Xem ảnh bìa" : "Chỉ xem tiêu đề";
+  i18n.text(event.currentTarget, isList ? "Xem ảnh bìa" : "Chỉ xem tiêu đề");
 });
+
+// Vẽ lại phần chữ của trang khi đổi ngôn ngữ, không động tới ảnh đang chạy.
+function translateMemories() {
+  if (memoryCache.length) renderMemories();
+  document.querySelectorAll("#memoryReel [data-date]").forEach((element) => {
+    element.textContent = formatDate(element.dataset.date);
+  });
+  const slide = getSlideshowItems()[currentSlideIndex];
+  if (slide) {
+    $("slideshowDateText").textContent = formatDate(slide.memory.memoryDate);
+  }
+  renderPhotoPreviews();
+}
 
 /* ===== Slideshow ===== */
 
@@ -183,7 +200,8 @@ function setSlideshowPaused(paused) {
   slideshowPaused = paused;
   const button = $("toggleSlideBtn");
   button.classList.toggle("is-playing", !paused);
-  button.setAttribute(
+  i18n.attr(
+    button,
     "aria-label",
     paused ? "Tự chuyển ảnh" : "Dừng tự chuyển ảnh",
   );
@@ -239,7 +257,7 @@ function openAlbum(id, photoIndex = 0) {
       ? images
           .map(
             (img, index) =>
-              `<button type="button" data-index="${index}" aria-label="Ảnh ${index + 1}">${photoTag(img, 160, "")}</button>`,
+              `<button type="button" data-index="${index}" aria-label="${t("Ảnh {n}", { n: index + 1 })}">${photoTag(img, 160, "")}</button>`,
           )
           .join("")
       : "";
@@ -260,7 +278,7 @@ function showAlbumPhoto(index) {
     $("albumImage"),
     images[openPhotoIndex],
     1600,
-    `${memory.title}, ảnh ${openPhotoIndex + 1}`,
+    t("{title}, ảnh {n}", { title: memory.title, n: openPhotoIndex + 1 }),
   );
 
   const hasMany = images.length > 1;
@@ -321,13 +339,13 @@ function renderComments() {
   const list = $("albumComments");
 
   if (!getToken()) {
-    list.innerHTML = `<p class="muted">Đăng nhập để xem bình luận.</p>`;
+    list.innerHTML = `<p class="muted">${t("Đăng nhập để xem bình luận.")}</p>`;
     return;
   }
 
   const comments = commentsCache[openAlbumId];
   if (!comments) {
-    list.innerHTML = `<p class="muted">Đang tải bình luận…</p>`;
+    list.innerHTML = `<p class="muted">${t("Đang tải bình luận…")}</p>`;
     return;
   }
 
@@ -337,16 +355,16 @@ function renderComments() {
           (comment) => `
             <div class="comment">
               <p>
-                <strong>${escapeHtml(comment.user?.displayName || comment.user?.username || "Ẩn danh")}</strong>
+                <strong>${escapeHtml(comment.user?.displayName || comment.user?.username || t("Ẩn danh"))}</strong>
                 <span class="muted">${formatDate(comment.createdAt)}</span><br />
                 ${escapeHtml(comment.content || "")}
               </p>
-              <button type="button" data-comment-id="${escapeHtml(comment._id)}">Xóa</button>
+              <button type="button" data-comment-id="${escapeHtml(comment._id)}">${t("Xóa")}</button>
             </div>
           `,
         )
         .join("")
-    : `<p class="muted">Chưa có bình luận.</p>`;
+    : `<p class="muted">${t("Chưa có bình luận.")}</p>`;
 }
 
 async function loadComments(memoryId) {
@@ -363,7 +381,7 @@ async function loadComments(memoryId) {
     console.error("Load comments error:", error);
     if (openAlbumId === memoryId && !commentsCache[memoryId]) {
       $("albumComments").innerHTML =
-        `<p class="muted">Không tải được bình luận.</p>`;
+        `<p class="muted">${t("Không tải được bình luận.")}</p>`;
     }
   }
 }
@@ -376,10 +394,10 @@ async function sendChange(path, options, failText) {
     if (res.ok) return data;
 
     if (res.status === 401) albumDialog.close();
-    else showMessage(authMessage, data.message || failText);
+    else showMessage(authMessage, t(data.message || failText));
   } catch (error) {
     console.error(failText, error);
-    showMessage(authMessage, "Không kết nối được với máy chủ.");
+    showMessage(authMessage, t("Không kết nối được với máy chủ."));
   }
   return null;
 }
@@ -408,7 +426,7 @@ $("commentForm").addEventListener("submit", async (event) => {
 
 $("albumComments").addEventListener("click", async (event) => {
   const id = event.target.dataset.commentId;
-  if (!id || !window.confirm("Xóa bình luận này?")) return;
+  if (!id || !window.confirm(t("Xóa bình luận này?"))) return;
 
   const memoryId = openAlbumId;
   const deleted = await sendChange(
@@ -425,15 +443,15 @@ function renderPhotoPreviews() {
   const kept = keptImages.map(
     (img, index) => `
       <div>
-        ${photoTag(img, 200, `Ảnh đã lưu ${index + 1}`)}
-        <button type="button" data-kept="${index}" aria-label="Bỏ ảnh đã lưu ${index + 1}">×</button>
+        ${photoTag(img, 200, t("Ảnh đã lưu {n}", { n: index + 1 }))}
+        <button type="button" data-kept="${index}" aria-label="${t("Bỏ ảnh đã lưu {n}", { n: index + 1 })}">×</button>
       </div>`,
   );
   const added = newPhotos.map(
     (photo, index) => `
       <div>
-        <img class="is-new" src="${photo.url}" alt="Ảnh mới ${index + 1}" />
-        <button type="button" data-new="${index}" aria-label="Bỏ ảnh mới ${index + 1}">×</button>
+        <img class="is-new" src="${photo.url}" alt="${t("Ảnh mới {n}", { n: index + 1 })}" />
+        <button type="button" data-new="${index}" aria-label="${t("Bỏ ảnh mới {n}", { n: index + 1 })}">×</button>
       </div>`,
   );
   $("photoPreviews").innerHTML = [...kept, ...added].join("");
@@ -479,7 +497,10 @@ memoryImageInput.addEventListener("change", () => {
   const room = MAX_UPLOAD - newPhotos.length;
 
   if (files.length > room) {
-    showMessage(authMessage, `Mỗi lần lưu tải lên tối đa ${MAX_UPLOAD} ảnh.`);
+    showMessage(
+      authMessage,
+      t("Mỗi lần lưu tải lên tối đa {n} ảnh.", { n: MAX_UPLOAD }),
+    );
   }
 
   newPhotos.push(
@@ -509,8 +530,8 @@ function resetMemoryForm() {
   $("memoryForm").reset();
   dirtyForms.delete($("memoryForm"));
   $("editingMemoryId").value = "";
-  $("memoryFormTitle").textContent = "Thêm kỷ niệm";
-  $("saveMemoryBtn").textContent = "Lưu kỷ niệm";
+  i18n.text($("memoryFormTitle"), "Thêm kỷ niệm");
+  i18n.text($("saveMemoryBtn"), "Lưu kỷ niệm");
   $("cancelEditBtn").hidden = true;
   keptImages = [];
   clearNewPhotos();
@@ -528,8 +549,8 @@ function startEditMemory(id) {
     ? new Date(memory.memoryDate).toISOString().split("T")[0]
     : "";
   $("memoryDescription").value = memory.description || "";
-  $("memoryFormTitle").textContent = "Sửa kỷ niệm";
-  $("saveMemoryBtn").textContent = "Lưu thay đổi";
+  i18n.text($("memoryFormTitle"), "Sửa kỷ niệm");
+  i18n.text($("saveMemoryBtn"), "Lưu thay đổi");
   $("cancelEditBtn").hidden = false;
   keptImages = [...(memory.images || [])];
   renderPhotoPreviews();
@@ -544,7 +565,7 @@ $("albumEdit").addEventListener("click", () => {
 
 $("albumDelete").addEventListener("click", async () => {
   const id = openAlbumId;
-  if (!window.confirm("Xóa kỷ niệm này? Không thể hoàn tác.")) return;
+  if (!window.confirm(t("Xóa kỷ niệm này? Không thể hoàn tác."))) return;
 
   const deleted = await sendChange(
     `/api/memories/${id}`,
@@ -555,7 +576,7 @@ $("albumDelete").addEventListener("click", async () => {
 
   albumDialog.close();
   if ($("editingMemoryId").value === id) resetMemoryForm();
-  showMessage(authMessage, "Đã xóa kỷ niệm.");
+  showMessage(authMessage, t("Đã xóa kỷ niệm."));
   await loadMemories();
 });
 
@@ -569,9 +590,8 @@ $("memoryForm").addEventListener("submit", async (event) => {
   formData.append("memoryDate", $("memoryDate").value);
   if (editingId) formData.append("keepImages", JSON.stringify(keptImages));
   const button = $("saveMemoryBtn");
-  const label = button.textContent;
   button.disabled = true;
-  button.textContent = "Đang lưu…";
+  i18n.text(button, "Đang lưu…");
 
   // Lần lượt từng ảnh để điện thoại không hết bộ nhớ.
   for (const { file } of [...newPhotos]) {
@@ -589,11 +609,11 @@ $("memoryForm").addEventListener("submit", async (event) => {
   );
 
   button.disabled = false;
-  button.textContent = label;
+  i18n.text(button, editingId ? "Lưu thay đổi" : "Lưu kỷ niệm");
   if (!saved) return;
 
   resetMemoryForm();
-  showMessage(authMessage, "Đã lưu kỷ niệm.");
+  showMessage(authMessage, t("Đã lưu kỷ niệm."));
   await loadMemories();
 });
 

@@ -124,7 +124,7 @@ async function apiFetch(path, options = {}) {
 }
 
 function handleSessionExpired(openLogin) {
-  const text = "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.";
+  const text = t("Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.");
 
   removeToken();
   removeUser();
@@ -146,13 +146,14 @@ const SLOW_LOAD_MS = 5000;
 const slowLoadTimers = new Map();
 
 function showLoading(element, text) {
-  element.innerHTML = `<p class="empty" role="status">${text}</p>`;
+  element.innerHTML = `<p class="empty" role="status"></p>`;
+  const status = element.firstElementChild;
+  i18n.text(status, text);
   clearTimeout(slowLoadTimers.get(element));
   slowLoadTimers.set(
     element,
     setTimeout(() => {
-      element.firstElementChild.textContent =
-        "Máy chủ đang khởi động, có thể mất khoảng một phút…";
+      i18n.text(status, "Máy chủ đang khởi động, có thể mất khoảng một phút…");
     }, SLOW_LOAD_MS),
   );
 }
@@ -165,10 +166,13 @@ function showLoadError(element, text, retry) {
   endLoading(element);
   element.innerHTML = `
     <div class="empty" role="status">
-      <p>${text}</p>
-      <button type="button" class="btn btn-secondary">Thử lại</button>
+      <p></p>
+      <button type="button" class="btn btn-secondary"></button>
     </div>`;
-  element.querySelector("button").addEventListener("click", retry);
+  i18n.text(element.querySelector("p"), text);
+  const button = element.querySelector("button");
+  i18n.text(button, "Thử lại");
+  button.addEventListener("click", retry);
 }
 
 // Bản ghi cũ lưu 00:00 UTC (tức 07:00 giờ Việt Nam). Hiểu đó là 00:00 giờ Việt Nam.
@@ -183,14 +187,10 @@ function parseLoveStartDate(value) {
 }
 
 function formatDate(dateString) {
-  if (!dateString) return "Chưa cập nhật";
+  if (!dateString) return t("Chưa cập nhật");
   const parsed = new Date(dateString);
-  if (Number.isNaN(parsed.getTime())) return "Chưa cập nhật";
-  return parsed.toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  if (Number.isNaN(parsed.getTime())) return t("Chưa cập nhật");
+  return i18n.date(parsed);
 }
 
 function formatDateForInput(dateString) {
@@ -431,7 +431,7 @@ if (loginForm) {
     event.preventDefault();
     const button = $("loginSubmitBtn");
     button.disabled = true;
-    button.textContent = "Đang đăng nhập…";
+    i18n.text(button, "Đang đăng nhập…");
 
     try {
       const username = $("loginUsername")?.value.trim() || "";
@@ -447,10 +447,10 @@ if (loginForm) {
 
       if (!res.ok) {
         const hint =
-          res.status === 401 ? " Lưu ý chữ hoa và chữ thường." : "";
+          res.status === 401 ? ` ${t("Lưu ý chữ hoa và chữ thường.")}` : "";
         showMessage(
           modalMessage,
-          (data.message || "Đăng nhập thất bại.") + hint,
+          t(data.message || "Đăng nhập thất bại.") + hint,
         );
         return;
       }
@@ -467,16 +467,16 @@ if (loginForm) {
       // Lưu lại các mốc bị từ chối do phiên cũ hết hạn trước khi tải lại.
       await Promise.allSettled([...unsavedTimelineIds].map(saveTimelineEvent));
       await reloadWholePageData();
-      showMessage(authMessage, "Đã đăng nhập.");
+      showMessage(authMessage, t("Đã đăng nhập."));
     } catch (error) {
       console.error("Login error:", error);
       showMessage(
         modalMessage,
-        "Không kết nối được với máy chủ. Hãy kiểm tra mạng rồi thử lại.",
+        t("Không kết nối được với máy chủ. Hãy kiểm tra mạng rồi thử lại."),
       );
     } finally {
       button.disabled = false;
-      button.textContent = "Đăng nhập";
+      i18n.text(button, "Đăng nhập");
     }
   });
 }
@@ -500,7 +500,7 @@ if (logoutBtn) {
     resetMemoryForm();
 
     await reloadWholePageData();
-    showMessage(authMessage, "Đã đăng xuất.");
+    showMessage(authMessage, t("Đã đăng xuất."));
   });
 }
 
@@ -509,11 +509,12 @@ if (logoutBtn) {
 ========================= */
 
 function renderProfile(profile) {
+  // Chỉ dịch chữ có sẵn của trang. Chữ hai người tự viết giữ nguyên.
   $("heroQuote").textContent =
-    `“${profile.quote || "Mọi khoảnh khắc bên em đều là phép màu."}”`;
+    `“${t(profile.quote || "Mọi khoảnh khắc bên em đều là phép màu.")}”`;
 
   for (const key of ["maleHobbies", "femaleHobbies", "maleMessage", "femaleMessage"]) {
-    $(key).textContent = profile[key] || "Chưa cập nhật";
+    $(key).textContent = profile[key] || t("Chưa cập nhật");
   }
 
   if (profile.loveStartDate) {
@@ -539,7 +540,7 @@ function setProfileEditorOpen(isOpen) {
   profileEditorPanel.classList.toggle("show", isOpen);
   openProfileModalBtn.setAttribute("aria-expanded", String(isOpen));
   if (!isOpen) dirtyForms.delete($("profileForm"));
-  openProfileModalBtn.textContent = isOpen ? "Đóng" : "Sửa hồ sơ";
+  i18n.text(openProfileModalBtn, isOpen ? "Đóng" : "Sửa hồ sơ");
 }
 
 async function loadProfile() {
@@ -585,7 +586,7 @@ $("profileForm").addEventListener("submit", async (event) => {
 
     if (!res.ok) {
       if (res.status !== 401) {
-        showMessage(authMessage, data.message || "Không lưu được hồ sơ.");
+        showMessage(authMessage, t(data.message || "Không lưu được hồ sơ."));
       }
       return;
     }
@@ -593,10 +594,10 @@ $("profileForm").addEventListener("submit", async (event) => {
     currentProfile = data.profile || payload;
     renderProfile(currentProfile);
     setProfileEditorOpen(false);
-    showMessage(authMessage, "Đã lưu hồ sơ.");
+    showMessage(authMessage, t("Đã lưu hồ sơ."));
   } catch (error) {
     console.error("Update profile error:", error);
-    showMessage(authMessage, "Không kết nối được với máy chủ.");
+    showMessage(authMessage, t("Không kết nối được với máy chủ."));
   }
 });
 
@@ -620,15 +621,13 @@ function ensureTimelineEditor() {
   if (canEditTimeline()) return true;
 
   authModal.showModal();
-  showMessage(modalMessage, "Đăng nhập để sửa dòng thời gian.");
+  showMessage(modalMessage, t("Đăng nhập để sửa dòng thời gian."));
   return false;
 }
 
 function syncTimelineEditorUI() {
   const isEditMode = timelineMode === "edit" && canEditTimeline();
-  timelineModeToggleBtn.textContent = isEditMode
-    ? "Xong"
-    : "Sửa dòng thời gian";
+  i18n.text(timelineModeToggleBtn, isEditMode ? "Xong" : "Sửa dòng thời gian");
   timelineEditorActions.style.display = isEditMode ? "flex" : "none";
 }
 
@@ -654,7 +653,7 @@ async function fetchTimelineEventsFromApi() {
 
   const data = await res.json().catch(() => []);
   if (!res.ok) {
-    throw new Error(data.message || "Không thể tải dòng thời gian.");
+    throw new Error(t(data.message || "Không thể tải dòng thời gian."));
   }
 
   return Array.isArray(data)
@@ -671,7 +670,7 @@ async function createTimelineEventOnServer(event = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể tạo mốc.");
+    throw new Error(t(data.message || "Không thể tạo mốc."));
   }
 
   return normalizeTimelineEvent(data.event || data);
@@ -686,7 +685,7 @@ async function updateTimelineEventOnServer(id, event = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể cập nhật dòng thời gian.");
+    throw new Error(t(data.message || "Không thể cập nhật dòng thời gian."));
   }
 
   return normalizeTimelineEvent(data.event || data);
@@ -716,7 +715,7 @@ async function deleteTimelineEventOnServer(id) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || "Không thể xóa dòng thời gian.");
+    throw new Error(t(data.message || "Không thể xóa dòng thời gian."));
   }
 
   return data;
@@ -748,7 +747,8 @@ function renderTimeline(events) {
   syncTimelineEditorUI();
 
   if (!timelineCache.length) {
-    timelineList.innerHTML = `<p class="empty">Chưa có mốc nào.</p>`;
+    timelineList.innerHTML = `<p class="empty"></p>`;
+    i18n.text(timelineList.firstElementChild, "Chưa có mốc nào.");
     return;
   }
 
@@ -759,9 +759,9 @@ function renderTimeline(events) {
           .map(
             (event) => `
               <li>
-                <time>${event.eventDate ? formatDate(event.eventDate) : "Chưa có ngày"}</time>
+                <time>${event.eventDate ? formatDate(event.eventDate) : t("Chưa có ngày")}</time>
                 <span class="timeline-icon" aria-hidden="true">${escapeHtml(event.icon)}</span>
-                <p class="prewrap">${escapeHtml(event.description || "Chưa có nội dung")}</p>
+                <p class="prewrap">${escapeHtml(event.description || t("Chưa có nội dung"))}</p>
               </li>
             `,
           )
@@ -784,7 +784,7 @@ function renderTimeline(events) {
                     <button
                       type="button"
                       class="timeline-sticker-btn ${sticker === event.icon ? "active" : ""}"
-                      aria-label="Chọn biểu tượng ${sticker}"
+                      aria-label="${t("Chọn biểu tượng {icon}", { icon: sticker })}"
                       aria-pressed="${sticker === event.icon}"
                       onclick="selectTimelineSticker('${event.id}', '${sticker}')"
                     >${sticker}</button>
@@ -792,7 +792,7 @@ function renderTimeline(events) {
                 ).join("")}
               </div>
 
-              <label for="date-${event.id}">Ngày</label>
+              <label for="date-${event.id}">${t("Ngày")}</label>
               <input
                 id="date-${event.id}"
                 type="date"
@@ -800,7 +800,7 @@ function renderTimeline(events) {
                 onchange="updateTimelineField('${event.id}', 'eventDate', this.value)"
               />
 
-              <label for="text-${event.id}">Nội dung</label>
+              <label for="text-${event.id}">${t("Nội dung")}</label>
               <textarea
                 id="text-${event.id}"
                 class="timeline-textarea"
@@ -812,7 +812,7 @@ function renderTimeline(events) {
                 type="button"
                 class="btn btn-danger timeline-delete-btn"
                 onclick="removeTimelineCard('${event.id}')"
-              >Xóa mốc</button>
+              >${t("Xóa mốc")}</button>
             </article>
           `,
         )
@@ -830,10 +830,10 @@ async function addTimelineCard() {
     );
     timelineCache = sortTimelineEvents([...timelineCache, createdEvent]);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã thêm một mốc.");
+    showTimelineStatus(t("Đã thêm một mốc."));
   } catch (error) {
     console.error("Add timeline error:", error);
-    showTimelineStatus(error.message || "Không thể thêm mốc.");
+    showTimelineStatus(error.message || t("Không thể thêm mốc."));
   }
 }
 
@@ -851,10 +851,10 @@ async function seedTimelineStarterCards() {
 
     timelineCache = sortTimelineEvents(created);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã tạo 3 mốc mẫu.");
+    showTimelineStatus(t("Đã tạo 3 mốc mẫu."));
   } catch (error) {
     console.error("Seed timeline error:", error);
-    showTimelineStatus(error.message || "Không thể tạo mốc mẫu.");
+    showTimelineStatus(error.message || t("Không thể tạo mốc mẫu."));
   }
 }
 
@@ -862,7 +862,7 @@ async function resetTimelineCards() {
   if (!ensureTimelineEditor()) return;
 
   const confirmed = window.confirm(
-    "Xóa toàn bộ mốc hiện tại và thay bằng 3 mốc mẫu? Không thể hoàn tác.",
+    t("Xóa toàn bộ mốc hiện tại và thay bằng 3 mốc mẫu? Không thể hoàn tác."),
   );
   if (!confirmed) return;
 
@@ -878,13 +878,13 @@ async function resetTimelineCards() {
     await seedTimelineStarterCards();
   } catch (error) {
     console.error("Reset timeline error:", error);
-    showTimelineStatus(error.message || "Không thể reset dòng thời gian.");
+    showTimelineStatus(error.message || t("Không thể reset dòng thời gian."));
   }
 }
 
 async function removeTimelineCard(id) {
   if (!ensureTimelineEditor()) return;
-  if (!window.confirm("Xóa mốc này? Không thể hoàn tác.")) return;
+  if (!window.confirm(t("Xóa mốc này? Không thể hoàn tác."))) return;
 
   try {
     clearTimeout(timelineUpdateTimers.get(id));
@@ -893,10 +893,10 @@ async function removeTimelineCard(id) {
     await deleteTimelineEventOnServer(id);
     timelineCache = timelineCache.filter((event) => event.id !== id);
     renderTimeline(timelineCache);
-    showTimelineStatus("Đã xóa mốc.");
+    showTimelineStatus(t("Đã xóa mốc."));
   } catch (error) {
     console.error("Remove timeline error:", error);
-    showTimelineStatus(error.message || "Không thể xóa mốc.");
+    showTimelineStatus(error.message || t("Không thể xóa mốc."));
   }
 }
 
@@ -919,10 +919,10 @@ function updateTimelineField(id, field, value) {
       // Không vẽ lại timeline ở đây để ô đang gõ giữ được con trỏ.
       await saveTimelineEvent(id);
       renderMilestones();
-      showTimelineStatus("Đã lưu.");
+      showTimelineStatus(t("Đã lưu."));
     } catch (error) {
       console.error("Update timeline error:", error);
-      showTimelineStatus(error.message || "Không thể cập nhật dòng thời gian.");
+      showTimelineStatus(error.message || t("Không thể cập nhật dòng thời gian."));
     }
   }, 300);
 
@@ -945,10 +945,10 @@ async function selectTimelineSticker(id, sticker) {
 
   try {
     await saveTimelineEvent(id);
-    showTimelineStatus("Đã đổi biểu tượng.");
+    showTimelineStatus(t("Đã đổi biểu tượng."));
   } catch (error) {
     console.error("Update sticker error:", error);
-    showTimelineStatus(error.message || "Không thể đổi biểu tượng.");
+    showTimelineStatus(error.message || t("Không thể đổi biểu tượng."));
   }
 }
 
@@ -1103,14 +1103,14 @@ function updateMusicUI() {
   if (currentTrackNameEl) {
     currentTrackNameEl.textContent = currentTrack
       ? cleanTrackTitle(currentTrack.name)
-      : "Chưa phát bài nào";
+      : t("Chưa phát bài nào");
   }
 
   if (toggleMusicBtn) {
     toggleMusicBtn.classList.toggle("is-playing", isMusicPlaying);
     toggleMusicBtn.setAttribute(
       "aria-label",
-      isMusicPlaying ? "Tạm dừng" : "Phát nhạc",
+      isMusicPlaying ? t("Tạm dừng") : t("Phát nhạc"),
     );
   }
 }
@@ -1154,7 +1154,7 @@ async function playCurrentTrack() {
     console.error("Music play error:", error);
     showMessage(
       authMessage,
-      "Không thể phát nhạc lúc này. Hãy bấm lại nút phát.",
+      t("Không thể phát nhạc lúc này. Hãy bấm lại nút phát."),
     );
   }
 }
@@ -1277,6 +1277,15 @@ function calculateLoveDuration(startDate, endDate) {
   return { years, months, days, hours, minutes, seconds };
 }
 
+const COUNTER_UNITS = {
+  years: "năm",
+  months: "tháng",
+  days: "ngày",
+  hours: "giờ",
+  minutes: "phút",
+  seconds: "giây",
+};
+
 function updateCounter() {
   if (
     !(loveStartDate instanceof Date) ||
@@ -1288,15 +1297,14 @@ function updateCounter() {
   const now = new Date();
   const result = calculateLoveDuration(loveStartDate, now);
 
-  if ($("years")) {
-    $("years").textContent = result.years;
-    $("years").parentElement.hidden = result.years === 0;
+  for (const [id, unit] of Object.entries(COUNTER_UNITS)) {
+    const number = $(id);
+    number.textContent = result[id];
+    const text = t(unit, { n: result[id] });
+    const label = number.nextElementSibling;
+    if (label.textContent !== text) label.textContent = text;
   }
-  if ($("months")) $("months").textContent = result.months;
-  if ($("days")) $("days").textContent = result.days;
-  if ($("hours")) $("hours").textContent = result.hours;
-  if ($("minutes")) $("minutes").textContent = result.minutes;
-  if ($("seconds")) $("seconds").textContent = result.seconds;
+  $("years").parentElement.hidden = result.years === 0;
 }
 
 /* =========================
@@ -1316,6 +1324,19 @@ async function reloadWholePageData() {
   await Promise.all([loadProfile(), loadMemories(), loadTimeline()]);
   renderMilestones();
 }
+
+// Đổi ngôn ngữ ngay tại chỗ: nhạc vẫn phát, ô đang nhập dở vẫn còn chữ.
+document.addEventListener("i18n:change", () => {
+  renderProfile(currentProfile);
+  if (timelineCache.length) renderTimeline(timelineCache);
+  updateMusicUI();
+  updateCounter();
+  const petalsPaused = $("upcomingList").querySelector('[data-paused="true"]');
+  renderMilestones();
+  // Người xem đã dừng cánh hoa thì vẫn để dừng.
+  if (petalsPaused) $("upcomingList").querySelector("[data-paused]")?.click();
+  translateMemories();
+});
 
 async function init() {
   updateAuthUI();
