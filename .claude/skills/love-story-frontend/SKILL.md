@@ -32,7 +32,10 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 `client/season.js` (chạy trong `<head>`, không `defer`) đặt `data-season` trên `<html>` theo tháng ở Việt Nam: tháng 2-4 `xuan`, 5-7 `ha`, 8-10 `thu`, 11-1 `dong`.
 
 - Bảng màu trang chính ở đầu `styles.css`, mỗi mùa định nghĩa lại cùng một bộ biến. Vì vậy càng không được viết mã màu rời.
-- Tranh và màu hạt rơi (`--season-branch`, `--season-scene`, `--fx-1..3`) ở `seasons.css`, dùng chung hai trang. Tranh SVG ở `assets/seasons/`.
+- Tranh (`--season-branch`, `--season-scene`) và màu xích đu ở `seasons.css`, dùng chung hai trang. Tranh SVG ở `assets/seasons/`.
+- `season-fx.js` vẽ hạt rơi suốt trang trên một canvas cố định nằm sau nội dung, kèm lớp đọng trên mép khung ảnh (danh sách phần tử ở `LEDGES`). Xích đu và khói bếp vẽ trên canvas cuối trang theo tọa độ của tranh nền 1440 x 460. Một luồng gió chung điều khiển tất cả.
+- Hai nút dừng, đầu và cuối trang, cùng tắt mọi thứ. Người xem chọn giảm chuyển động thì chỉ còn tranh tĩnh.
+- Khối có nền riêng sẽ che hạt rơi, nhờ vậy chữ trong thẻ luôn dễ đọc.
 - Luvify giữ nền đen và màu nhấn hồng, chỉ trang chủ ngả màu và có cành cây.
 - Xem thử một mùa: thêm `?season=thu` vào địa chỉ, hoặc bấm nút mùa ở cuối trang chính. Lựa chọn bằng nút không được lưu, tải lại trang là về mùa hiện tại. Đổi mùa phát sự kiện `season:change`.
 - Sửa giao diện thì xem lại cả bốn mùa, độ tương phản chữ tối thiểu 4,5:1.
