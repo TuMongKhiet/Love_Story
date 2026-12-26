@@ -161,27 +161,6 @@
   }
 }
 
-/* ===== Cánh hoa, lá hoặc tuyết rơi theo mùa ===== */
-.fx-petals {
-  position: relative;
-  isolation: isolate;
-}
-
-.fx-petals > .fx-toggle {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-}
-
-.fx-petals-canvas {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 /* ===== Nút ===== */
 .fx-shine,
 .fx-ripple {
@@ -247,7 +226,6 @@
 
   .fx-marquee-group[aria-hidden="true"],
   .fx-toggle,
-  .fx-petals-canvas,
   .fx-shine::after {
     display: none;
   }
