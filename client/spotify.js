@@ -58,11 +58,7 @@
   const $ = (id) => document.getElementById(id);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const videoBox = $("videoBox");
-  const player = new LuvifyPlayer(
-    $("audioPlayer"),
-    new YouTubeAudio(videoBox, $("audioPlayer")),
-  );
+  const player = new LuvifyPlayer($("audioPlayer"));
   const canHover = window.matchMedia("(hover: hover)");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(max-width: 800px)");
@@ -323,7 +319,6 @@
       region: item.region,
       cover: item.cover || DEFAULT_COVER,
       filename: item.filename,
-      youtube: item.youtube,
       src: item.src || `./assets/music/${encodeURIComponent(item.filename)}`,
       key: searchable(`${title} ${artist}`),
     };
@@ -1376,37 +1371,6 @@
     paintPlaying();
   }
 
-  // Khung video nằm trong bảng Đang phát khi bảng mở, còn lại thì nổi phía trên thanh phát.
-  // Chỉ đổi vị trí chứ không chuyển chỗ trong trang, vì chuyển là video tải lại từ đầu.
-  let videoOverModal = false;
-  function placeVideo() {
-    const { current } = player;
-    document.body.classList.toggle("has-video", Boolean(current?.youtube));
-    if (!current?.youtube) {
-      if (videoBox.matches(":popover-open")) videoBox.hidePopover();
-      return;
-    }
-    // Bảng toàn màn hình mở sau sẽ che khung video, nên phải hiện lại lên trên.
-    const overModal = sidePanel.matches(":modal");
-    if (overModal && !videoOverModal) videoBox.hidePopover();
-    videoOverModal = overModal;
-    if (!videoBox.matches(":popover-open")) videoBox.showPopover();
-
-    videoBox.removeAttribute("style");
-    videoBox.style.backgroundImage = `url("${current.cover}")`;
-    if (sidePanel.open) {
-      const slot = $("videoSlot");
-      const { left, top } = sidePanel.getBoundingClientRect();
-      videoBox.style.left = `${left + slot.offsetLeft}px`;
-      videoBox.style.top = `${(overModal ? 0 : top) + slot.offsetTop}px`;
-      videoBox.style.width = `${slot.offsetWidth}px`;
-      videoBox.style.height = `${slot.offsetHeight}px`;
-    } else {
-      const bar = document.querySelector(".playerbar").getBoundingClientRect();
-      videoBox.style.bottom = `${innerHeight - bar.top + 8}px`;
-    }
-  }
-
   function closePanel() {
     if (!phone.matches) store(PANEL_KEY, false);
     sidePanel.close();
@@ -1474,8 +1438,6 @@
           String(sidePanel.open && state.panelTab === tab),
         );
     }
-
-    placeVideo();
 
     document.querySelector('[data-action="like-current"]').hidden = !current;
     if (!current) return;
@@ -2215,7 +2177,6 @@
     paintPlaying();
   });
   sidePanel.addEventListener("close", paintPlaying);
-  window.addEventListener("resize", placeVideo);
 
   // Lần đầu bảng thu vào mép phải như Spotify, sau đó theo lựa chọn của người dùng.
   function wantsPanel() {

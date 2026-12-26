@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="./seasons.css" />
     <script src="./season.js"></script>
     <script src="./i18n.js" defer></script>
-    <script src="./spotify-video.js" defer></script>
     <script src="./spotify-player.js" defer></script>
     <script src="./spotify.js" defer></script>
   </head>
@@ -118,7 +117,6 @@
           </div>
           <button type="button" class="round" data-action="close-panel" aria-label="Đóng bảng đang phát"><svg aria-hidden="true"><use href="#i-close" /></svg></button>
         </div>
-        <div id="videoSlot" class="video-slot"></div>
         <div id="sideBody" class="side-body"></div>
         <div class="side-player">
           <div class="progress">
@@ -239,7 +237,6 @@
     </dialog>
 
     <div class="toast" id="toast" role="status" popover="manual"></div>
-    <section id="videoBox" class="video-box" popover="manual" aria-label="Video bài đang phát"></section>
     <audio id="audioPlayer" preload="none"></audio>
   </body>
 </html>

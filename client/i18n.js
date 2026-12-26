@@ -402,7 +402,6 @@
     "Trình duyệt không cho sao chép. Hãy chép địa chỉ trên thanh trình duyệt.":
       "Your browser blocked copying. Copy the address from the address bar.",
     "Danh sách này chưa có bài nào.": "This list has no songs yet.",
-    "Video bài đang phát": "Video of the current song",
     "Không phát được bài này. Hãy thử bài khác.":
       "Couldn’t play this song. Try another one.",
 
