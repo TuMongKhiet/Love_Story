@@ -34,6 +34,7 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 - Bảng màu trang chính ở đầu `styles.css`, mỗi mùa định nghĩa lại cùng một bộ biến. Vì vậy càng không được viết mã màu rời.
 - Tranh (`--season-branch`, `--season-scene`) và màu xích đu ở `seasons.css`, dùng chung hai trang. Tranh SVG ở `assets/seasons/`.
 - `season-fx.js` vẽ hạt rơi suốt trang trên một canvas cố định nằm sau nội dung, kèm lớp đọng trên mép khung ảnh (danh sách phần tử ở `LEDGES`). Xích đu và khói bếp vẽ trên canvas cuối trang theo tọa độ của tranh nền 1440 x 460. Một luồng gió chung điều khiển tất cả.
+- Mùa nào cũng có thêm trái tim rơi (`HEART`) và bong bóng bay lên (`BUBBLE`), màu theo mùa ở `COMPANIONS`. Bong bóng vỡ khi chạm chuột hoặc khi lên gần đỉnh màn hình.
 - Hai nút dừng, đầu và cuối trang, cùng tắt mọi thứ. Người xem chọn giảm chuyển động thì chỉ còn tranh tĩnh.
 - Khối có nền riêng sẽ che hạt rơi, nhờ vậy chữ trong thẻ luôn dễ đọc.
 - Luvify giữ nền đen và màu nhấn hồng, chỉ trang chủ ngả màu và có cành cây.
