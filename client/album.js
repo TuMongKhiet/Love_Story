@@ -77,6 +77,7 @@ async function loadMemories() {
     renderMemoryReel();
     showSlide(currentSlideIndex);
     startSlideshowAuto();
+    renderDraw();
   } catch (error) {
     console.error("Load memories error:", error);
     endLoading(memoryGrid);
@@ -155,6 +156,7 @@ function translateMemories() {
   if (slide) {
     $("slideshowDateText").textContent = formatDate(slide.memory.memoryDate);
   }
+  renderDraw();
   renderPhotoPreviews();
 }
 
@@ -237,6 +239,52 @@ $("prevSlideBtn").addEventListener("click", () => moveSlide(-1));
 $("nextSlideBtn").addEventListener("click", () => moveSlide(1));
 $("slideshowCaption").addEventListener("click", openCurrentSlide);
 slideshowImage.addEventListener("click", openCurrentSlide);
+
+/* ===== Mở một kỷ niệm bất kỳ ===== */
+
+let drawn = null;
+let drawDeck = [];
+
+// Xáo cả album như một cỗ bài: xem hết mọi tấm rồi mới lặp lại.
+function drawPhoto() {
+  if (!drawDeck.length) drawDeck = shuffleArray(getSlideshowItems());
+  const next = drawDeck.pop();
+  // Vừa xáo lại mà trúng đúng tấm đang xem thì lấy tấm kế.
+  if (next?.img === drawn?.img && drawDeck.length) {
+    drawn = drawDeck.pop();
+    drawDeck.push(next);
+  } else drawn = next;
+}
+
+// Vẽ phần này khi không chỉnh sửa. Kỷ niệm vừa bị xóa thì rút tấm khác.
+function renderDraw(direction = 0) {
+  const items = getSlideshowItems();
+  $("draw").hidden = !items.length || document.body.classList.contains("is-editing");
+  if ($("draw").hidden) return;
+
+  if (!items.some((item) => item.img === drawn?.img)) {
+    drawDeck = [];
+    drawPhoto();
+  }
+  $("drawBtn").hidden = items.length < 2;
+
+  const { memory, img } = drawn;
+  const image = $("drawImage");
+  const swap = () => setPhoto(image, img, 1000, "");
+  if (direction && window.LoveMotion) {
+    window.LoveMotion.slide(image, direction, swap);
+  } else if (image.dataset.original !== getImageSrc(img)) swap();
+  $("drawTitle").textContent = memory.title;
+  $("drawDate").textContent = formatDate(memory.memoryDate);
+}
+
+$("drawBtn").addEventListener("click", () => {
+  drawPhoto();
+  renderDraw(1);
+});
+$("drawOpen").addEventListener("click", () =>
+  openAlbum(drawn.memory._id, drawn.imageIndex),
+);
 
 /* ===== Hộp xem album ===== */
 
@@ -542,6 +590,7 @@ function startEditMemory(id) {
   const memory = findMemory(id);
   if (!memory) return;
 
+  setEditMode(true);
   resetMemoryForm();
   $("editingMemoryId").value = memory._id;
   $("memoryTitle").value = memory.title || "";

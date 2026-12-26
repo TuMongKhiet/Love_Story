@@ -31,6 +31,8 @@
     "Hiện mật khẩu": "Show password",
     "Đang đăng nhập…": "Logging in…",
     "Đã đăng nhập.": "You’re logged in.",
+    "Đã đăng nhập. Bấm Chỉnh sửa trên thanh menu khi muốn thêm hoặc sửa.":
+      "You’re logged in. Press Edit in the menu bar to add or change things.",
     "Đã đăng xuất.": "You’re logged out.",
     "Đăng nhập thất bại.": "Couldn’t log in.",
     "Lưu ý chữ hoa và chữ thường.": "Check upper and lower case.",
@@ -60,6 +62,7 @@
     "Sắp tới": "Coming up",
     "Kỷ niệm": "Memories",
     "Chỉnh sửa": "Edit",
+    "Tắt chỉnh sửa": "Stop editing",
     "Mọi khoảnh khắc bên em đều là phép màu.":
       "Every moment by your side is magic.",
     "“Mọi khoảnh khắc bên em đều là phép màu.”":
@@ -125,6 +128,10 @@
     "Ảnh tiếp theo": "Next photo",
     "Ảnh {n}": "Photo {n}",
     "{title}, ảnh {n}": "{title}, photo {n}",
+    "Mở một kỷ niệm bất kỳ": "Open a random memory",
+    "Mỗi lần bấm là một tấm ảnh khác trong album. Chạm vào ảnh để xem cả kỷ niệm.":
+      "Every press brings up another photo from the album. Select the photo to see the whole memory.",
+    "Đổi tấm khác": "Show another",
     "Bình luận": "Comments",
     "Viết bình luận": "Write a comment",
     "Viết bình luận…": "Write a comment…",

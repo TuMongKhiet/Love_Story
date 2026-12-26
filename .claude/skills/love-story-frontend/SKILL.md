@@ -25,7 +25,7 @@ Khi các skill mâu thuẫn, thứ tự ưu tiên là: yêu cầu của người
 - Khung phim, màu hồng rượu, giao diện mặc định tiếng Việt, có nút VI | EN ở đầu trang. Trang nhạc tên Luvify, nền tối.
 - Dùng biến ở đầu `client/styles.css` và `client/spotify.css` (`--wine`, `--rose`, `--blush`, `--film`, `--paper`, `--ink`...). Không viết mã màu rời.
 - Tiêu đề Yeseva One, nội dung Be Vietnam Pro. Font thay thế phải có đủ dấu tiếng Việt.
-- Khách chỉ xem và nghe nhạc. Phần tử chỉ dành cho người sửa phải giữ class `editor-only`.
+- Khách chỉ xem và nghe nhạc. Phần tử chỉ dành cho người sửa phải giữ class `editor-only`. Công cụ nằm ngay trên trang dùng `editing-only`: chỉ hiện khi đã đăng nhập và bật nút Chỉnh sửa (`setEditMode()` trong `app.js`), mở lại trang thì tắt.
 
 ## Hai ngôn ngữ
 

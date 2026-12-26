@@ -64,6 +64,7 @@
     }
 
     const frame = image.parentElement;
+    const film = image.closest(".film");
     const old = image.cloneNode();
     old.removeAttribute("id");
     old.alt = "";
@@ -80,7 +81,7 @@
       timeline?.kill();
       old.remove();
       gsap.set(image, { clearProps: "transform" });
-      reel?.style.setProperty("--reel-slide", "0px");
+      film.style.setProperty("--reel-slide", "0px");
       finishSlide = null;
     };
     finishSlide = finish;
@@ -99,7 +100,7 @@
         .fromTo(old, { xPercent: 0 }, { xPercent: -100 * direction }, 0)
         .fromTo(image, { xPercent: 100 * direction }, { xPercent: 0 }, 0)
         .fromTo(
-          reel,
+          film,
           { "--reel-slide": "0px" },
           { "--reel-slide": `${-600 * direction}px` },
           0,
