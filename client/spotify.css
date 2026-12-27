@@ -1456,8 +1456,39 @@ body[data-view="search"] .browse-link {
   bottom: 20px;
 }
 
-.search-top .row {
+.search-top .row,
+.search-rest .row {
   grid-template-columns: 44px 44px minmax(0, 1fr) 44px 48px 44px;
+}
+
+/* Các bài còn lại nối tiếp bốn bài đầu, xếp hai cột để thấy được nhiều bài cùng lúc. */
+.search-rest {
+  margin-top: 20px;
+}
+
+.search-rest .rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+/* Màn hình hẹp: hàng nút lọc cuộn ngang thay vì xuống dòng. */
+.page-search > .chips {
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.page-search .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.chip-count {
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
 
 .page-search .rows-head {
@@ -2205,9 +2236,19 @@ body[data-view="search"] .browse-link {
   container-type: inline-size;
 }
 
+@container (max-width: 960px) {
+  .search-rest .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @container (max-width: 760px) {
   .search-top {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-rest {
+    margin-top: 0;
   }
 }
 
@@ -2428,7 +2469,8 @@ body[data-view="search"] .browse-link {
   }
 
   .page-artist .row,
-  .search-top .row {
+  .search-top .row,
+  .search-rest .row {
     grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
   }
 
