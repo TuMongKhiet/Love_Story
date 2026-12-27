@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path(memories|timeline|profile|playlists)",
-      "destination": "https://love-story-mrnz.onrender.com/api/:path"
+      "destination": "https://love-story-sg.onrender.com/api/:path"
     }
   ],
   "headers": [

@@ -1,6 +1,6 @@
 // Gọi máy chủ, dùng chung cho hai trang.
 (() => {
-  const SERVER = "https://love-story-mrnz.onrender.com";
+  const SERVER = "https://love-story-sg.onrender.com";
 
   // Dữ liệu ai cũng xem được đi qua Vercel (rewrite trong vercel.json). Vercel giữ sẵn
   // bản gần nhất nên trả lời ngay, kể cả lúc máy chủ Render đang ngủ.
