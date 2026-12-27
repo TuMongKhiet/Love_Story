@@ -85,7 +85,7 @@ Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở
 - Theo dõi nghệ sĩ, số lần nghe và kiểu xem Gọn lưu theo từng thiết bị. Không bịa số người nghe, album hay tiểu sử.
 - Trang chủ là các hàng cuộn ngang khai báo trong `sectionOf`, mỗi hàng có trang `#/section/<tên>`. Hàng nút nhỏ mở nhanh chỉ hiện khi đã đăng nhập. `#/search` trống là trang Duyệt tìm, `#/track/<id>` là trang bài hát, `#/region/<vùng>` lấy trường `region` trong `music.json` (viet, hoa, han, quoc-te); thêm bài mới phải ghi trường này.
 - Nút chính (Đăng nhập, Lưu) nền trắng, hồng chỉ dành cho nút phát, trạng thái đang bật và logo. Không chép mã, logo hay phông chữ của Spotify.
-- File nhạc nằm trên Cloudinary (thư mục `luvify`), địa chỉ ghi ở `src` của từng bài trong `music.json` và trong `musicPlaylist` của `app.js`. `client/.vercelignore` không cho mp3 lên Vercel, nên bài mới phải tải lên Cloudinary và có `src`, nếu không sẽ không phát được trên trang thật.
+- File nhạc nằm trên Cloudinary (thư mục `luvify`), địa chỉ ghi ở `src` của từng bài trong `music.json` và trong `musicPlaylist` của `app.js`. File mp3 không để trong repo (đã xóa 28/12/2026, bản cũ còn trong lịch sử git), nên bài mới phải tải lên Cloudinary và có `src`, nếu không sẽ không phát được trên trang thật.
 - Mỗi nghệ sĩ một cách viết tên trong `music.json`, nhiều người thì ngăn bằng dấu phẩy, nếu không sẽ tách thành hai trang.
 
 ## Trước khi phát hành
