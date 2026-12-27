@@ -70,7 +70,6 @@
   const state = {
     tracks: [],
     artists: new Map(),
-    artistPhotos: {},
     playlists: [],
     playlistStatus: "loading",
     user: null,
@@ -330,7 +329,6 @@
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
 
-    state.artistPhotos = data.artists || {};
     state.tracks = data.tracks.filter((item) => item.filename).map(normalizeTrack);
     for (const track of state.tracks) {
       for (const name of track.artists) {
@@ -651,7 +649,8 @@
       return `<span class="cover cover-all">${icon("lib")}</span>`;
     }
     if (kind === "artist") {
-      return `<span class="cover cover-artist"><img src="${escapeHtml(artistPhoto(value))}" alt="" loading="lazy" /></span>`;
+      const cover = state.artists.get(value)?.[0]?.cover || DEFAULT_COVER;
+      return `<span class="cover cover-artist"><img src="${escapeHtml(cover)}" alt="" loading="lazy" /></span>`;
     }
     if (kind === "track") return imageCover(trackOf(value).cover);
     if (kind === "region") {
@@ -659,20 +658,6 @@
       return tracksCover(covers.map((track) => track.cover));
     }
     return playlistCover(playlistOf(value));
-  }
-
-  // Ảnh nghệ sĩ lấy từ mục "artists" trong music.json. Ai chưa có ảnh thì dùng bìa
-  // bài hát riêng của họ, không có nữa thì dùng chữ cái đầu, để hai người
-  // hát chung một bài không bị hiện cùng một ảnh.
-  function artistPhoto(name) {
-    const solo = state.artists.get(name)?.find((track) => track.artists.length === 1);
-    return state.artistPhotos[name] || solo?.cover || initialPhoto(name);
-  }
-
-  function initialPhoto(name) {
-    const letter = [...name.trim()][0]?.toUpperCase() || "?";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><rect width="300" height="300" fill="#5b2438"/><text x="150" y="150" dy=".36em" text-anchor="middle" font-family="system-ui, sans-serif" font-size="140" font-weight="700" fill="#f6cbd6">${escapeHtml(letter)}</text></svg>`;
-    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
   }
 
   const imageCover = (src) =>
@@ -946,7 +931,7 @@
         dailyOrder(regionTracks(region), (track) => track.id)[0].cover,
       ]),
       ["section", "daily", t("Gợi ý hôm nay"), dailyPicks()[0].cover],
-      ["section", "artists", t("Nghệ sĩ nổi bật"), artistPhoto(topArtists()[0])],
+      ["section", "artists", t("Nghệ sĩ nổi bật"), state.artists.get(topArtists()[0])[0].cover],
       ...state.playlists
         .filter((item) => playlistTracks(item).length)
         .map((item) => [
@@ -957,7 +942,7 @@
         ]),
       ...topArtists()
         .slice(0, BROWSE_ARTISTS)
-        .map((name) => ["artist", name, name, artistPhoto(name)]),
+        .map((name) => ["artist", name, name, state.artists.get(name)[0].cover]),
     ];
     return `
       <div class="page page-browse">
@@ -1026,7 +1011,7 @@
     context.ids = idsOf(tracks);
     state.list = { context, tracks };
 
-    const cover = artistPhoto(name);
+    const cover = tracks[0].cover;
     const shown = state.artistExpanded ? tracks : tracks.slice(0, ARTIST_PREVIEW);
     const partners = [...new Set(tracks.flatMap((track) => track.artists))].filter(
       (item) => item !== name,
