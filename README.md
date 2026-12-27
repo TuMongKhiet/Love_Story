@@ -6,10 +6,7 @@ Website kỷ niệm của Phước Nhật và Bội Bình: album ảnh, dòng th
 
 *A bilingual keepsake website for a couple, with photo albums, a timeline, a music player and seasonal themes. Built with plain HTML, CSS and JavaScript on an Express and MongoDB API.*
 
-![HTML, CSS, JavaScript](https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-8a2846)
-![Node.js và Express](https://img.shields.io/badge/Node.js%20%C2%B7%20Express-3c873a)
-![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-116149)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-3448c5)
+**HTML, CSS, JavaScript** | **Node.js, Express** | **MongoDB Atlas** | **Cloudinary**
 
 [**Xem trang web**](https://love-story-umber-delta.vercel.app) | [**Nghe nhạc trên Luvify**](https://love-story-umber-delta.vercel.app/spotify.html)
 
