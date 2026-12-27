@@ -28,7 +28,7 @@ Website kỷ niệm của Phước Nhật và Bội Bình: album ảnh, dòng th
 
 ![Trang nghe nhạc Luvify](docs/luvify.webp)
 
-- Thư viện 283 bài hát, tìm kiếm và lọc theo nghệ sĩ hoặc vùng (Việt, Hoa, Hàn, quốc tế).
+- Thư viện 286 bài hát, tìm kiếm và lọc theo nghệ sĩ hoặc vùng (Việt, Hoa, Hàn, quốc tế).
 - Hàng đợi, trộn bài, lặp lại, đổi tốc độ phát.
 - Bài hát yêu thích, nghệ sĩ theo dõi, nghe gần đây và nghe nhiều nhất được lưu riêng trên từng thiết bị.
 - Playlist lưu trên máy chủ, do tài khoản chỉnh sửa quản lý.

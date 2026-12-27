@@ -2829,6 +2829,36 @@
       "duration": "7:39",
       "cover": "./assets/images/covers/quyen-pink-ngu-ngon-nhe-vo-tuong-lai.jpg",
       "region": "viet"
+    },
+    {
+      "id": "nguyen-trong-tai-hongkong1",
+      "filename": "nguyen-trong-tai-hongkong1.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798401903/luvify/nguyen-trong-tai-hongkong1-5c9ec5.mp3",
+      "title": "HONGKONG1",
+      "artist": "Nguyễn Trọng Tài, Don Raemo, Double X",
+      "duration": "4:33",
+      "cover": "./assets/images/covers/nguyen-trong-tai-hongkong1.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "lan-nha-di-vang-nhat-nhoa",
+      "filename": "lan-nha-di-vang-nhat-nhoa.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798401904/luvify/lan-nha-di-vang-nhat-nhoa-6edd39.mp3",
+      "title": "Dĩ Vãng Nhạt Nhòa - Lân Nhã「 Official Lyric Video」",
+      "artist": "Lân Nhã",
+      "duration": "4:02",
+      "cover": "./assets/images/covers/lan-nha-di-vang-nhat-nhoa.jpg",
+      "region": "viet"
+    },
+    {
+      "id": "gia-huy-thuong-nhau-den-the-remix",
+      "filename": "gia-huy-thuong-nhau-den-the-remix.mp3",
+      "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798401904/luvify/gia-huy-thuong-nhau-den-the-remix-d4ba75.mp3",
+      "title": "Thương Nhau Đến Thế Remix (Hot TikTok) - Gia Huy x H2O - Thương Nhau Đến Thế Nhưng Chỉ Là Đã Từng",
+      "artist": "Gia Huy, H2O",
+      "duration": "3:39",
+      "cover": "./assets/images/covers/gia-huy-thuong-nhau-den-the-remix.jpg",
+      "region": "viet"
     }
   ]
 }
