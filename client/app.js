@@ -1088,6 +1088,22 @@ const musicPlaylist = [
     name: "Alex Warren - Ordinary (Wedding Version) [Official Music Video]",
     src: "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/alex-warren-ordinary-wedding-version-official-music-video-5ec4f8.mp3",
   },
+  {
+    name: "Kai Đinh x ERIK - Váy Cưới",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798316130/luvify/kai-dinh-vay-cuoi-05142c_aw97nl.mp3",
+  },
+  {
+    name: "Tokyo Square - Say You Will (Lofi Cover)",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798316132/luvify/tokyo-square-say-you-will-831a9c_ghrchf.mp3",
+  },
+  {
+    name: "Quang Đăng Trần x ViAM - Anh Vẫn Ở Đây",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/quang-dang-tran-anh-van-o-day-41a7a4_neumg6.mp3",
+  },
+  {
+    name: "蔡佩軒 Ariel Tsai - Canon in Love",
+    src: "https://res.cloudinary.com/djzchynal/video/upload/v1798316133/luvify/ariel-tsai-canon-in-love-cb0b47_xbrtu8.mp3",
+  },
 ];
 
 function cleanTrackTitle(name) {
