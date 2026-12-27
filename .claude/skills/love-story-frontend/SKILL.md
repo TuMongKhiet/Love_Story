@@ -88,7 +88,7 @@ Bố cục theo ứng dụng nghe nhạc: thư viện bên trái, nội dung ở
 - Nút chính (Đăng nhập, Lưu) nền trắng, hồng chỉ dành cho nút phát, trạng thái đang bật và logo. Không chép mã, logo hay phông chữ của Spotify.
 - File nhạc nằm trên Cloudinary (thư mục `luvify`), địa chỉ ghi ở `src` của từng bài trong `music.json` và trong `musicPlaylist` của `app.js`. File mp3 không để trong repo (đã xóa 28/12/2026, bản cũ còn trong lịch sử git), nên bài mới phải tải lên Cloudinary và có `src`, nếu không sẽ không phát được trên trang thật.
 - Mỗi nghệ sĩ một cách viết tên trong `music.json`, nhiều người thì ngăn bằng dấu phẩy, nếu không sẽ tách thành hai trang.
-- Ảnh nghệ sĩ nằm ở mục `artists` đầu `music.json` (tên viết đúng như ở bài hát), file trên Cloudinary `luvify/anh`, vuông tối đa 500px. Thêm nghệ sĩ mới thì thêm ảnh lấy từ kênh chính thức của họ; thiếu thì trang dùng bìa bài hát riêng hoặc chữ cái đầu. Không dùng một ảnh cho hai bài hay hai người, không nhúng ảnh Bing.
+- Người dùng chọn giữ ảnh cũ của bài hát và nghệ sĩ (PR 33 hoàn tác ảnh của PR 32). Chỉ đổi ảnh nào khi người dùng gửi ảnh chụp chỉ rõ.
 
 ## Trước khi phát hành
 
