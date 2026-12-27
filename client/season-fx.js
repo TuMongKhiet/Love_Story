@@ -506,7 +506,8 @@
   }
 
   /* ===== Một lớp hạt rơi ===== */
-  function createLayer(canvas, { page, amount, paint }) {
+  // page: phủ cả trang, cuộn theo và đáp xuống khung. touch: hạt né chuột, bong bóng vỡ.
+  function createLayer(canvas, { page, touch, amount, paint }) {
     const ctx = canvas.getContext("2d");
     const layer = { width: 0, height: 0, visible: page };
     let items = [];
@@ -576,6 +577,9 @@
 
     layer.step = (time, dt, scrolled) => {
       const { width, height } = layer;
+      const origin = touch && !page ? canvas.getBoundingClientRect() : null;
+      const pointerX = pointer.x - (origin?.left ?? 0);
+      const pointerY = pointer.y - (origin?.top ?? 0);
       for (const p of items) {
         const { kind } = p;
         if (p.pop) {
@@ -606,9 +610,9 @@
         const near = 0.5 + 0.5 * p.depth;
         let pushX = 0;
         let pushY = 0;
-        if (page) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
+        if (touch) {
+          const dx = p.x - pointerX;
+          const dy = p.y - pointerY;
           const distance = Math.hypot(dx, dy);
           // Chạm chuột vào thì bong bóng vỡ.
           if (kind.floats && distance < p.size / 2 + 4) {
@@ -794,6 +798,7 @@
 
     const page = createLayer(pageCanvas, {
       page: true,
+      touch: true,
       paint: (ctx, layer, time) => {
         if (!reduced.matches) drawPiles(ctx, layer, time);
       },
@@ -805,7 +810,27 @@
       amount: (width) => Math.min(18, Math.max(7, width / 70)),
       paint: paintScene,
     });
-    const layers = [page, scene];
+
+    // Ô đếm ngày có nền đậm che mất lớp rơi của trang, nên có lớp riêng bên trong.
+    const upcoming = document.getElementById("upcomingList");
+    const cardCanvas = document.createElement("canvas");
+    cardCanvas.className = "upcoming-air";
+    cardCanvas.setAttribute("aria-hidden", "true");
+    const card = createLayer(cardCanvas, {
+      page: false,
+      touch: true,
+      amount: (width, height) =>
+        Math.min(22, Math.max(8, (width * height) / 11000)),
+    });
+    // Danh sách được vẽ lại khi đổi ngôn ngữ hoặc sang ngày, nên gắn lại khung vẽ.
+    const placeCard = () => {
+      const host = upcoming.querySelector(".upcoming-next");
+      if (host && cardCanvas.parentNode !== host) host.prepend(cardCanvas);
+    };
+    placeCard();
+    new MutationObserver(placeCard).observe(upcoming, { childList: true });
+
+    const layers = [page, scene, card];
     const branch = document.querySelector(".season-branch");
 
     let paused = false;
@@ -873,7 +898,7 @@
             if (other !== button) other.click();
           }
           // Đứng yên giữa trang khi cuộn trông như vết bẩn, nên ẩn hẳn lớp rơi.
-          pageCanvas.hidden = paused;
+          pageCanvas.hidden = cardCanvas.hidden = paused;
           update();
         });
         host.append(button);
@@ -883,9 +908,15 @@
 
     new ResizeObserver(() => page.resize()).observe(pageCanvas);
     new ResizeObserver(() => scene.resize()).observe(sceneCanvas);
-    new IntersectionObserver(([entry]) => {
-      scene.visible = entry.isIntersecting;
-    }).observe(sceneRoot);
+    new ResizeObserver(() => card.resize()).observe(cardCanvas);
+    for (const [layer, element] of [
+      [scene, sceneRoot],
+      [card, cardCanvas],
+    ]) {
+      new IntersectionObserver((entries) => {
+        layer.visible = entries.at(-1).isIntersecting;
+      }).observe(element);
+    }
     document.addEventListener("season:change", () => {
       measureLedges();
       layers.forEach((layer) => {

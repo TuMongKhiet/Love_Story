@@ -788,8 +788,24 @@ textarea {
   justify-content: center;
   padding: 32px;
   border-radius: var(--radius);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--wine);
   color: #fff;
+}
+
+/* Hạt rơi nằm sau chữ và nhạt dần về phía chữ để vẫn dễ đọc. */
+.upcoming-air {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000 75%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000 75%);
+  pointer-events: none;
 }
 
 .upcoming-next b {
