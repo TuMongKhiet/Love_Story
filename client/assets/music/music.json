@@ -1,4 +1,238 @@
 {
+  "artists": {
+    "10CM": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/WqU2rnUBkvpQfwqoV_5LHk3s25BpGZEnQ1c55cUdh7Dg3lXLcUT7RIhWCKqIHnM8yUa8bZsAfgD0JA_w500-h500-p-l90-rj_khnwwa.webp",
+    "AILEE": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/JrOv0QnFMVJDS47FDOYuVvbUpgZPDyfJ052j0u5u5N7a9RomeZYnE-TDt-Sf0TOP7oxf8oxphsUHjVg_w500-h500-p-l90-rj_l27p1z.webp",
+    "Alfred Hui": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/PrVAf8ydwHKYYJtMerKbturHL3HoaVsC0TMxeK5xU4c1rFZ0qu36Ec9Z7ko9nQCV7Ez13Yco_w500-h500-p-l90-rj_kkouox.webp",
+    "Alvin Ng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/K9l2AcPXfngNQUosU3JIXbA-Rrr2kGryxoX98zO8xQIxaoT7KEOBk8Yr83g9lbaVHrOxmSYAeRPZ-dE_w500-h500-p-l90-rj_fis18q.webp",
+    "Andiez": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/kZhEIHLRv8SP8wklGO5rVCFfPFTyWAs1Aogw8cRA5gkJqIns6MAP1QpoNPh5o2e0VOcYOGYcKv0_w500-h500-p-l90-rj_z4zwq6.webp",
+    "Aeren 文凱婷": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/500x500-000000-80-0-0_kgmzdh.webp",
+    "Beige": "https://res.cloudinary.com/djzchynal/image/upload/v1798403898/luvify/anh/itqPYSILJbM0Q9I6TJIACzsNgIstL7_6q0F_eO3p2E4gNS6_a92U_txYcossg27XvE56Jf0P_w500-h500-p-l90-rj_bjrwpg.webp",
+    "Bowie Lam": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/500x500-000000-80-0-0_ntruhe.webp",
+    "陳豪": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/500x500-000000-80-0-0_jonfxc.webp",
+    "黃德斌": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/500px-_E9_BB_83_E5_BE_B7_E6_96_8C_r3enfv.webp",
+    "BSS": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/xNhQxtKHNtn3CZksVKIE6kvm7RLkCaEVzK0yuBYTodQqxOtw7VmYeahSjBwDXtT0Ev2LkGGZG0twSr4j_w500-h500-p-l90-rj_klmpls.webp",
+    "Bùi Trường Linh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/L8NTL3k5YQOFqolLMTHRDhvvTTkhQuQrSKhJ4S3fY_EatcYX7ZmgcQmcp3_zgbeowmVzB_bpuA_w500-h500-p-l90-rj_hqkyzb.webp",
+    "BUZZ": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/_c5R003C-K9x_bN2kWtz1ES_ZMyrUUFaW0wTRnaVn89DnwDWALCzZTgH_Hc6fU-kn16I3qE91AC35A8_w500-h500-p-l90-rj_ksv6n9.webp",
+    "Bùi Anh Tuấn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/bTEkdyCflKZxP9wQgavYDfdSL4ITWugcNYNkf8XaDZHegHoZd-opB4Y3FaIhD1he6uN3OP0Ovw_w500-h500-p-l90-rj_tlohih.webp",
+    "Camila Cabello": "https://res.cloudinary.com/djzchynal/image/upload/v1798403899/luvify/anh/vQpb8T6aHM3QukWpjg1C2OyIFM_5v_OWevy8Kr9iqRwWuaEbwrRJaz0gY8FJiimhmpiqHQT-d9FUIOo_w500-h500-p-l90-rj_h6qdha.webp",
+    "Cascada": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/bI9w-CAHJfaOoJKsCH97Gzs5Cp6koruHU5pEoZDrYmhhdUUN8XkResDSQ7o6B8FGkrvQaF-p3fp9djc_w500-h500-p-l90-rj_tttffs.webp",
+    "Chanyeol": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/OKg_Aki-qTi_ObxsA1DSGP_05uZM7GG3uJ4ubIoRD1D8nNLRNcsMJj67hd3e9FGRFx28IZuE4uUtviE_w500-h500-p-l90-rj_h5flj5.webp",
+    "Punch": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/g9pVbFl-b_6wgWl0PfGXryIDFrc-3kQ7euNAbsccq9mGKeG2yEWzq0krKz3uzAi002IghsxoLHwuzm8_w500-h500-p-l90-rj_ho54lw.webp",
+    "Chen": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/16alBIPj5Xz5EuIGg5ZNke5Ixo7X-XS6Cf_hvFjMum9mCmw87ZdQ4FfKssoY4h2NRhCsV2xl3T3A8w_w500-h500-p-l90-rj_oqojjg.webp",
+    "Baekhyun": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/8i5OH71c1Kqi_dwu1TYBPNHiUL8SBfS2mw2h6bdZjBuTigSZtj2YxH8OcXJcd8rTLKqVAS3XN8OBWBpA_w500-h500-p-l90-rj_l4dfsv.webp",
+    "Xiumin": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/qWDFGmhh4tyfjHrFlUo5r7pM7a4hrHsAm9HzIiqj6Wqj4xcuIMvioACCU3pANEZLg0NwsnPRuS_dN7w_w500-h500-p-l90-rj_ulrstr.webp",
+    "Crush": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/500x500-000000-80-0-0_hfc2yn.webp",
+    "Da Lab": "https://res.cloudinary.com/djzchynal/image/upload/v1798403900/luvify/anh/500x500-000000-80-0-0_pol5i6.webp",
+    "Tóc Tiên": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/ymxkz9uoEfKH_zMn9b2Ae1oogMDYP3NkK3yNON8GmETJ42qea6qUiDqDZ4TiQYxe0p0IcyCke0vOm7o_w500-h500-p-l90-rj_tlngau.webp",
+    "Davichi": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/0Q1iP7daiaFHnZLaDYg0JcjBB2zhkGwpLQCTg896kquelzl0JheKtumb3a78cv137dVnjlXnmS7Vbi8_w500-h500-p-l90-rj_y65dhi.webp",
+    "T-ARA": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/KMGExuOMfcfWt1zjU6gwYEM_YdDF_eFw0ZrTyMLRUaD_m-MQ-cYvOD5fHsLDKeSU3G1KrDWwDqWqDQ_w500-h500-p-l90-rj_s2azpg.webp",
+    "Deutschland Sucht Den Superstar": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/a-C7pWVz2KA9ddso23_SW3grEKNta23ytCgpxMD18q-758pUnNp3pPy0AYWhpZecSCRrm9vssUSKy9Kx_w500-h500-p-l90-rj_pwjbod.webp",
+    "Dương Edward": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/DV9MdPdiX6SoLOJBDCXq3ZuxvfqIW1ahgXpkhGP7Hq5vQpKOmNsRfYxNein-TpLnmkR2mJ0SmNRQLsYg_w500-h500-p-l90-rj_erkreu.webp",
+    "Eddy Kim": "https://res.cloudinary.com/djzchynal/image/upload/v1798403901/luvify/anh/OjmduemAFtiP3q2Lm7C-AvXzCIi4rx4NclA7DhZP5sAsQi8CA42-LN4t8w2kTyTfRj7ieGoo65EoXQ_w500-h500-p-l90-rj_eynnso.webp",
+    "Edwin Siu": "https://res.cloudinary.com/djzchynal/image/upload/ar_1:1,c_crop,g_west,w_0.62/v1798403902/luvify/anh/500px-Edwin_Siu_20240518_xsvj2n.webp",
+    "Ellie Goulding": "https://res.cloudinary.com/djzchynal/image/upload/v1798403902/luvify/anh/F2d0XjQWobLmBj_vvny4Hrxi266yeRrkkS8O_YMWPOUZ13yBercwJWa1rIyyab7OokDmfJYmzIkT3SY_w500-h500-p-l90-rj_qci5cz.webp",
+    "Eminem": "https://res.cloudinary.com/djzchynal/image/upload/v1798403902/luvify/anh/JFI6JZrS-Lco4UdpqDfHY5Wgwy51VXWxmNdI7bCBU5CDlIpN6WWyisZ7MGlpjbrxEGYMFpsqoR_UwcE_w500-h500-p-l90-rj_pek9pb.webp",
+    "Rihanna": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/tLzIJPsFe-q93Y_erAUU_hDIyXCgCrYJ0C-S4DmMurqfB9LJ_PNFpTPA41k-dVMB6ODgc4-1nF1cOp6c_w500-h500-p-l90-rj_djayex.webp",
+    "Epik High": "https://res.cloudinary.com/djzchynal/image/upload/v1798403902/luvify/anh/VAc3fPHGLP7MurNQcQotyZFFWrG45cDzmqVymK3asHOC4K17aQWdRhHq7DUD-B0Bv2LiXYqpL97RkBU_w500-h500-p-l90-rj_ec7mri.webp",
+    "Leehi": "https://res.cloudinary.com/djzchynal/image/upload/v1798403902/luvify/anh/XLadJUYak1r3uNV__Uv0Z1YjfgxWIprngXGje6JZN_79YwSkuNbDdjEcH6l59E5R4wibAM7COsZWlro_w500-h500-p-l90-rj_mfd2lz.webp",
+    "ERIK": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/IlSvmO632_V80_8Nnal7BnkQzCVahXEskDk41Dhb7imJ72RLSX7ULKyajXc6526xROmsN_RrW-22eUXH_w500-h500-p-l90-rj_kbaikq.webp",
+    "Fiona Sit": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/DckOd4NczXsj-VCK5z7XzDvg5hWJQATytBACqa5vgRGtuBJ6Nt9DnYvQlZ8XFPI5RLhWcDG-QIE_w500-h500-p-l90-rj_sswof6.webp",
+    "Gracie Abrams": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/ZK5OsaCicvq8y9dbDlfZIYW9IEVbfou_NWdTmeoQ-EYFu5EgE-mBKZmjaShYinYveVNvw0Dvs04w5eo_w500-h500-p-l90-rj_ap1y0c.webp",
+    "GUMMY": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/I7hAV0N-fVPk_KXzmwTLVeMPDozmGv3gVk0pCzInvzpg_v4cqw7EG3c7hNkZPV_lVcb8x4ZQNltmpQ_w500-h500-p-l90-rj_ahnqxl.webp",
+    "HANA": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/8vrOHBTePtk-2j9viRVwzSogozzndOFMvmDrTOaA8DphK_LipOUYpKOWb4tX7SEhJA2gDpuG6hF6NuWb_w500-h500-p-l90-rj_enogj1.webp",
+    "Heize": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/7jtoYQ7CnV54IsLiKfp_of67XVPM459l6bHhZxUjNhaHyY1SvH4Hk_Fx5AlT5UOAeQXCrdZ13-Ofog_w500-h500-p-l90-rj_lsgeza.webp",
+    "Han Suji": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/fETJZKhYSwICagVKeYCUsrsxg-E40t1Exl4nqmzWz8XAAW5cPQdEQlzq01m6phAj8GYTRjRbG39P_tw_w500-h500-p-l90-rj_tivkr4.webp",
+    "Hiền Hồ": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/kZL6v5EBYwtNfRKfkP6md3c6Gjzf0g6efOFCD4EDV2AghiOqETQj5QC3NUCptNAq_bsxEjZZcR0_w500-h500-p-l90-rj_lzijia.webp",
+    "Vương Anh Tú": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/__vF1oGtL461yVzCEeVGRZpqIQcjJObXqJir_k6tQXeqHDIM_KDnPa3hqEMEHQ56PRZuoOP3NaJoOi0_w500-h500-p-l90-rj_lgznkn.webp",
+    "Hoài Lâm": "https://res.cloudinary.com/djzchynal/image/upload/v1798403903/luvify/anh/UKttX3rJhwi87HWoAgXQAJylTMoG14DJRC7IFXj2fv32PSU0eej6IOZsk2VRZNDODIkqMTzk_w500-h500-p-l90-rj_wff7mv.webp",
+    "Hoàng Tôn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/f1GbpBFI_tA4sABEuEXIybpzhMiB9RossCrfMuNQZP8cmI1FZIZo2p9IhEZJtif1PebjhZeok13yYWfU_w500-h500-p-l90-rj_e3nre9.webp",
+    "Hubert Wu": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/500x500-000000-80-0-0_gqamuh.webp",
+    "徐子珊": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/500px-Kate_Tsui_Tsz-shan_yb2cal.webp",
+    "Huh Gak": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/liO8Xten5F4JnAV-nlPIoQ-i9kEBDftfy1glTb9VOGbnU-aTkq3Lm7f60d0dJUPafVONnKjUePN9MlSi_w500-h500-p-l90-rj_mcc0bq.webp",
+    "Hwang In Wook": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/500x500-000000-80-0-0_p4ynlm.webp",
+    "Hà Anh Tuấn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/enG03m1WKMfZL8ym-8fbtPPDA2uGOX3t1NIWVxltWdJHTmYKsT7LeWYbtrNI7c-PZlB2IqyaqA_w500-h500-p-l90-rj_m1px4d.webp",
+    "Isaac Hong": "https://res.cloudinary.com/djzchynal/image/upload/v1798403904/luvify/anh/jOLgHL5sS0YuB9waQMKLm1O8nsQHy1Db_JfTijE3xsX-2fnqgEB4sH1Im8fzgL84UkyAI61e8MBv4og_w500-h500-p-l90-rj_nh30la.webp",
+    "J.ADE": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/ks6V-lXVjJLdV01T7rSbI6Z7reAMi0BltGF3WCGherIk0hXa0BDTh5l-YApj7zO5OQAUbP13ew_w500-h500-p-l90-rj_ybkwwt.webp",
+    "Joey Yung": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/Umk_YYEcMa1rYsYgtf78SvDIfH4asU_lY37prZ_98omDEX5NdyaI4J7qUF_7i8XXVVrsQa2hLBQ_w500-h500-p-l90-rj_hvixzo.webp",
+    "JSOL": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/Gxl20U930GdoGaLe-3TDGSdb2o7I-pfUKHtnjXvDTvcnHQRGgFDvKHBg-9S7qhuiugoPDvss_w500-h500-p-l90-rj_huwffj.webp",
+    "Jung Seung Hwan": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/DhCFC-C2Q91GbhrTH_eQqq1rpq7rVKPklBt7SwoBllI6rc56mvQsz-xyr5p2lvi-kaD-ad_iY8Lex10_w500-h500-p-l90-rj_szun1w.webp",
+    "JW": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/qEN5GEZ2_OSrrd4PR2QsZeAy9r8zlqBap698ksUU-RKs6xjB3UHXf71gemEGUMggI1qpghG2DAk2_EE_w500-h500-p-l90-rj_pmi6jr.webp",
+    "K.Will": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/khJfyIPVZYVHrB0mmqBNKNrUUwEvXkCMlE9a3vhykZbfeaiNMwMYDOLzkWDqBfotoRyGQmiyPbOb2No_w500-h500-p-l90-rj_sidjgr.webp",
+    "Kai Đinh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403905/luvify/anh/pAFcC6vdst6aO3TWtdDg3ko-GbHHdwWbdht4BnVlgyEUntWFhJdVqseTR5dj3m7pqz6AS_7H7I24iQ_w500-h500-p-l90-rj_i2jdgn.webp",
+    "Min": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/ygM0LM_QbJAjTeuaFVIXsEzRubuMI0ZcficozBKcTfpuCgR1h_Hf8THnzHmBzrQ_OSwrzyl6BF_KBw_w500-h500-p-l90-rj_px30uz.webp",
+    "Grey D": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/OGoVXsNiIH4u2GueffG5olXSQ_-HrHrj-71ju_ceszaGl8_iNNSrqnLYJDjpn7jwsVwUwBBpKQ_w500-h500-p-l90-rj_je4oeo.webp",
+    "Kim Bumsoo": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/b0_48zC8uvwW0m3G4H2gxdrpMPLbCQhn8loxdNNaPYXRZsBlNOHqAyslZfLLC862aI0z_E8L_w500-h500-p-l90-rj_ijlv57.webp",
+    "Kim Jong Kook": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/SY0ok1mKa_vT7pa51WtzMAvtC5-j8aRB0db4Dp57XiVvGrpQ4n45pc8sLkNkiqpcDzX4TO7Ozd6vOUPUEA_w500-h500-p-l90-rj_pmwbha.webp",
+    "Kim Na Young": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/-noKtpvysGcbywzT5OrL31LEX7p6Iwah-4kMnqHbOaVASlWHRGpTGY14tEvDt2mUA-SnFVu2rIttkrQ_w500-h500-p-l90-rj_e0f0xf.webp",
+    "Kim Soo Hyun": "https://res.cloudinary.com/djzchynal/image/upload/v1798403906/luvify/anh/500x500-000000-80-0-0_amhxug.webp",
+    "Lana Del Rey": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/CN-IGGdHB9FLirmRDoFj8VPwVJGd1N-WUP7uGyw7tOdJuE2MLwF-oe8xnr3ExERS6sCo-iviC-g3TtrL_w500-h500-p-l90-rj_dqeaet.webp",
+    "LBI利比": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/2a9kj3sdLSF_Nr9-UhSuWHq19dB1VtNT2Tdru_Ba9zpcoyia4w_MR4gQJjt1QgTx4JPnOt6nUTwAM4kiNA_w500-h500-p-l90-rj_fn7ycq.webp",
+    "Leo Ku": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/SO4INWtk8X7FjoQTxG0GsxisXo4f2QLUNuoPt2bEGaLnTfOvDN07k5ILtw_zGmrCtsrSx8P8Opw_bz0_w500-h500-p-l90-rj_qy4wro.webp",
+    "Linda Chung": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/uW1GTUOoPQgTWdXD84TqujG0aWUOqeilcsZ0iOblzvh5cdkweRuwIsssp1VHoVgiCadAidHKwSw6vMqLxQ_w500-h500-p-l90-rj_jigwcr.webp",
+    "Loco": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/R5DwVeAQefuXxBJUCxq-yhKXLrsVPTMdDAr6u0afFtGI4X4F6RfPNogW-zXdH6JegpE6Ofk6intT1ck_w500-h500-p-l90-rj_q4md0f.webp",
+    "Lou Hoàng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/eAY845kTvsiPtbhD80RdFB7EAVVhocNTii031UKZY_0opx5bTUSi9Dg6F-I130e4FbDhIkYV-NICJ40_w500-h500-p-l90-rj_v0hiks.webp",
+    "Luke D": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/yUTZzS9poqMzNVAG_W6s2c-9CYGr5984wq9Eo41osz0qzaLH4Dk4zS0eH4tAisGJ4C0VMI3PUg_w500-h500-p-l90-rj_ppkylu.webp",
+    "Lyn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403907/luvify/anh/F6motZoZ4GBg75GbIZw-guzZcErK5UlzaqsW9bSTrikQSUNpYgEd9mUntATjASUGtYeqGBW5l4bh2HU_w500-h500-p-l90-rj_efrdis.webp",
+    "Lê Hiếu": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/kJJaalBHCwjTGu7GnOa7hWhpCrPua7SOVeKqMEyIE6bGeJ9npO9Vgghmgmau0S2Uon46vkIHWw_w500-h500-p-l90-rj_za4hbv.webp",
+    "Soobin": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/Ve6oyP5FC8OdBCBj5FdlTYhwDSUiKromlbdkBVfbwqtjYI1yaNt6nycuGINg0tlOXfWyT2q2HQ_w500-h500-p-l90-rj_joezz9.webp",
+    "Mad Clown": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/sxFpTkJsqn9k0KMe87-ZYUy51RHlMwZ5-NWxjfyO4MbzAo7CB-Dkr32RFTfjW3sdlmvvFjuDibhYTjw_w500-h500-p-l90-rj_hp7tpn.webp",
+    "Mc Mong": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/AIdro_mdUqminP1Y1IUB-D17KRzsGK-AAfkggI9Z0qIX8pEwyQ_w500-h500-p-l90-rj_shh7td.webp",
+    "Michael Wong": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/kAzOkddygzGVpIDRMuYHfHQIQkImb7yzpm0bKpgsvuNtLtYJYzUq83yItUCYOeWuEczfd1KGwIg_w500-h500-p-l90-rj_lcgfzm.webp",
+    "Miina": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/CquXHRgrEsShdrjbKYnE6tR3xlh_wZ-iM1jnCxtz9fqCu_HZm4y6Xjladr3v8VjkyEAsCF5diSHXyIg_w500-h500-p-l90-rj_lkoxzy.webp",
+    "RIN9": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/cuSiqMPaUAS9Ir8QDQvjjNzAi4HwqzElLY80aEO-Z_YpxWxWTtg_ytO0gD7r9zTmzhoHPuMBvwnCu6sK_w500-h500-p-l90-rj_gqlkgz.webp",
+    "Dreamer": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/x9P8x3ztc-17B0W7u2xDZ42eCKV80KY105CnC7kBRGbP-BAoULw9wduiGaiT4JAjRskxDHEkWTFxLUM_w500-h500-p-l90-rj_g6kthx.webp",
+    "Miu Lê": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/Ce4so5uIJ8W4z_nq-Q_qh4woxwy7bfK59DaGiDPPwIoJ74kwynslp89hyjjLH7WZmHsPlK5D1g_w500-h500-p-l90-rj_i21nut.webp",
+    "Naul": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/8LaFD6ggXeE8MGrKvT5e3rjo6mJPLIk1WiHt3A2z2Xy6tFvcfpT8xw4Ljjrz-P6TVgdiYGALzkwjNmML_w500-h500-p-l90-rj_leulnb.webp",
+    "Ngân Ngân": "https://res.cloudinary.com/djzchynal/image/upload/v1798403908/luvify/anh/525stF6YrY1ZzZd2mjlkObPGfqGPPWZcWYdMhxTffz6nTMZYuy5i0I5avm1YjW4GHo1DMDslOQs_w500-h500-p-l90-rj_uxbvlb.webp",
+    "Ngô Anh Đạt": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/rZr-2vfb7g2mTFcRfYfvkMulP2bWLQJuuFtgZ-1hAwXNuP4wysWlhQz6QH4nq-V-aVPZHSRc-II_w500-h500-p-l90-rj_spgq52.webp",
+    "Nit": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/F7K-dOOskuf74TXYHp9O20DzBDMG9zXBTzCTzU_NJ3EFfpP1cr1ZSGdbmYHEkQbhQyqFPt2rxJYsXUk_w500-h500-p-l90-rj_aiixb3.webp",
+    "Sing": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/XO-unOuZG1_4pRY77ysXgdFYh6YCsn3VHt0FEbHb6RGruPXZRuDinV_eJxcRf4FNaGS-lEqFXw_w500-h500-p-l90-rj_b6pplv.webp",
+    "Noo Phước Thịnh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/WRRxOiAxGdwa0dgAxSjg65glGSswfYQkkQ8Jcya7igYVqELygmgD6VCI1x4XruHapeYKHiXiALjX3Q_w500-h500-p-l90-rj_yy2btu.webp",
+    "O.lew": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/s0rQ-lJLVHFglfh6zi_hWX5NR0XHyCoC_dUa8_nXzgHQ4YBHvEe0XDtYQnglkPRsvFtARd2Ia4w_w500-h500-p-l90-rj_nmlxix.webp",
+    "Olly Murs": "https://res.cloudinary.com/djzchynal/image/upload/v1798403909/luvify/anh/51F0lUvAZAyTzwAhJaXd4ErweWd6UBRoMc1q6fk_0dabVGKZOvhq1dEEbcb9g3SYmbRWJyvxV_5dPhM_w500-h500-p-l90-rj_v1haqs.webp",
+    "Only C": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/AIdro_n8A0duxT5fMzaKvGZ12qPDB5H0ak_c3n35DRmAtAz1Sy0_w500-h500-p-l90-rj_nr6qeq.webp",
+    "Orange": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/wFVChXn6fTSlUKw5gQwgsl7K3d7e5Li0U-7f0EHEBG-JIODSiGIxOdD15M_uTyX3hHEScrqUgKuynPc_w500-h500-p-l90-rj_x9djru.webp",
+    "Siven": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/l_ANbeqz8fGU8HYEN3eCXHEq-n_7eBYIxJkJwccKlNyzw59qzB2xgAo-ukWRPMVFWVdxX5sXKBO69AqI_w500-h500-p-l90-rj_y33gga.webp",
+    "Thuận Nguyễn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/q5MUHxiflcoj1rwJvMZFr-vZJUc8OQtnkIdfApaKtYS_PhQidCBU7mKanXRQ12N4ofyzWfpZrdUlOnoV_w500-h500-p-l90-rj_gr3xno.webp",
+    "Quang Đăng Trần": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/GKV2Qc6wTetpcGSZW-e9b-79bNzH5xv8raaRmqP0IqTZLmGmZSSz3qoKlvOFHxEy5mkr-rtI69ySWA_w500-h500-p-l90-rj_fjllx3.webp",
+    "Raymond Lam": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/JhzHiSzsuJVwmjOcoLBRUvVrT3HvDRM4UpDFhihXn54rNAoBwrCCLN1l4pPoxQZWgCioJUjmnpIB8ErQ_w500-h500-p-l90-rj_o1j1ch.webp",
+    "Reddy": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/CveSpwezxqQ25Y6Ryx5wtOBIYXdsSnGCJV09aHRDwfyjKGNvMgRFNlAGSnnY0ykuQaR1ePIK_w500-h500-p-l90-rj_fmzcb2.webp",
+    "Orinn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/VmP5L0PqdDyNMcE85fmvqA65CZe6cwqsDlRv7jPwUPhZkYu3UNg-U08DahQE_NkpyiyhcacKQm4y-KN0Rg_w500-h500-p-l90-rj_isoq4e.webp",
+    "Ren Ran": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/500x500-000000-80-0-0_f70qj1.webp",
+    "Ruco Chan": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/500x500-000000-80-0-0_daim3w.webp",
+    "Nancy Wu": "https://res.cloudinary.com/djzchynal/image/upload/v1798403910/luvify/anh/500px-AM_730_-__E5_A8_9B_E6_A8_82__E8_83_A1_E5_AE_9A_E6_AC_A3__E8_87_AA_E5_B7_B1_E9_A6_96_E6_AC_A1_E5_81_9A_E5_98_85_E6_AF_8D_E8_A6_AA_E7_AF_80_E7_A6_AE_E7_89_A9_2019-05-14_bujfn5.webp",
+    "Shayne Ward": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/FnPWyh9eepckS5MBoj5nF5fWOBdRHbo4L5qIjvFBGfii2ptEnBoxqbbFHGIn5vHG0-flGbqhlWeNQw_w500-h500-p-l90-rj_xq6hyc.webp",
+    "Shiga Lin": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/HjEmFsQjPTrGJKdL-ETvbBLMYBBbIG30leWvZpw_AGLpPuxftJQjbpipp3FG2mXxjuk6kVnyDXHKMg_w500-h500-p-l90-rj_thdanw.webp",
+    "Shiki": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/3UZKRd69lMDK_JejFkDgnYHas-6KTJvX6STgdUI3dbj6Wv8uyUT_1LAiI_SYUfKJNu94a0oQU8TMww_w500-h500-p-l90-rj_fbe8bg.webp",
+    "Stephanie Ho": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/Aib7L98mRgyVEggHbB1utLp0LZvbpZeqWVTQ3kVZNyyCq05Rjg7jg4SguJ8go2XJIFxK_ZMRP_a5Nqo_w500-h500-p-l90-rj_wzmbel.webp",
+    "Fred Cheng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/lJGFTT9MJ2fSE5FWYKC-IBF6icEFPnkcnTV2bGNEdWZkgaUd0PuG3tg92syEtaAUk_BCBn6-BtNwncDa_w500-h500-p-l90-rj_quiv4o.webp",
+    "Steven Ma": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/500px-Steven_Ma_20260225_ukv2nk.webp",
+    "Sung Si Kyung": "https://res.cloudinary.com/djzchynal/image/upload/v1798403911/luvify/anh/tR8TIRW1vKuRvCe1NhJCRuqcRIkkn5rsO4-5Zbu3YCMlGI9WxcwkIihkyG5iEST_g6kU3_CAKe_AtX7g_w500-h500-p-l90-rj_g6soob.webp",
+    "Susanna Kwan": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/500px-Susanna_Kwan_Kuk-ying_-_2011__28cropped_29_lv52q0.webp",
+    "Shannon": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/BvhMW956toAXSKztMcR2Ykn5TiEIPlqXvLcr0uUb93aKMt6RxjfeZVE0WcFXFiCEAY_nVBjTsE4nuQ8_w500-h500-p-l90-rj_ymvpxf.webp",
+    "건지": "https://res.cloudinary.com/djzchynal/image/upload/v1798403925/luvify/anh/FL06mOuzA6t7ldkmivoQpUttaoyKGxOwMy_T-yDB6aXYc-lvsN41KXG5y-c0myL3KDP_-n-PspYMHw-Cyg_w500-h500-p-l90-rj_vmndt3.webp",
+    "초신성": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/wqR3FKX8sxKXJ1DkgQSFUA3Co1nNkJLB2ke87NbSH9-yk-hFpPS6-lAaVlxfcnM2GbC-HEomH_7bTok_w500-h500-p-l90-rj_vzmizw.webp",
+    "T Team": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/Rw2VrJaFUcLVKNV3v-KlJ1LgEPNnRNthBevoKy8t5ctqypkseC9Pml7d_K-qod3dnHFCk_8G4HnweAg_w500-h500-p-l90-rj_kdnigp.webp",
+    "Dt Tập Rap": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/SEB8Nt7nO7mNNNczcfVIJlZ7xsKEQJRqgKire1M6dFY__SqqGzLAC1TLZmWu7NmkASAA9zEsgg_w500-h500-p-l90-rj_qdiyl1.webp",
+    "Taeyang": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/oTG6PPlB8ZtOvPGeNYEspVm1weAj9HLJgDFwezegETMJE_oifFS-kbNfOM5J6ymZlEBw46amtRF5wQ_w500-h500-p-l90-rj_e7aj6i.webp",
+    "Taylor Swift": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/RCpTA6EXJQyjVFDosWOKa2SMmqkua_lA9mHPDWWciLwgqpZLz-k8rXWRF_367trrQ7up9BUwCbk6kRk_w500-h500-p-l90-rj_ou2sio.webp",
+    "Tiger Jk": "https://res.cloudinary.com/djzchynal/image/upload/v1798403912/luvify/anh/z7g6EWKGY49di1-wW4kYVv4KaqV9agjBlhEulTZWerYzpoTvIl5FmTnhkxg0t5wgeLhVApriiw_w500-h500-p-l90-rj_atyujj.webp",
+    "Jinsil": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/8tAzMqHNdaG7D3t6LBDNqtGenJP6QtlHjK0TPzT4bTmBIQ29TVc94BS_e5Fde46KuQIk40pvl-3c8eMa_w500-h500-p-l90-rj_l5u4zu.webp",
+    "Trúc Nhân": "https://res.cloudinary.com/djzchynal/image/upload/v1798403913/luvify/anh/4k2he6M2BWzsw6g2QLSWNGOWlsrOIhHmYE-w-PVEw9BPp0bv4q-Tu1eNCF42qG2n2yRpdpbQfmI9nZ4v_w500-h500-p-l90-rj_moy3uo.webp",
+    "Tăng Phúc": "https://res.cloudinary.com/djzchynal/image/upload/v1798403913/luvify/anh/HpcJwCalOz49oFeoE6KQ_4V3GlM8zRyzqV2IBRAM5q5QvHtPj7AERQHBvHoulYMmcSFbjWpGA6NddLL4_w500-h500-p-l90-rj_jimrhi.webp",
+    "Nguyễn Đình Vũ": "https://res.cloudinary.com/djzchynal/image/upload/v1798403913/luvify/anh/uktHfUsEGT3euvqLrDjS5FKTPlt4q81SnNQDy7DrzalEB3iW6q1e2E5kSQYH40tM-rOfhi0Varo_w500-h500-p-l90-rj_lp2ix9.webp",
+    "Yuno Bigboi": "https://res.cloudinary.com/djzchynal/image/upload/v1798403913/luvify/anh/hR4g8Wqc20_Gv9qW7fg64OlMXy3-qNCRp4wE6B0xEGCPmoPrR97w7ge-YOlNOzGasEhXXZxKYw_w500-h500-p-l90-rj_wslwee.webp",
+    "Vũ Thảo My": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/_tkE_ubhM1GsRRK8cIHUc8LK3wwGFB_Kyvh3IWDdtYUn7Pv2j8oOnBAQIYCq1guvwK7ysAt8IDs3sA_w500-h500-p-l90-rj_s30ebc.webp",
+    "Vũ.": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/IRRuUsYfJEE8cWLXH-thptBytCjrUZNvoQScYnde9EIMgTgOD1kSggrUyBOKDTNH7oLyZUOJlYI6hwo_w500-h500-p-l90-rj_ng2x22.webp",
+    "Dear Jane": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/PFDapPAq15qKIepb7en1gKVNQ8Tv6N3QKMBfM8gNG1JHVRi9hZKAh-_ZArsBylo_BFuPWwEFQEEltJ0_w500-h500-p-l90-rj_z0syq2.webp",
+    "W/N": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/CBrNUv4dXYt69VARmW06PbfGKaPN8wY862jGnXW0X9gFTifJpImqCq55-q244S6LcxjMERHmbziwOFhy_w500-h500-p-l90-rj_qdt1dk.webp",
+    "Duongg": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/jNkeLsnh9Z1mhH_76KSYfW7u5VmjDPSEQ9RWT4fUqeNIDHuVzJCXSSQ7oEvUVPbLkNu0cQ5Odw_w500-h500-p-l90-rj_ykmqda.webp",
+    "Nâu": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/AIdro_kEGG8odE5qxDd24IzCQBrRGGs4KKRLwo_MogncZEMs1w_w500-h500-p-l90-rj_h67lcv.webp",
+    "YOARI": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/p2R1OlOzEy5r1KAM90IB9l_5su5Hh6kUFu2B7U_84tEG2iaOtkJPzJy-16YTimYEirr_qVXp1v1u1Y4_w500-h500-p-l90-rj_ambnq8.webp",
+    "Yoon Mi Rae": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/kpWMrpQrb5BqK3HtKfO9rpU2qjFxTD-XxJ7dn8QdhUTdJifsbu8uOBQqd7_FeIZp3kKOwcPu37mc0g_w500-h500-p-l90-rj_t0vfyj.webp",
+    "Zack Tabudlo": "https://res.cloudinary.com/djzchynal/image/upload/v1798403914/luvify/anh/yUbups8_suzeM42daOGRVFNSfJfqZVpbdVxkh74xMXWDNCekybts2Yh7BAHVgNXDy1szlrTq63vuAw_w500-h500-p-l90-rj_tghuri.webp",
+    "Zhou Shen": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/ZojXXRco6xFdVFKJ_-lMYqEpQ8LAmBH5chan59gjSYTDbuWmitUkpirmV3LzE-X8G6IeelfcM3al3e4_w500-h500-p-l90-rj_we01v1.webp",
+    "Đạt G": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/gIEM31Zx4dA4PHvr2cbunulrN277vux_hCKYJve77pG_BJDWLRYbCMzveR9Pp_sy6Qb-KI_2Ha0_hDod_w500-h500-p-l90-rj_qreyrn.webp",
+    "Du Uyên": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/YIE-NJ4HJoKMAob3ZgHMIZgfNzgRjOJs9dsyHbTHVqcCz-79XqGpkX0rQTalfudejEzRmGk-H3HdBJjo_w500-h500-p-l90-rj_mhnfsj.webp",
+    "Đặng Vĩnh Thịnh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/fgxDcppOtO4Nmh8vTZnzU39l__ioorIu-Unp5-Rsi6QXo-gFbVY9j0xggsXzubdAayYa5gjR_w500-h500-p-l90-rj_fwt0wa.webp",
+    "Bmz": "https://res.cloudinary.com/djzchynal/image/upload/v1798403926/luvify/anh/_SUdbLIth-uSe1trZAPM3wGnXTG-9Ys90U1PpbEBxdfM2auryESDFYEMl7srifydzRCi5iiTMY0w3II_w500-h500-p-l90-rj_ruhvby.webp",
+    "Nguyễn Trọng Tài": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/ZwWZXhGRtKFmkclRwO3TvKU2E2w_miv7PHZuXZEJMWV8FS3mrxKaS9Eo8bVTa4dl-L3ZOi0xEww_w500-h500-p-l90-rj_eboyf7.webp",
+    "七元": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/500x500-000000-80-0-0_yfncqs.webp",
+    "张紫豪": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/FiLNCgaMpBuUYdLg3Iq98r_pmKJnXT7V2A-VzrKqpDeT6_url8XhZrqDcXPZ0v4M1pRY8-CFPDtvqiHT_w500-h500-p-l90-rj_e0onvy.webp",
+    "林夏薇": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/500x500-000000-80-0-0_vgwqbp.webp",
+    "梦然": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/500x500-000000-80-0-0_mow5eh.webp",
+    "王靖雯": "https://res.cloudinary.com/djzchynal/image/upload/v1798403915/luvify/anh/Hp-bIsghGV4ENjB4QMeBddHeNkHZCmBhi1mM2rQr1BitSAOIKKSYenbdUbfv7erBb1U-7fAS9PDmGZ86_w500-h500-p-l90-rj_knqdgt.webp",
+    "赵露思 Rosy": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/oFS3ipv7WGUy5tWyrG3ilUca-NoTUQnjKMgokt_M6OlH99YcJvo-nFB7ELXOHqxKnYcfkE2eVQP-qkDL_w500-h500-p-l90-rj_tatwhj.webp",
+    "马师傅": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/vCX3gokx09cC9lRf13LgwIhjGrqBGPMe6h3cgJRNzJu65rE5d0wGUQrMiXYKShPzFEBMsbVsoQqfZnI_w500-h500-p-l90-rj_pfelpi.webp",
+    "黃宗澤": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/Bosco_Wong_20251116_jhmkro.webp",
+    "Gigi炎明熹": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/Wg9nXUrD3jY1KohnGj5Fl1p6Bg1H5K1Bw5hEB9RPHiYLdHSUNretw66GnbKsX0GORyez2KlDsDFYEQ_w500-h500-p-l90-rj_dp2gbq.webp",
+    "吴卓羲": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/500px-_E5_90_B3_E5_8D_93_E7_BE_B2_Ron_Ng__289522094195_29_wvr1ph.webp",
+    "Đông Nhi": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/1rnu6BVn5ZdbidRo6iuG1WCqIcMsh9SfCtNzYZISnBPVhjQa5U9dTlo4eU6pdqFJWnzSmT8UXH6_hQ_w500-h500-p-l90-rj_yzvhrl.webp",
+    "Ông Cao Thắng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/lxZbu-p2AwdrYamuhWnHeX9qaTTi8XhcYtrbR1bM_X1eliNqC0GUaM2Ah3b0zb01M-MnfwOLZphg5mZp_w500-h500-p-l90-rj_rral9w.webp",
+    "Adele": "https://res.cloudinary.com/djzchynal/image/upload/v1798403916/luvify/anh/mFjMekiL9JJDrJOSTpAvu264z4DDmYS6pdy51ZCLr98kA256rvxSrIIuNv12kMj8RJW2vtTq1ECDhA_w500-h500-p-l90-rj_orek7q.webp",
+    "Arash": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/UUvfb8FqGfMjn_EbgM9kADStKUKPXNjACG09zcuy8VpMbB_SfZ5pxmVQar1i8E79iqh97pnU7JE_z9Q_w500-h500-p-l90-rj_yxnnm4.webp",
+    "Bảo Anh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/S3kw_snBwqxwrBJYrTb_WKmKs-U0rUTUYJSI6eFD6207S4ttmwm-99gSlB07qKDFHn3qh2_KiC70Nw_w500-h500-p-l90-rj_ohjsio.webp",
+    "Chillies": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/CguU9xSU4ILyyV_lgbfu7jVglMUFrdCHcFrStm5F3yu1JJB-esgheI01s8DXautB950c0pz2o5NqHHM_w500-h500-p-l90-rj_aixcua.webp",
+    "Duy Mạnh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/41DEUsLMtwedtnIfPFV8qlVZpT1mxFvieCybC9eiwTwAgrcRFOOdIUbsbq75QvmMZFLsGuoJ_w500-h500-p-l90-rj_ixvg1s.webp",
+    "Dương Minh Tuấn": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/umFcKVAAIaSfQUa7CGZubrKaMCNQc0AtNctWc6yQpnbAXu6s-BuObRDydN6LGI9IivHWwUs9EA3uWYM_w500-h500-p-l90-rj_svvfzx.webp",
+    "EN": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/6l1sObaZkOHdMDEYUgTVs3MtO9vKvH8tiHw5S1qZu9HIVANgQfYmJlWUrw90tXH65sb7MLF6KLMYHDBvDg_w500-h500-p-l90-rj_alkhlj.webp",
+    "Gustixa": "https://res.cloudinary.com/djzchynal/image/upload/v1798403917/luvify/anh/M7ty5ZdOXi7YkZK7GwisDxm_PJMGao4vSjUbLa__EGSMZGoliSPTeU9QlFX_26gjAHlRaLmIQfk_w500-h500-p-l90-rj_gn8vje.webp",
+    "Rhianne": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/1HguBXidIyEshY63GuL25yXckqPQt53f3osTUHvC6kexNgDnzG1qha8FCsQ_Kkh7JAWnKn0_5zs_w500-h500-p-l90-rj_wtwbpp.webp",
+    "Hoa Vinh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/NeLmWfpMmn8r_tr1StM0IvegH4EkJHbG_ulkp87U4RgXFJlflkKVErnK0w-9Z3QXXZjAvGsUTA_w500-h500-p-l90-rj_e5jsei.webp",
+    "Hoàng Dũng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/txTPKU739Tm1SwW2B-Mi7boou0E2bpCTgZTE7FJVh3sxMhSC-L499AUyW0RPRFiAZCGX0cR6M9rB9x03_w500-h500-p-l90-rj_bbj6zf.webp",
+    "Hoàng Rob": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/tKOK6CY0kbQ46cX5cvrQTbLZGUIh0PPxVQcbAdW2xpRHuN_zqWqF9MdvQGU3kqHYKLTP1WjaDunPipB2jw_w500-h500-p-l90-rj_r6qgva.webp",
+    "Hương Tràm": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/500x500-000000-80-0-0_nckimw.webp",
+    "James Arthur": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/DVyahI2CBTfB2Mz889tKorFyaDLqtur7aqSte81Pzwl8tSnucAspeebn5XNCHLDpqizepWRn032t608_w500-h500-p-l90-rj_wbs5h9.webp",
+    "MIIA": "https://res.cloudinary.com/djzchynal/image/upload/v1798403933/luvify/anh/dKiP7d_FxBqZ2eQzmZkUOx_znF-Dv33tBm_qDt7m32Wcj6PA7gmRoGVVuxMpEuyLNpoOX97cc5ojE_4_w500-h500-p-l90-rj_kaxvfn.webp",
+    "Mỹ Tâm": "https://res.cloudinary.com/djzchynal/image/upload/v1798403918/luvify/anh/PWN0zjyKn2vSd0ddh3GFapuTKPT6eyfxGzaO7KBzo_FquK1-5WOjp608uEDlC2CsMZLB7S2NL2zJS5aH_w500-h500-p-l90-rj_nhooga.webp",
+    "Ngọt": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/ZLfbumMEo93r0sP4I45ad7vcdUIshLGRhnHniYVwiCkoQ_RJM5e-jtehzwQ-OOCbOgCE3Vgffg_w500-h500-p-l90-rj_e5nc4g.webp",
+    "Đen": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/jUpx8b5WW6TOy0ZdQ7LE7nden20Nh7eS8YK_yjz04epmrv5kBklGDtqnCfRz-bADNK5u885QySqzgWHp_w500-h500-p-l90-rj_g29mk1.webp",
+    "PC": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/qEPjOpz-NcTrPACsfTEHEu-eDYvvZC4f6S28-Jt8XDN52o6nN7PlRY6S8GLmcAoG1thEThLp5b89S4Q_w500-h500-p-l90-rj_wjpceq.webp",
+    "Dick": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/Kru9-pQidcZoZ1R4MINPhlR8uV6m5WxvBmShpF2oK3HtvwhDrezqcLZ_xpFTPUd6VPuMiEIm_w500-h500-p-l90-rj_vs2v9z.webp",
+    "Tofutns": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/I1uPzBBtYW1dCmHyifIUHh2YJSczYUjUlhBOMym9_hiOkNHRrJuoWS0dbSd9KldmBiC75sGYcvMDypA_w500-h500-p-l90-rj_k758cz.webp",
+    "ss501": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/oXID7Tfa1zB3RTatKgG_JCcRZR6K-_KbdzOWFEm933mU-MdDOajBqCK4_PU5JgZnPft6j-VFH_-2tiFN_w500-h500-p-l90-rj_yqn9rn.webp",
+    "Sơn Tùng M-TP": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/S5bQmIrhpUqIIwlSyhi64anj1XAubaCopBgFC8CHmkdpOUtZZFWvVNbACrwLPLObfF3Fy7Z8s-xjhv8_w500-h500-p-l90-rj_wkz1i9.webp",
+    "Thefatrat": "https://res.cloudinary.com/djzchynal/image/upload/v1798403919/luvify/anh/nZsIzgCWY9uZfWbPMqV0joYUQ9DFj4IZLWIF8BdVmFr_i0QrDWIVGGIk95QsF7nJPRn6AFJeDWwfijc_w500-h500-p-l90-rj_qjznfy.webp",
+    "告五人": "https://res.cloudinary.com/djzchynal/image/upload/v1798403920/luvify/anh/nVMXtl3C08nrZVvpbeMpGxf3gVfVsPly3zym1XS13iZcJi-KXSPkhal2caf9i6-kijL0LCUeDplPxA_w500-h500-p-l90-rj_c2pr4z.webp",
+    "布鲁昔": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/04IjqQwIA8gKcT2IXE0RgypMGZYd5q0GYD3Eww7sHC8yVbW5TYACtsH-BC1-IQyzeydYQT7AqSAi5g_w500-h500-p-l90-rj_waqdci.webp",
+    "旺仔小乔": "https://res.cloudinary.com/djzchynal/image/upload/v1798404072/luvify/anh/0OTKVRxb7cbYmUOfydStAGBHc2y7BS0bKl4txw0LLeVrWIYPV_QW5YwCkdWfZZ6JoCnSXt-xrCMOxw5S_w544-h544-l90-rj_avsshv.webp",
+    "温奕心": "https://res.cloudinary.com/djzchynal/image/upload/v1798403920/luvify/anh/500x500-000000-80-0-0_fzwepf.webp",
+    "王贰浪": "https://res.cloudinary.com/djzchynal/image/upload/v1798403920/luvify/anh/500x500-000000-80-0-0_rblsjc.webp",
+    "魏新雨": "https://res.cloudinary.com/djzchynal/image/upload/v1798403920/luvify/anh/KlS1KJ-f_8kQ13GgFSWI6r0a_BHZm_xRXWze9-av0duNI1NbrfA_ihvWJepz5bfzhxcUs5xOs6jYb15W_w500-h500-p-l90-rj_lmkifq.webp",
+    "Mộc Cô Nương": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/AIdro_m9VnGZeCtclj7vDeRg_-R5Aa5Rd6H2UZySi84eFFyUX6o_w500-h500-p-l90-rj_fyeck4.webp",
+    "Thừa Anh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/8KKY17NM8wk_IgHoWFIITa-kdSWVEDjcj-Yd28QsHTzd6C-bZZeRHrSmA2NFyvzKauot_ZrI8Q_w500-h500-p-l90-rj_qgnt9h.webp",
+    "Tùng TeA": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/1lbEfzIhvoI_Yw2CiHTcvfntnwws69I4xaMRW1-FJIn8ZFgNLQ6oYhLN128azSKHzU2dURtl2teqjzo_w500-h500-p-l90-rj_wzm35w.webp",
+    "Minh Lý": "https://res.cloudinary.com/djzchynal/image/upload/v1798403929/luvify/anh/TK1GuwQqVPjFdM0ONlhpP88bzUwiHo3RIVJRMyb4C52FVqFmldnnFHcL0t63ZnVjxBGvP3ZOQQ_w500-h500-p-l90-rj_eralxd.webp",
+    "Lil Z Poet": "https://res.cloudinary.com/djzchynal/image/upload/v1798403927/luvify/anh/elSIv5QQr2pkpqvvfxKv_XlzyE8xe25n9paYKFfoZ_cqbRqYtdSINGyb9GoGIiqpSkfutq1mX4mK0Ic_w500-h500-p-l90-rj_jie174.webp",
+    "Ngô Kiến Huy": "https://res.cloudinary.com/djzchynal/image/upload/v1798403920/luvify/anh/LCdwr3qqfiQZDWKnY7-L68476lqH5s08zpwPBypSCzTHszGSuIdZ85J-qLrl6CTENlfYsn6xj1Q1hQ_w500-h500-p-l90-rj_nogdh5.webp",
+    "HKT": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/1DLsYqFtveu3rNIEUmMTscMihqAA034-_WhdQldBj7QVMlaePe3urKAuPMkNm8AsWz4Prlno-0zfzAFMYQ_w500-h500-p-l90-rj_hjsf7n.webp",
+    "Nguyễn Hữu Kha": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/PmS5p1sVJ9r6S1WGkW6bOy1iflmxLD15PRd-URoueOJnm08cdZmZ6XL12DIG_AFpiPifxelY1w_w500-h500-p-l90-rj_jdrb3m.webp",
+    "Đỗ Thị Lan Phương": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/AIdro_lwu9G4OxJjUSUmVIlQioezK0KYe4X-owdo3IBEmZro_Q_w500-h500-p-l90-rj_ubhyki.webp",
+    "Mai Ngọc": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/AIdro_nSW7BP04dKvC9tfcOapRAjkHJA4Ihl3RniOhzrVa1HkQ_w500-h500-p-l90-rj_xm4r4s.webp",
+    "BẠN CÓ TÀI MÀ": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/MpZrzSDVGz_YEejComSlmR4TcoFiClrIxZ3DidNwTjFbH5oxz_vsL7ZZ6W7pdK_rnsMItqC2Tax4t_4-_w500-h500-p-l90-rj_a4gipp.webp",
+    "Huỳnh Công Hiếu": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/5ZHuhYCR_jZ9CJgbwvOVLEOors6i_yTHVW6llQlZfpI_HEHoeiOqivELWP6CCjGXrGiczzLn_w500-h500-p-l90-rj_qagevs.webp",
+    "Cindy V": "https://res.cloudinary.com/djzchynal/image/upload/v1798403928/luvify/anh/mtyYQW6JL_ATvbmVBhEbvLPl5_WwmkvC9fcufe8oRTM6tSGe5gKk01Q_aKUPriSE58clVHjIQ2mIfzyA_w500-h500-p-l90-rj_uozn6i.webp",
+    "Yao Si Ting": "https://res.cloudinary.com/djzchynal/image/upload/v1798403929/luvify/anh/wnD9YT02ArHhoDUtiC9zJOT-FtMerJ0B3zqM3zkB0Y38TOf86g0oN5xl7uk-e9U50fHw6pE9Q36NxHU_w500-h500-p-l90-rj_nrove0.webp",
+    "Linh Cáo": "https://res.cloudinary.com/djzchynal/image/upload/v1798403929/luvify/anh/Ti3RMa_--BHKvPF4u7DIjbWjicrDOH2ytH5YS7VmPrd8jWrrlQGf3973bey_hdE9TXJ0UfpE_w500-h500-p-l90-rj_qycldg.webp",
+    "Võ Trọng Trí": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/5TYdYBWKPILHfx2JdfJ_C80GIlYwfYFL-n4e0e7_Xac04-XVLQUsZmJNYjBOCUTtIM1QIyrvM1ZJrOhA_w500-h500-p-l90-rj_tjt1ox.webp",
+    "HNGLE": "https://res.cloudinary.com/djzchynal/image/upload/v1798403929/luvify/anh/Qd44k62nTrk5X-eMiV4wmT1CRBBNi2N9az_LszXK0NqUDF3JO2fk6CAbbcNem61vIpbWoY3v4Q_w500-h500-p-l90-rj_mqfvv3.webp",
+    "Khắc Việt": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/lNVkw0U5EwV5JEvZi-52kN4PythX8aXH2V2QW4aiL4UNfh2ANtWt_itVVfbgXswAhG5IJGbKNA_w500-h500-p-l90-rj_kzshdh.webp",
+    "CSGM": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/sDQQ03ezj0HvGpYKpoipRIIPa7TbBdMwiCkCoaeQVqFcX9tdq1mbwMrMwyHC6nydFChahWUQvrxMAi0g_w500-h500-p-l90-rj_g5t6jb.webp",
+    "CaoTri": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/CvT0XhRm2Ptbs4sLWlGojSMRg7OU432VXJDZTmt1FHZjum3ldbSCk2Q3T_g4bD7kUgXKDFqok9q5Pg_w500-h500-p-l90-rj_ahmkt2.webp",
+    "Tinh Hà \"Say Hi\"": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/G-jZJ9VqRjYm4Cxg7V_KHt0eooaiTUXKNKCTGT0LExatSapaRyXawk042If_00uyQ3KO4S90G5R6aH7F_w500-h500-p-l90-rj_so5emz.webp",
+    "PiaLinh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/p96HCQFnJtGIXAVpXvkHChswH2SWTRq2yy-Yx_epqS_4aiGPzNVlavR_0-ipgJGGAllxdjr42P8_w500-h500-p-l90-rj_ghv7q4.webp",
+    "Lâm Bảo Ngọc": "https://res.cloudinary.com/djzchynal/image/upload/v1798403921/luvify/anh/SflCckxF0FN17SNa24hszgnRXKQ8KBrBuyWBlHq25PZ_LiU9KQKBBgpW2-VXExKkPuIOABU39QpA8nsqOg_w500-h500-p-l90-rj_c1czge.webp",
+    "Minh Cà Ri": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/H6_YslOw7rRuO7n6qhlAdhyHCO5zbslxsAgvYNQwQVm7tqyYq-P0Up3dBhxpA1kcSEYBxgQvagRrBkY_w500-h500-p-l90-rj_igz1g1.webp",
+    "Tokyo Square": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/VAnoiLiZ9a-WLTSTqufavOiKc_Vlv8BqvZS2rTQECo6BmEDv6yin1Nd0-ivwDGCSTcRuyI9LNjL60Esq_w500-h500-p-l90-rj_wqyhxt.webp",
+    "Nguyễn Hùng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/DNSLQvYyZ9izvkfwsm00NXzBZppQk7c8k9kC3ytOHyAicHXc7gToQYw2JkdfXnoNuwkSmpGb_w500-h500-p-l90-rj_mcjxwm.webp",
+    "Xanh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/SkEOxxqfkLxrnzNr9LqV5GbQizeoek93fLvk5Dzp75SzSl0Y_-rKKevonXixnGM5-0ZAh56do5Q_w500-h500-p-l90-rj_whbs9x.webp",
+    "Hyne": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/jCNVi1GjrU9h3zxT2T-zG4xKv9jST3TK4QP4ZuuNPhdF9lCmesetqjW27j7p3YXMZoHYcfJCzMdtf-U_w500-h500-p-l90-rj_myynii.webp",
+    "TRISNE": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/JzZS5N6bJC_Mp2zm1lpUxCCQJHpwCLIMtYhi-L8AVqFyv_fI5lmU-pzAxAR5KjbVdXjZRMkfEw_w500-h500-p-l90-rj_feeczd.webp",
+    "Quân A.P": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/LwZVGix9E-_Su5ZpZBFOD40EPQ5qKDNE2r3f3ECKKf_ZwvO8ha_gL4QH2HwKmGAhp6Mni8r_HSBgzhQ_w500-h500-p-l90-rj_pu8jnc.webp",
+    "Karen Mok": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/kgO7Ljz4DJzaJQLdvgVBuUJ3F5yv_nGMj81zu1jQNhv6jN8zSk29dOm47xMRoFiod328cIlx6aUgmBS6_w500-h500-p-l90-rj_u1eil2.webp",
+    "ViAM": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/SWF4i5VCbJbA1uBhOvJygETPo27Zv9ntyOiG7zx0BHpLIjnMKs0a_EjeKwsmeYgsHHTqRGOBVM6ylB8_w500-h500-p-l90-rj_xrclfq.webp",
+    "Em Ellata": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/glnXRRbDXLnFvSa1PsFGyIGt3lvcfFuDnqPHDDuyCr-MikWUBmD-bJj_iNURDUmcJ7d2Iu7q0A_w500-h500-p-l90-rj_q3zusq.webp",
+    "Ariel Tsai": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/oGLa7lSMiNTGFRke7nJAxyg-PIBnrOTPb-Ynmael_IuNAE6TV-JTF6urbA0fkfvpCG5IZjZvRXJJlKU_w500-h500-p-l90-rj_xi9xal.webp",
+    "Vũ Thịnh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403922/luvify/anh/TIYhMuxBWvNvoDSp059MEXVaRgEMqZvvayB0nSvSOwU2Zf7nyOulntQG6vL5t4FxRi3fLoihTHQ_w500-h500-p-l90-rj_schyad.webp",
+    "金琳": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/pH09X9oo8O5wgRldADjqipiTZ6D83tiR5-RgGZR3g8nvG4WN61c8AKsEeLGZYmork14wtp6FVeaBYnE__w500-h500-p-l90-rj_b25bd4.webp",
+    "Nguyễn Thạc Bảo Ngọc": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/DN517hF-NOXTg-IdKzGsZmhpOKD8JJlxJiqj7lzT57ArhGaqEjK5Ck_sLQ0pWMScI8Ce--wu_w500-h500-p-l90-rj_gt3jin.webp",
+    "NDMT": "https://res.cloudinary.com/djzchynal/image/upload/v1798403930/luvify/anh/YHR01fsyrKcPAMW4xeGUlSqUBWJXO6829R1AxvG_lF0thrl0JBNfo8YVTX9Un_diiWLGtNneL04Uuw_w500-h500-p-l90-rj_jw8mjx.webp",
+    "Thế Hoàng": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/FuVCa-ozkiH37ltE2jfUdI7UGJRpjkQw2jLg2BiAmZgaJjXl2GBJ8misAGtX8RVCt8oju7ff1hnT4U8_w500-h500-p-l90-rj_gh8oqp.webp",
+    "VƯƠNG BÌNH": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/a62LV0KwEUVwV7nADZ2irg_lxkf0gr0rhzA8tx_UeBuiolMhSiNqsH0YZ3yNPAVwhGwL_9xm_w500-h500-p-l90-rj_rigm7t.webp",
+    "Thazh Remix": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/4rY7tF5mpXcocM-7mm3fcc6GOn11JK-bPIQgvNq4RolHBP_FJiWsEmLh0lrF5vfxdahGYI24i_BH22olNA_w500-h500-p-l90-rj_f87m0j.webp",
+    "JayKii": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/OPMlnoq-eH3OhoTs5vleUYHJaCqV17Y6l0kPA7QK_OGRz0GH5Nvt7SBDN-t4qsflp2ZTYH_92A_w500-h500-p-l90-rj_b686hh.webp",
+    "Bích Liên": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/d2WWwuVILVFWTKjNKM_nXA8meWp3j43AM07-zFJkh4gK_8EMjmiKPPhKQMB-QphlK3bNWkaHuHLAfK58_w500-h500-p-l90-rj_broki0.webp",
+    "Westlife": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/GfL1-S_nOTqa6MvQQckMlBfdL3kAcrnUeJ_POXaVVjWMzAjrar3I1B-kvFDSil5tff1bbG3DCZfUXRUj_w500-h500-p-l90-rj_xelpvd.webp",
+    "Phạm Kỳ": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/I4aO6a-gX6AYyjOpyZd_Cbr5Lmjqfj1c57LcbwA-PBYhhB0HH0xQFmTYtLcRfEP4FaPAIFEvFL1qjQ_w500-h500-p-l90-rj_mltonp.webp",
+    "Tùng Anh": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/uQdlN9MNIjh50jNrtNy8_90qep8YLVYPEBmnE_-fQ-DULbqP1T_bbwqgMIfmLfkyUhJDoREs7_g_w500-h500-p-l90-rj_c4amat.webp",
+    "Binz": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/SPtWMm5k0wrYdi7BgCBGXsFxwjYbmV_MzlDyVgf4XchTepF0qANX0hF8iEvnmzgEOmoW_8Dnig_w500-h500-p-l90-rj_oyyl4c.webp",
+    "Quyền Pink": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/eSmmo-oIutmkl9FfbZKPFrhY9TcAhCQJKEmnavT1cn5u8nOJtSDNV5redl9t1OF_v8rde1NGx1bHq7Er_w500-h500-p-l90-rj_ehe3jj.webp",
+    "Duy Tuyên": "https://res.cloudinary.com/djzchynal/image/upload/v1798403923/luvify/anh/ocOKdiz_UNsWj23qHpSVUfZ65Kc5Oq0xo9sC3X1scFUDp2WkRhksc8vHdoOZld2y3nEyG0Z8fw_w500-h500-p-l90-rj_pid5jk.webp",
+    "Don Raemo": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/5_wr1uWcbRJ5oMtxiV2XjvOL5C-3-3xDTntO3fzsJkNLYVgrthABApApcfU31mFBuI93eSYkkg_w500-h500-p-l90-rj_q1qnaa.webp",
+    "Double X": "https://res.cloudinary.com/djzchynal/image/upload/v1798403931/luvify/anh/AIdro_n6gn7hai3Lmr1L7o5N3wSyyJyofOOMVTtzHnpyFILftQ_w500-h500-p-l90-rj_jmv9un.webp",
+    "Lân Nhã": "https://res.cloudinary.com/djzchynal/image/upload/v1798403924/luvify/anh/nvYOXoadVyJqL64nM-2IlpmOvDAQHfX0xCYB_SLwPw86F9mTmfouzUh7IgR-YwHHBFgRf9ZijBqk7KYV_w500-h500-p-l90-rj_gwkb8b.webp",
+    "H2O": "https://res.cloudinary.com/djzchynal/image/upload/v1798403932/luvify/anh/WwiHrfKX852NHmxntJEUeYOCWK3dHV4R33G2ZmSRbkgZUmTbkuUDBMZiC0VARSZgtklsjhCh_w544-c-h544-k-c0x00ffffff-no-l90-rj_twgumw.webp"
+  },
   "tracks": [
     {
       "id": "10cm-tell-me-its-not-a-dream",
@@ -7,7 +241,7 @@
       "title": "Tell Me It's Not A Dream",
       "artist": "10CM",
       "duration": "3:56",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.QalImwetMGrOjxVDAsYX2wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403933/luvify/anh/6_Wrg4zoOe0WPe_8cFgVzZtm9eTVLrhN1_1zhWDVDCCEU-sweemy6titSkpQy3bc0KCiX5YBOPpzi1aR_w500-h500-p-l90-rj_adfoit.webp",
       "region": "han"
     },
     {
@@ -17,7 +251,7 @@
       "title": "Heaven",
       "artist": "AILEE",
       "duration": "3:31",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.KGalixFOF_XEFf5FforJpQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_r5ch0s.webp",
       "region": "han"
     },
     {
@@ -27,7 +261,7 @@
       "title": "I Will Go To You Like The First Snow",
       "artist": "AILEE",
       "duration": "3:50",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.kRBWb0Kv7FUWUL2I45G-lwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403933/luvify/anh/wUOn8OqO8gW_PNK5D9vAAZWBQFwPj9G_mzJ2uNhoQlrYap-1auAI_cnDVwqfl4Tijw_Rac2kUvlsnmDKaQ_w500-h500-p-l90-rj_adwden.webp",
       "region": "han"
     },
     {
@@ -37,7 +271,7 @@
       "title": "보여줄게",
       "artist": "AILEE",
       "duration": "3:53",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.dWabymzmKPmXO2qyfjOcwgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403933/luvify/anh/7KFMh67edhw4eoS_SkS8x-fs0FxmNcKyA81FKffztkleh6Y55mnIAK0lasSjDCdQMhQoxG_gseOiac3V_w500-h500-p-l90-rj_r4uvk0.webp",
       "region": "han"
     },
     {
@@ -47,7 +281,7 @@
       "title": "저녁 하늘",
       "artist": "AILEE",
       "duration": "3:54",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.YNVIxdOEL2zi6eSHz26o0wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_ezkwiu.webp",
       "region": "han"
     },
     {
@@ -57,7 +291,7 @@
       "title": "再戰明天 - (劇集《再戰明天》...)",
       "artist": "Alfred Hui",
       "duration": "4:09",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.PWFsZOf0ILYUjfXEFjhEVQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_anet1q.webp",
       "region": "hoa"
     },
     {
@@ -67,7 +301,7 @@
       "title": "迷宮 - (劇集《拆局專家》主題曲)",
       "artist": "Alfred Hui",
       "duration": "3:08",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.mZ4FIndphOjGTQ8v9xJk9QHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_m3ggr7.webp",
       "region": "hoa"
     },
     {
@@ -77,7 +311,7 @@
       "title": "和你有些（劇集《靈戲逼人》...",
       "artist": "Alvin Ng",
       "duration": "3:52",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.tpQHe0N3chcQ4HGs0v68EQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_vttzz2.webp",
       "region": "hoa"
     },
     {
@@ -87,7 +321,7 @@
       "title": "1 Phút",
       "artist": "Andiez",
       "duration": "6:16",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.Pwbt9SM5ZLWZm0Dfp4XUzQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403934/luvify/anh/KpmjnCb_v8TEXckUoNL-ekLO1xOr2MgnSOy_JNutXZ-be9IaPaEGVwWsA-GFzV1-peGkzWEpSVlP7V7o_w500-h500-p-l90-rj_d0cqc6.webp",
       "region": "viet"
     },
     {
@@ -97,7 +331,7 @@
       "title": "Suýt Nữa Thì",
       "artist": "Andiez",
       "duration": "4:46",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.df-kdKU3-6fnmnkUd-vNxAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403934/luvify/anh/nGC6e68z7Sb3ZnFv2oE0OsyMmMqrhEOTh7v4Fbpk5Y-hNiIBKv7d5o3AgpYGPz5ZKjlNYI_DvWd_qJsm_w500-h500-p-l90-rj_zyiimg.webp",
       "region": "viet"
     },
     {
@@ -107,7 +341,7 @@
       "title": "一家人 (劇集《下流上車族》...)",
       "artist": "Andrew Lam, Aeren 文凱婷",
       "duration": "3:57",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.Gp_C5gYAyQxS0wACEiiaiAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404039/luvify/anh/OIP_wcu0w5.webp",
       "region": "hoa"
     },
     {
@@ -117,7 +351,7 @@
       "title": "그리워 그리워서 - 라온Ver.",
       "artist": "Beige",
       "duration": "3:35",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.ypTxqTvO5opqd02OHHOHTQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403934/luvify/anh/_zWr5L-OwejtYwNHlzZ_s9S3bF-DZ5HcmpokkaReNXNiETjLydGS9TCH1zZl1oRry333sDNC9i0rwBkT_w500-h500-p-l90-rj_z5eddt.webp",
       "region": "han"
     },
     {
@@ -127,7 +361,7 @@
       "title": "年少無知 - (劇集《天與地》片...",
       "artist": "Bowie Lam, 陳豪, 黃德斌",
       "duration": "4:51",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.FZ3bs7g2f39BgBSxfK8liwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403934/luvify/anh/eFyKQptxXSLRIvSQrnioqPmYWIUbcYd383oYfYAUzZYClYZLz_7I24kB79nbHIASTzq4bEduPffP2GQl_w500-h500-p-l90-rj_apawiu.webp",
       "region": "hoa"
     },
     {
@@ -137,7 +371,7 @@
       "title": "The Reasons Of My Smiles",
       "artist": "BSS",
       "duration": "3:34",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.xFLhXVAEp_0Tve_fGNVHZAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403934/luvify/anh/r9o5gyrnuKtEYN19iaff-iKOCUJYByyo8y9nyon4EvqkIgj-_Sd0MedAvoER9FaV5Pvu3a4lnMGJg6tu_w500-h500-p-l90-rj_swyibz.webp",
       "region": "han"
     },
     {
@@ -147,7 +381,7 @@
       "title": "Từng Ngày Yêu Em",
       "artist": "Bùi Trường Linh",
       "duration": "3:41",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.0vbPdEHlXupdBKcClqf7GAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403935/luvify/anh/WLpPWf67X5e-dOUe2WtXSPnnnMiVwv2NdI4DOF7BRbr3rvaSqd-5ewUvFCo_-ReiFQ3MmpZLaAbSTPwY_w500-h500-p-l90-rj_bpmiie.webp",
       "region": "viet"
     },
     {
@@ -167,7 +401,7 @@
       "title": "Hẹn Một Mai",
       "artist": "Bùi Anh Tuấn",
       "duration": "4:39",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.MiIsN8cjLiVjeLKI_q9jdQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403935/luvify/anh/eMH5uux4gowNBHWGQpQelfMKZdTyngqXa2stjDwpNOf4c3ewhi3TTPye3l_c_4U9mbtnGK0vWO3RZ-U_w500-h500-p-l90-rj_s6k3hd.webp",
       "region": "viet"
     },
     {
@@ -177,7 +411,7 @@
       "title": "Mashup Đã Sai Từ Lúc Đầu, Cạn Dòng Nước Mắt",
       "artist": "Bùi Anh Tuấn",
       "duration": "6:28",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.dH3vTdyfIEPhmf0X1aYqVgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403935/luvify/anh/k4QFvogcdR2phRJrJPORx6SRCdtEIH0zORJQzGb9nqYuHdYAgaXiqtyQnoifOlnyu7RqlIvHhj1q8VY_w500-h500-p-l90-rj_huoxsn.webp",
       "region": "viet"
     },
     {
@@ -187,7 +421,7 @@
       "title": "Mơ Hồ",
       "artist": "Bùi Anh Tuấn",
       "duration": "5:55",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.PVn2m98gjvwPboFtKDrrbwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403935/luvify/anh/7yAw440C_KqIdhKLC2wojd-T3P-I8HCvipecetyDUBb6HVvi15rbdHUW35_ET_9C75kz5ogmI62tEYUt_w500-h500-p-l90-rj_ceif9i.webp",
       "region": "viet"
     },
     {
@@ -197,7 +431,7 @@
       "title": "Nơi Tình Yêu Bắt Đầu",
       "artist": "Bùi Anh Tuấn",
       "duration": "4:36",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.QtIs7zXJLvlzWarcpmVxnAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_l2c4vg.webp",
       "region": "viet"
     },
     {
@@ -207,7 +441,7 @@
       "title": "Never Be The Same",
       "artist": "Camila Cabello",
       "duration": "3:49",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.Qawk0UusyNqh2MzxVLy1gQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403935/luvify/anh/N-ySZ30yckJPupohKKs4YKCUY9_RHqXNQoW2gueKysKxF3plbJOhYSCIYkzE8Q77Kf6cTJlV15Q-zW-5rA_w500-h500-p-l90-rj_jeqhys.webp",
       "region": "quoc-te"
     },
     {
@@ -227,7 +461,7 @@
       "title": "Go Away Go Away",
       "artist": "Chanyeol, Punch",
       "duration": "3:50",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.uePbC8fzab3WueE1kWr4PwHaFj?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403936/luvify/anh/c06KJ3d3v5DohtryKNxK2YMnPAl-vfawMwvpBkZFTfNesthsFy-9e7or33FdjuwXUOz6PhkSbSei7cH2_w500-h500-p-l90-rj_ujd9zf.webp",
       "region": "han"
     },
     {
@@ -237,7 +471,7 @@
       "title": "Stay With Me",
       "artist": "Chanyeol, Punch",
       "duration": "3:17",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.2iAt26ueevwa5s3SMxXH7wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403936/luvify/anh/IblAAQlEPum0VIzz5iAQyzMg_9rpNkSC1EEAniX1SA6KzaeblWIHsESN-asRTxDvQXrJb1MyrKuovR1n_w500-h500-p-l90-rj_wk131a.webp",
       "region": "han"
     },
     {
@@ -247,7 +481,7 @@
       "title": "For You",
       "artist": "Chen, Baekhyun, Xiumin",
       "duration": "3:17",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.1_81DDd40Ej0CapUd47fLQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_de6mx1.webp",
       "region": "han"
     },
     {
@@ -257,7 +491,7 @@
       "title": "Everytime",
       "artist": "Chen, Punch",
       "duration": "3:10",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.yB2lRYykPjwJrF4fY08WRQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403936/luvify/anh/dbyYAZ0w7NzY7cZsEiSVy3L_lnVEinYGywfbqWAY9Uk1vb9k5Z21Rxc3ycDIAu_4x_tTQ5DgWLPk-0Wt_w500-h500-p-l90-rj_l6z19i.webp",
       "region": "han"
     },
     {
@@ -267,7 +501,7 @@
       "title": "Beautiful",
       "artist": "Crush",
       "duration": "3:51",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.KcdrdjeDxXf5OnTRw6JOigHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403936/luvify/anh/fkaXfvQRr-qceFm8thLEZV_NG1Y5_9OxTMHU6ZZimTTRTmnuvSBnL6DnPsPpmrdHo2u_RnUVyVibN6c_w500-h500-p-l90-rj_zbq2ug.webp",
       "region": "han"
     },
     {
@@ -277,7 +511,7 @@
       "title": "Love You With All My Heart",
       "artist": "Crush",
       "duration": "4:04",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.OMFIyP-HB32788H4CAXTAQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403936/luvify/anh/H-gyBdEhpLyG7Y8HErPTYNUzzJ9niMCRXASuRWGbarQv9KuN0Iv1ZTu4JYHlcx3n9pO-QZOqpQZYhlJzew_w500-h500-p-l90-rj_eberjs.webp",
       "region": "han"
     },
     {
@@ -297,7 +531,7 @@
       "title": "우리 사랑했잖아",
       "artist": "Davichi, T-ARA",
       "duration": "3:33",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.lqnh01DUYe4TLxHkaGWNLAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_iheut6.webp",
       "region": "han"
     },
     {
@@ -317,7 +551,7 @@
       "title": "Cry On My Shoulder",
       "artist": "Deutschland Sucht Den Superstar",
       "duration": "3:56",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.pQG49UYYQqQ7beGOkKoBOQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403937/luvify/anh/qfomE8HiymfKkaP-kR1xKx_qqXGX2Bs65RoMHhg4RJc5MZzp8lxv9lzhP2vN7WaDO-kcYimvFfUtLJM41A_w500-h500-p-l90-rj_sorz8x.webp",
       "region": "quoc-te"
     },
     {
@@ -337,7 +571,7 @@
       "title": "긴 밤이 오면",
       "artist": "Eddy Kim",
       "duration": "3:47",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.NqUtyTO70MtLdpx58dHeigHaHW?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403937/luvify/anh/RET0y8J9LcJPUxg3ou3htCQ66wkMvJU9KVJaibOhlDBPkZ4nTxfVNUkpsmdudVVMDm0gFeKgax6oHr1C6g_w500-h500-p-l90-rj_ljovhy.webp",
       "region": "han"
     },
     {
@@ -357,7 +591,7 @@
       "title": "围墙 - (劇集《仁心解碼II》主...",
       "artist": "Edwin Siu",
       "duration": "3:32",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.PyRxRTOQLyT1cXdGL6OFigHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_jqfwbr.webp",
       "region": "hoa"
     },
     {
@@ -367,7 +601,7 @@
       "title": "Love Me Like You Do",
       "artist": "Ellie Goulding",
       "duration": "4:13",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.TLsGHrJTjYW2jJPPHrpzTQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403937/luvify/anh/V5ZNxBoj3CZYMask5irKCM5_CGfw5G0WoE2R7wK1WZz6AR5IvLwTQ1aV6akmoc81bJRaVwzY59mmQHjV_w500-h500-p-l90-rj_a3jhey.webp",
       "region": "quoc-te"
     },
     {
@@ -377,7 +611,7 @@
       "title": "Love The Way You Lie",
       "artist": "Eminem, Rihanna",
       "duration": "4:23",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.fDGz5hGN5Na7P2GGmoW_6AHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403937/luvify/anh/IUuZFSUqFLMQlejTtsnLM_cB16A0T1g-savL7DYbWz5NFh2-DOw5-v9_PREJt9keX48NSan-8yUQCPM_w500-h500-p-l90-rj_aswiug.webp",
       "region": "quoc-te"
     },
     {
@@ -387,7 +621,7 @@
       "title": "Can You Hear My Heart",
       "artist": "Epik High, Leehi",
       "duration": "4:05",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.LkhlEnUZHzfV5onUbIVsMAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_lc54vf.webp",
       "region": "han"
     },
     {
@@ -397,7 +631,7 @@
       "title": "Dù Cho Tận Thế",
       "artist": "ERIK",
       "duration": "5:01",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.xsKIuDYZkO-8kd0ijzt0jAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403937/luvify/anh/NZg_HmwBDBO5bNsB-aaNBOeLz3BaBiPEdxEkktbyzF49Jr0fIxE7534jYD2x5z8YWADom9-xMM2miR_t_w500-h500-p-l90-rj_hc9dmb.webp",
       "region": "viet"
     },
     {
@@ -407,7 +641,7 @@
       "title": "此時此刻 - (劇集“名媛望族”...",
       "artist": "Fiona Sit",
       "duration": "4:08",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.nydb7cmBZ_Lj8MzdCrMWEQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_ilq9jv.webp",
       "region": "hoa"
     },
     {
@@ -417,7 +651,7 @@
       "title": "That’s So True",
       "artist": "Gracie Abrams",
       "duration": "2:46",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.LFGlnCYMRLUxF8xpcra2ZwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403938/luvify/anh/-8gK7GVBtjUP88UJO7xqeHZlOyr06lubtB_KOlOqqsqu4sLxEAIb9RIan-HnGdBrStLeLGIZaz-Dmsl4_w500-h500-p-l90-rj_b1ywp8.webp",
       "region": "quoc-te"
     },
     {
@@ -427,7 +661,7 @@
       "title": "You Are My Everything",
       "artist": "GUMMY",
       "duration": "4:01",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.IvfxuY5KH3DEypscWOSUwgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403938/luvify/anh/NeGBBY3GesC1yT8aZ_gHCdSZrX43bSKuzxJEAlt5JOjKhg9o3WujVRgPaD2z8r4NFKIzOKdE771tqW4qyQ_w500-h500-p-l90-rj_bhvvip.webp",
       "region": "han"
     },
     {
@@ -437,7 +671,7 @@
       "title": "從未說起（劇集《跳躍生命線...》)",
       "artist": "HANA",
       "duration": "4:08",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.TryyvzBhL4CxEAZDrUDvGwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_chpctc.webp",
       "region": "hoa"
     },
     {
@@ -447,7 +681,7 @@
       "title": "Round And Round",
       "artist": "Heize, Han Suji",
       "duration": "3:21",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.MN0vGkKrxYlXtIKR2uW7TAAAAA?pid=Api&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403938/luvify/anh/10k2q4-W7uQUNYLdVKeU7Ks-XPjlDVfjkg5xzgpTvLZHcSg_I4VcHHgrmjGEvmXYHVE1T8l1NhQRNVo_w500-h500-p-l90-rj_pjmepi.webp",
       "region": "han"
     },
     {
@@ -457,7 +691,7 @@
       "title": "Hold Me Back",
       "artist": "Heize",
       "duration": "3:54",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.nDGBFieOkFurL_oYcdPibQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403938/luvify/anh/q4reT7vLSVNTL2kKUslXqv9FmVHREl7uzeiONIuB7HZN8XKcsIIj5xRZHWaC7P56WKt_9fJc2JIkLCA_w500-h500-p-l90-rj_rf4hlj.webp",
       "region": "han"
     },
     {
@@ -467,7 +701,7 @@
       "title": "On Rainy Days (2021)",
       "artist": "Heize",
       "duration": "3:50",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.hytRxmaj2ywF8ATj5xeTbwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403938/luvify/anh/piEIi2ww1VU3HHZ3U7i2lZUHVCaRR__S-2zEm0iU-P64-mCIfmoaNnMMhCeWHa197xB07EcslZGXHeE_w500-h500-p-l90-rj_sadcts.webp",
       "region": "han"
     },
     {
@@ -477,7 +711,7 @@
       "title": "내 맘을 볼 수 있나요",
       "artist": "Heize",
       "duration": "3:46",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.63ihIL-uO6TIvUFM5_0qFwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403939/luvify/anh/Vvaasf5x0AwKPZlPgTK3ulnJW2jLHg5WKE8zaJSJ2Escr16fVlp9PwFPRfiQjEOtq830flAFefyTat6z_w500-h500-p-l90-rj_affwfb.webp",
       "region": "han"
     },
     {
@@ -487,7 +721,7 @@
       "title": "Gặp Nhưng Không Ở Lại",
       "artist": "Hiền Hồ, Vương Anh Tú",
       "duration": "4:49",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.I2jb5KAdWQYi5eekw5wE0gHaD5?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404040/luvify/anh/OIP_oamwki.webp",
       "region": "viet"
     },
     {
@@ -497,7 +731,7 @@
       "title": "Rồi Người Thương Cũng Hóa Người Dưng",
       "artist": "Hiền Hồ",
       "duration": "4:46",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.pVFjYk7dYL5ue9yEEgPrTQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403939/luvify/anh/jSVDCXq89ZR9KBxZJV18K-ldtZGUUYxLW7qiexXKd96A2vrLaG803-CQkfJDfekBWPvd18wHho0DODCP_w500-h500-p-l90-rj_uz2huf.webp",
       "region": "viet"
     },
     {
@@ -507,7 +741,7 @@
       "title": "Hoa Nở Không Màu",
       "artist": "Hoài Lâm",
       "duration": "5:41",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.mKKepUAOCOBLyLPgLF-3DwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403939/luvify/anh/KnieStgLO3uNK4HwF4byDb-h9TvUFvg4ztIECr1DmVgXeGk7k_SyaXtcF6M9EPZh8PtRtwK_GQR3ypdk_w500-h500-p-l90-rj_s4zqgi.webp",
       "region": "viet"
     },
     {
@@ -517,7 +751,7 @@
       "title": "Như Những Phút Ban Đầu",
       "artist": "Hoài Lâm",
       "duration": "5:59",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.Yeuj_wfxeRMLG4aNiwaPagHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403939/luvify/anh/DwC1ZgNcv61Sjka8u137Ktlov2E6ms0vYzfyk5bJfIGMF8WrNYwk6-DsYenxc4LaFhoOE_jN_hAPHFs_w500-h500-p-l90-rj_dv4zq7.webp",
       "region": "viet"
     },
     {
@@ -537,7 +771,7 @@
       "title": "真相 - (電視劇「天眼」主題曲)",
       "artist": "Hubert Wu, Alfred Hui",
       "duration": "3:18",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.yp9_vBQEjoLPQuw8ucQMjwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_fk2zv8.webp",
       "region": "hoa"
     },
     {
@@ -547,7 +781,7 @@
       "title": "棋逢敵手 - (劇集「點金勝手」...",
       "artist": "Hubert Wu, 徐子珊",
       "duration": "4:20",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.sa8dmIIJ52mJLdvJ_w5-BwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_wftnwn.webp",
       "region": "hoa"
     },
     {
@@ -557,7 +791,7 @@
       "title": "凡人不懂愛 - 劇集《降魔的2.0》...",
       "artist": "Hubert Wu",
       "duration": "4:39",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.1SBDAxMdgaaPGL8kpnvTGQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_ntzppn.webp",
       "region": "hoa"
     },
     {
@@ -567,7 +801,7 @@
       "title": "到此一遊 - 劇集《降魔的》主...",
       "artist": "Hubert Wu",
       "duration": "3:26",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.n2qdPFnfflPTHHv2xDNl7wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_pit4c3.webp",
       "region": "hoa"
     },
     {
@@ -577,7 +811,7 @@
       "title": "十字路口 - 劇集《降魔的2.0》...",
       "artist": "Hubert Wu",
       "duration": "3:41",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.lLFM--EPtbcZZMBzZZ-1RgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403940/luvify/anh/zfndShZF1AlmTEl691xEJX1rRrNs1J1n3nXfap_4M2u0wspNSgUVW2Aa_3CKsL6caJec5UB6UiI1wL0_w500-h500-p-l90-rj_gzk4zb.webp",
       "region": "hoa"
     },
     {
@@ -587,7 +821,7 @@
       "title": "天地不容 - (劇集“殭”片尾曲)",
       "artist": "Hubert Wu",
       "duration": "3:14",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP._pdv124Ok0Y0iTCzyzmS6QHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_mf6svj.webp",
       "region": "hoa"
     },
     {
@@ -597,7 +831,7 @@
       "title": "逆襲 - 劇集《逆天奇案》主題曲",
       "artist": "Hubert Wu",
       "duration": "3:26",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.P47N_KA7SlxKG0DOVsgtJAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403940/luvify/anh/SPtRDaVudyJDLdQZTfwopwBUUx19JTMR7wC_kRsqh7lTTIwZdqZiUO2wJZA06wDqQWx-55__oP2URvw_w500-h500-p-l90-rj_pn7gc8.webp",
       "region": "hoa"
     },
     {
@@ -607,7 +841,7 @@
       "title": "Hello",
       "artist": "Huh Gak",
       "duration": "4:14",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.Nc_anJTcw7gYWoIGq3_TYAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403940/luvify/anh/vW7A_5XvH3mMtZy3I_GWici2NaMwD5pEIf0ANKi5XyBFnl1cDyHMDQ-eCtzAyHYx4xWGL_V4IJkF9kR5_w500-h500-p-l90-rj_uxvogi.webp",
       "region": "han"
     },
     {
@@ -627,7 +861,7 @@
       "title": "Tháng Mấy Em Nhớ Anh?",
       "artist": "Hà Anh Tuấn",
       "duration": "6:10",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.9Sny5_94GpYm2wX8Z27sGwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403940/luvify/anh/Ur33W0oRzA5js2LOAEnroQdUPrXfliQkVD-w3ljlTkR154cpXNY_k1JAGc5ifZ718w-h8ROeEO-Kox8_w500-h500-p-l90-rj_nh48b1.webp",
       "region": "viet"
     },
     {
@@ -637,7 +871,7 @@
       "title": "Tháng Tư Là Lời Nói Dối Của Em",
       "artist": "Hà Anh Tuấn",
       "duration": "5:10",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.WgCNnNSKuZJCTtXPc3pS7gHaD4?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403940/luvify/anh/0uxxAGUpAI7IOqGsCaPSzxyw2ZaRmN0Fn8gf3u1yaUx0SzVSgjZ_wL3UhQfU4O0Mt6dYMFAYhqTxMuTP_w500-h500-p-l90-rj_td6vfs.webp",
       "region": "viet"
     },
     {
@@ -647,7 +881,7 @@
       "title": "Fallin'",
       "artist": "Isaac Hong",
       "duration": "4:17",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.Uva2A-rfpIK0HSWQocraqAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403941/luvify/anh/ved5_EBZqjsAKjW_h0WMA7xE4SM33jsnel3q_iE15z6mLeYZXEz-0b_QiqbdjUtsYeGZ5u-c2fInr0U_w500-h500-p-l90-rj_aocwzg.webp",
       "region": "han"
     },
     {
@@ -657,7 +891,7 @@
       "title": "Câu Trả Lời",
       "artist": "J.ADE",
       "duration": "3:57",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.UInX8V6bWWo54IpgCbuFZwHaD4?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403941/luvify/anh/e79iLwC-pdkKijkFoAR7PIUU9w2a8uzqhCWMLr4C-lbTXTlu5vL8UPNJnItVCaEoZNrSylBE1NDhy5Dt_w500-h500-p-l90-rj_fn7kd0.webp",
       "region": "viet"
     },
     {
@@ -667,7 +901,7 @@
       "title": "續集 - TVB電視劇「On Call 3...」",
       "artist": "Joey Yung",
       "duration": "5:19",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.2ZOH3EADg4Gat8wTOHThiwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_cmryla.webp",
       "region": "hoa"
     },
     {
@@ -677,7 +911,7 @@
       "title": "Giá Như Em Nhìn Lại",
       "artist": "JSOL",
       "duration": "5:34",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.Xy9mUgnQut_qEpF1RsspSwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403941/luvify/anh/B2383BOpwfDBdLTqWQB9pb38EfJ5KE5iTjHXAcXXypTkmIk60SZlN8kJ8_jBkHRBFhEJ7mXlhcpVZKFS5w_w500-h500-p-l90-rj_m4pilu.webp",
       "region": "viet"
     },
     {
@@ -687,7 +921,7 @@
       "title": "If It Is You",
       "artist": "Jung Seung Hwan",
       "duration": "4:33",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.7sF838qbN0jpjVOC8ALa9QHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403941/luvify/anh/OcMWcg_afQQsxeaUmTCvKB9lcxjiDEkS6Nquki3lkW3WQuyI4djdsVgGRPWJr-sknaMuDYTxQZEx0jYj_w500-h500-p-l90-rj_evblnc.webp",
       "region": "han"
     },
     {
@@ -697,7 +931,7 @@
       "title": "Wish",
       "artist": "JW",
       "duration": "2:57",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.TgUezi0KpWFFKhp3MtB73wAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403941/luvify/anh/aaO7KtgX7_Pf6eQoiWfhpbqRwkfUCPx8oyps7AWC7M2A6jFxd0YxXMOGVmjjnjmZX7DdieVkfYmpoC8_w500-h500-p-l90-rj_pngrpp.webp",
       "region": "hoa"
     },
     {
@@ -707,7 +941,7 @@
       "title": "Talk Love",
       "artist": "K.Will",
       "duration": "3:37",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.K9czCDrWLRO2yf6z73PNVwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/zPCGMzo72AV1dt40vX3vtvsxp8b7r0-dHc91KrfrwW_6RQuUhVj3IWdktZOlPnqBy7hOJW0r9uV6vN2kag_w500-h500-p-l90-rj_rdsq6t.webp",
       "region": "han"
     },
     {
@@ -717,7 +951,7 @@
       "title": "Để Tôi Ôm Em Bằng Giai Điệu Này",
       "artist": "Kai Đinh, Min, Grey D",
       "duration": "4:30",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.UvvLLy_7O9B4OjFtb4isewHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/5YlR5LLtBXl2W5qqC9D_HpVm8CR7bkK9wfRe70jvcocZt6zhg4mbnqX0e6BdOKQlWiyoaDGc2p56AHY_w500-h500-p-l90-rj_z3mjcc.webp",
       "region": "viet"
     },
     {
@@ -727,7 +961,7 @@
       "title": "Miss You",
       "artist": "Kim Bumsoo",
       "duration": "4:04",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.Xd6AXWJi9ms8dDFP3L50dQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/wsATpT3L7TapA3eLJfI4HNylCQdOF-0tUQeFHHYkvbxi-BuavG7neAM3CElui3Rc2Iuce5jFSZDL8u4_w500-h500-p-l90-rj_dzkxbo.webp",
       "region": "han"
     },
     {
@@ -737,7 +971,7 @@
       "title": "한 남자",
       "artist": "Kim Jong Kook",
       "duration": "4:18",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.vF43xdinvCoK1SXf1Y6oEgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/mSWgbrikrk8ySXkFMJ37Be-vNlRAXHNOIGZg8goILNq--JTFy7ZvSu1zRRa1WdbfE_EFN5apHmijgTc_w500-h500-p-l90-rj_dvqjft.webp",
       "region": "han"
     },
     {
@@ -747,7 +981,7 @@
       "title": "From Bottom Of My Heart",
       "artist": "Kim Na Young",
       "duration": "3:56",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.7clhrohW-qsZX4StD6j7YgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/4PjjD4f6-wol09RFe3nZ7aXf7eyp_NJcDFz3fqGfEe4FqKdI3kb2tGN38dl1Tf3G7fU6O7eg0ppeo3xj_w500-h500-p-l90-rj_vpltww.webp",
       "region": "han"
     },
     {
@@ -767,7 +1001,7 @@
       "title": "Say Yes To Heaven",
       "artist": "Lana Del Rey",
       "duration": "3:29",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.kSO7PXd1WdkjwGxJ35CgWwHaEo?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403942/luvify/anh/4QWRsTLkSP1wkXr-TDXpHqormyAGqv1gLXqI-lIU4hzflkYVHBrG0x0nRzoipXaiBGD4rOhlnSILim0-Wg_w500-h500-p-l90-rj_bt0hap.webp",
       "region": "quoc-te"
     },
     {
@@ -777,7 +1011,7 @@
       "title": "Jumping Machine (跳楼机)",
       "artist": "LBI利比",
       "duration": "3:22",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.jGdARsahpdxHzIhqIV9WLAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/Fbc9ZFdd91MCJnEj4fXOZWTyy3qaumFsM8PeaKntN6-9PtfGZiM3GmOKSQKvQb4W-I-ofIGixKxcDjhosA_w500-h500-p-l90-rj_pkdsgg.webp",
       "region": "hoa"
     },
     {
@@ -787,7 +1021,7 @@
       "title": "My Love",
       "artist": "Leehi",
       "duration": "3:41",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.wz89qGeYRoaaRKo9IE5lAwAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/tbAALQrm5r9hAcyinceU-blhxTFaMD6UbGm07W-eza77VrZNO1i5P5whMJSuMkatkrheWAixL5THzxC__w500-h500-p-l90-rj_hqkpex.webp",
       "region": "han"
     },
     {
@@ -797,7 +1031,7 @@
       "title": "義海豪情",
       "artist": "Leo Ku",
       "duration": "3:40",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.a4N9HYrMDwYv5t7Oy4H0gAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_mxyuy5.webp",
       "region": "hoa"
     },
     {
@@ -807,7 +1041,7 @@
       "title": "大愛 - (劇集《大藥坊》片尾曲)",
       "artist": "Linda Chung",
       "duration": "4:17",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP._HpOtN2_uxaRbTs6OeRNoQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_uv84ta.webp",
       "region": "hoa"
     },
     {
@@ -817,7 +1051,7 @@
       "title": "Say Yes",
       "artist": "Loco, Punch",
       "duration": "3:39",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.YX1u1aRAAq-LEelPTlA49QHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/6ULl_SSLe_5eNOr6mZ95XDVatqMawGRufTcpXoNpZyP9pbEgPpXJ9R5AOWD8SmeVPJdqD6Lzye7ENEVI_w500-h500-p-l90-rj_d8gezu.webp",
       "region": "han"
     },
     {
@@ -827,7 +1061,7 @@
       "title": "Cảm Giác Lúc Ấy Sẽ Ra Sao",
       "artist": "Lou Hoàng",
       "duration": "4:15",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.htCnDE7os70P1Vtnv-yVvgAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/FgKWsL6jxEnZfrqDdtp_ynxzxbIdyaSw9z1U3rM8rtO_oiHvQj2bxcDIy1b4fO5JZztRcrI_-iFThE1q_w500-h500-p-l90-rj_zichos.webp",
       "region": "viet"
     },
     {
@@ -837,7 +1071,7 @@
       "title": "Là Bạn Không Thể Yêu",
       "artist": "Lou Hoàng",
       "duration": "4:31",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.7oWPcvRNXQ12HZMI8P93AwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/4YvyheqS59l-XXTyVRhu3bZSzINWqh_hgE17GB-XSkBK27-HnCuV2fBCtK1nEYHtWnppwdeRzkG1aTiCJQ_w500-h500-p-l90-rj_tbfjyu.webp",
       "region": "viet"
     },
     {
@@ -847,7 +1081,7 @@
       "title": "Mình Là Gì Của Nhau",
       "artist": "Lou Hoàng",
       "duration": "4:55",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.fNpC8PKOFkbLzcenR9xjHgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/lHZHJbbSNtPUdOBnoUe1ZEv6Ov_SFKC9rTW2g0_un20awxAn_FmeWlhcaSIwjsvFBEfk31aX0q3fvAv5Iw_w500-h500-p-l90-rj_sty8qq.webp",
       "region": "viet"
     },
     {
@@ -857,7 +1091,7 @@
       "title": "Yêu Em Dại Khờ",
       "artist": "Lou Hoàng",
       "duration": "4:30",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.HvrMfz91hm5DhLmcozgrkwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/_liw0Wm7qQ804yJq2Ds7FDxbstyaUsR76ED-D_EEgaKXYjntVBTBJkp0augKF4sKW-L2yulZVet78S8_w500-h500-p-l90-rj_axfmcc.webp",
       "region": "viet"
     },
     {
@@ -877,7 +1111,7 @@
       "title": "My Destiny",
       "artist": "Lyn",
       "duration": "3:52",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.8_u3f2LlLHJTesSrNAUl5AHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403944/luvify/anh/hA4KFzj2W2rsGxjoNLcIExV9VClRYHTYAB9-lkG5BA7GSj53k9RptvjAC4ebG-YvL2PGVr9XzPI8o8G4GQ_w500-h500-p-l90-rj_bejrxt.webp",
       "region": "han"
     },
     {
@@ -887,7 +1121,7 @@
       "title": "Ngày Mai Em Đi",
       "artist": "Lê Hiếu, Soobin",
       "duration": "3:47",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.-TlpgOZsG4tsGCM48BEKiwHaHd?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403943/luvify/anh/y6OOfdQnCRt9SRH96mu9kOrgbNc4hAohQy6Q-eFQ8MBeqa1p1k7SDlKcwLR2DIbeLj8TDjW-b7fKtvWjRw_w500-h500-p-l90-rj_zkcsxr.webp",
       "region": "viet"
     },
     {
@@ -897,7 +1131,7 @@
       "title": "Once Again",
       "artist": "Mad Clown, Kim Na Young",
       "duration": "3:56",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.cyUd5_FgfibIe7nd0mJOxAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403944/luvify/anh/hhuFB5tdEuv0fjE2TPL9kfyOdEsKv7zKInjK1phwmmYZ2p3wDBFz6G-JXGP4SNlHAXWIgF9NGyGB_PXK_w500-h500-p-l90-rj_ychq1i.webp",
       "region": "han"
     },
     {
@@ -907,7 +1141,7 @@
       "title": "Sick Enough to Die (Feat. Mellow)",
       "artist": "Mc Mong, Mellow",
       "duration": "4:29",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.C4AkEv14plnV43f6LK979wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403944/luvify/anh/pvshZoetSKVqFwH3owPTuhr_2gdvOahgLOJtlxOG0OP9Kcb1z8Ry84-srrgjDZlBOZsAQRaDYlUq8KE_w500-h500-p-l90-rj_ghijon.webp",
       "region": "han"
     },
     {
@@ -917,7 +1151,7 @@
       "title": "童话",
       "artist": "Michael Wong",
       "duration": "4:06",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.M1Ieb8LqvSfj8yYNcblNVQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404041/luvify/anh/OIP_yvqa7n.webp",
       "region": "hoa"
     },
     {
@@ -927,7 +1161,7 @@
       "title": "11:11",
       "artist": "Miina, RIN9, Dreamer",
       "duration": "3:57",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.sf7tY_U2mJ-2xNEdul9fMwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403944/luvify/anh/xLZVOdxlR7RgO17KdW38JLD-co63LrtM_ViD9oqawMQfYaaNwMdVAeLXMgyp92hNUn5BHpvI9P6ajUw__w500-h500-p-l90-rj_ergzlu.webp",
       "region": "han"
     },
     {
@@ -947,7 +1181,7 @@
       "title": "Không Bằng",
       "artist": "Na",
       "duration": "4:13",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.c5FurBUTTEawLkasq322KgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_z8atyu.webp",
       "region": "viet"
     },
     {
@@ -957,7 +1191,7 @@
       "title": "Memory Of The Wind",
       "artist": "Naul",
       "duration": "5:08",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.dqTWdkF10QqARf5PkBOh0gHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/7ov5PFNGZbeUQCT119nP8onOm2I7DWZxhnFc1rP_uxpDvHYKITqwZzeiH1Nw9flPLLrk8IN1I43mtmkivg_w500-h500-p-l90-rj_abzjvm.webp",
       "region": "han"
     },
     {
@@ -977,7 +1211,7 @@
       "title": "Cô Ấy Nói",
       "artist": "Ngô Anh Đạt",
       "duration": "5:02",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.T2_gxjIJ8tDQrsUYoiRoWAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/LN4IOCzNrJpo_dktMhMXV3RbkaZOLvo7qqg-UHhLMwIewXpalHV0swIv1IDPDDZ3If4G4nXjkOvb3KU_w500-h500-p-l90-rj_zuztyt.webp",
       "region": "viet"
     },
     {
@@ -987,7 +1221,7 @@
       "title": "Ôm Em Lần Cuối",
       "artist": "Nit, Sing",
       "duration": "4:04",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.1jPMmnWcI8xoexROb8kqPAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/s42ocah8oTq4sZ67b_niJyBGpqeLmTEfD1E00qA66JsnsmUnEmHrGtaVOMx4pLtNusDzkTZswhFPm0k_w500-h500-p-l90-rj_bqpips.webp",
       "region": "viet"
     },
     {
@@ -997,7 +1231,7 @@
       "title": "Chờ Ngày Mưa Tan",
       "artist": "Noo Phước Thịnh",
       "duration": "3:32",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.5T1fS040Exnb5j9UmBFAKwAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/NAGrDEFXtJMteGH1Krc5AmhLThPEsMAGR01jCUX54cp1UuAsvTBmGlbpVFWUJUx7pPzkTTPx6uU5Bdx4_w500-h500-p-l90-rj_azrjlo.webp",
       "region": "viet"
     },
     {
@@ -1007,7 +1241,7 @@
       "title": "Giá Như",
       "artist": "Noo Phước Thịnh",
       "duration": "4:35",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.yEDeX_nv_bbCWnamu61XtgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/FlRFDEH9E-AMnHZ_MYclx5QyzbJU8QOO_Yohag8L-hhbMO3E6lloHR9CSo90uIXEKDYjfAna0JhNxTW6_w500-h500-p-l90-rj_glojer.webp",
       "region": "viet"
     },
     {
@@ -1017,7 +1251,7 @@
       "title": "Những Kẻ Mộng Mơ",
       "artist": "Noo Phước Thịnh",
       "duration": "4:12",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP._UY51Gg9KhCHxThevKbmqgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/nhcX1h92fOV_YldQBV_WI1sBHEBSnf5MjDELENXzg04jyqa7RjxaxhBATev-jXLQv2cFrErpW3r0X2HK_w500-h500-p-l90-rj_ejc1wm.webp",
       "region": "viet"
     },
     {
@@ -1027,7 +1261,7 @@
       "title": "Thương Em Là Điều Anh Không Thể Ngờ",
       "artist": "Noo Phước Thịnh",
       "duration": "5:08",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.XCW0paIWawmRXh2bl2bdDgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/DeXzvBkGq4wQP2Qb-Tjhy8SFmaN3bEC9WovY0x-LX1AjkDcfNFCMHmYZXrpKUnjeuztMzuRGI2IsDvJT_w500-h500-p-l90-rj_zvvveo.webp",
       "region": "viet"
     },
     {
@@ -1037,7 +1271,7 @@
       "title": "Yêu Một Người Sao Buồn Đến Thế",
       "artist": "Noo Phước Thịnh",
       "duration": "5:12",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.TBmtETyDiEDRGhUDelhBbgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/zwHey_11JbfeqVDbOpGU8MiZADE8iORtcPy1EicDwtjYzf64hxLkIDYvG2LoPVS8NrFo2FsnATJZt8q7_w500-h500-p-l90-rj_izadxc.webp",
       "region": "viet"
     },
     {
@@ -1047,7 +1281,7 @@
       "title": "Định Mệnh",
       "artist": "Noo Phước Thịnh",
       "duration": "5:00",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP._VlLdXf_iDHbaMH4neOLYAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403945/luvify/anh/CSWhs289ALr2TE8zqt3OHbYmdQMejYKOWWqF9S7b9lJHc7EhpQ2Bvi7N8pgM9H5Bob0T4w5DU7p2ywXK_w500-h500-p-l90-rj_dxjnfk.webp",
       "region": "viet"
     },
     {
@@ -1057,7 +1291,7 @@
       "title": "Rồi Ta Sẽ Ngắm Pháo Hoa Cùng Nhau",
       "artist": "O.lew",
       "duration": "4:43",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.Rrk-QOJOkKDKHP3KeOLEtQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/9TVbe3KJWA8Z8McNQfdWqlU4EVKsEnTncXJmdNUq4pDiOchSgGIZ6yca8r5pJnTXjJPbot0gjfo9-6Q6_w500-h500-p-l90-rj_ohbmyg.webp",
       "region": "viet"
     },
     {
@@ -1085,9 +1319,9 @@
       "filename": "orange,-sivan-chúng-ta-còn-ở-đó-không.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236355/luvify/orange-sivan-chung-ta-con-o-do-khong-b5c5c0.mp3",
       "title": "Chúng Ta Còn Ở Đó Không?",
-      "artist": "Orange, Sivan",
+      "artist": "Orange, Siven",
       "duration": "4:31",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.q1NJl8hboqtIjwtFcUtCLQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/NtZV2BqgMcIxrY-9zOq0ns959o8_slzNxnLSX4rKXkHPBZVd-9TZYlo-RFmBhhrye5vNm5i-DftBO7k16w_w500-h500-p-l90-rj_ie5qvw.webp",
       "region": "viet"
     },
     {
@@ -1107,7 +1341,7 @@
       "title": "Gặp Lại Năm Ta 60",
       "artist": "Orange",
       "duration": "5:37",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.G1Jmwhrr4e5KbxrYPDXqvgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/v5wN5ndl2I4OCrDdnMzpW1VYRvQWjRaPP-yf0duHAdMMpuvOzsa_aSPZY1hoblTHhjwpsLZRPqp89OA_w500-h500-p-l90-rj_erjc5t.webp",
       "region": "viet"
     },
     {
@@ -1127,7 +1361,7 @@
       "title": "如果時間來到",
       "artist": "Raymond Lam",
       "duration": "3:46",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.m1mM0Zpc8WNljFEYgKC6hgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/QNh1QZcN2P3dqtL1Z6w5WJG1QOy2eV9DjbAZzbrypgg4Nx6k4bVoHy6BS4UyFjw309lj_lSMrKwfRCo2_w500-h500-p-l90-rj_bci85c.webp",
       "region": "hoa"
     },
     {
@@ -1137,7 +1371,7 @@
       "title": "幼稚完 - TVB電視劇《雷霆掃...",
       "artist": "Raymond Lam",
       "duration": "4:28",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.977QFRgwk_NHpE5GSESgJgHaFj?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/FtPDBuXIIxFRYokAoAJby_3Ayhc5WP4dp1HKi9OAzUevnakDXz41bIpjCWcUfegddLi1aa8CI3xgpAc_w500-h500-p-l90-rj_r93m04.webp",
       "region": "hoa"
     },
     {
@@ -1147,7 +1381,7 @@
       "title": "愛在記憶中找你",
       "artist": "Raymond Lam",
       "duration": "4:15",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.eQE-6BQ2OZGPvi2-JDg24gHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403946/luvify/anh/2CcM1vsWLl_nen4o3BQvInT32yh7JJIDORvdzMW5fxYjVkVaRiWz_Ab0Jw1rOJXrqsq5sb821qhZ6MAVRQ_w500-h500-p-l90-rj_zxzb1t.webp",
       "region": "hoa"
     },
     {
@@ -1157,7 +1391,7 @@
       "title": "直到你不找我",
       "artist": "Raymond Lam",
       "duration": "4:11",
-      "cover": "./assets/images/covers/raymond-lam-until-you-stop-looking.jpg",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/KX0nxgYN6IBIGioHnSvRequJ3fEDq6EiuNpYR_eULGZawc3l6Frq8H520X5c9JIIk2KCAxt_1ZO8xt52_w500-h500-p-l90-rj_hzlxdw.webp",
       "region": "hoa"
     },
     {
@@ -1165,9 +1399,9 @@
       "filename": "reddy,-oriinn-dẫu-có-lỗi-lầm.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236358/luvify/reddy-oriinn-dau-co-loi-lam-676878.mp3",
       "title": "Dẫu Có Lỗi Lầm",
-      "artist": "Reddy, Oriinn",
+      "artist": "Reddy, Orinn",
       "duration": "4:03",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.WKxepLt6JSdbh5wYEWnQmwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/gqCrTperHyRCwbc6RLtQv6gC_7rC9wTz4fdoQHvRC3MuOvRaxp4lP2hykf23d7T1bYc17pGWvO19c0DU_w500-h500-p-l90-rj_kcedoz.webp",
       "region": "viet"
     },
     {
@@ -1177,7 +1411,7 @@
       "title": "Gửi",
       "artist": "Reddy",
       "duration": "5:09",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.S5tGW4uxMdGSJApQHy05AgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/_o2XriedK6GcSlMbHtwU5Sa98pNuwldjNQnJ_TBunE-XHKlU9MKVf-j1OOhZaeTpk1uJYoM1q1KwGIGc_w500-h500-p-l90-rj_o0lahn.webp",
       "region": "viet"
     },
     {
@@ -1187,7 +1421,7 @@
       "title": "Kẻ Mộng Mơ",
       "artist": "Reddy",
       "duration": "6:01",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.49IHIG33wyDkWN0hywN-HQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/F5B09zxGATDDq2IDl4LMCW0xmErxXmr9KSpoyG7dQloeVBn2cmDiarAX8OiFh8DuWHGOkplrcLy34V3TSg_w500-h500-p-l90-rj_pjfuqj.webp",
       "region": "viet"
     },
     {
@@ -1207,7 +1441,7 @@
       "title": "爱过的人",
       "artist": "Ren Ran",
       "duration": "4:02",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.hbGRULX2yhPqIQUrUEhWxQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/OjmSWqbOz4wgaBR-JHhZCUIO8uamBYsGWipBafWyTuPBYmIdj78Xe6JC_a_RKyl0K_deWR9OwI9GoqCl_w500-h500-p-l90-rj_gl5lln.webp",
       "region": "hoa"
     },
     {
@@ -1217,7 +1451,7 @@
       "title": "巨輪 - (劇集《巨輪》主題曲)",
       "artist": "Ruco Chan, Edwin Siu",
       "duration": "5:29",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.uHKOQbc4fZCE6attYTcKngHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403947/luvify/anh/akjj2umDizN-vh86XvHqoy5FHvW2xT-ZYYUR0qHjbJoWgdeVR4HY0J8qBoceMFEQO1E4Y0N8zT1nw42X0w_w500-h500-p-l90-rj_lz7sxa.webp",
       "region": "hoa"
     },
     {
@@ -1227,7 +1461,7 @@
       "title": "從未知道你最好",
       "artist": "Ruco Chan, Nancy Wu",
       "duration": "4:13",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.tLDkcvAa-NhZQDA8vzB24AHaFj?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_gcu7wi.webp",
       "region": "hoa"
     },
     {
@@ -1237,7 +1471,7 @@
       "title": "围城 - (劇集《城寨英雄》主題曲)",
       "artist": "Ruco Chan",
       "duration": "3:04",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.er3X3TR2afJNLMcb7C9pGAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_nrdkq7.webp",
       "region": "hoa"
     },
     {
@@ -1247,7 +1481,7 @@
       "title": "後悔萬年（劇集《逆天奇案2...》)",
       "artist": "Ruco Chan",
       "duration": "3:43",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.ceYdCt1ziWxrsutVS6JbnQHaD4?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403948/luvify/anh/S1CgYV-sK4N18emiPgcl4IxiTJCKS9FBNNBJ4B_0K87pmSimHnFBN2xZXCZfsvgxTx9fOBxtajRiD5yXrw_w500-h500-p-l90-rj_yhn6uf.webp",
       "region": "hoa"
     },
     {
@@ -1257,7 +1491,7 @@
       "title": "誰可改變 - (劇集《巨輪II》主題...",
       "artist": "Ruco Chan",
       "duration": "3:29",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.lL-a7MbTU4iQtgF70xiFwgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_yorgtt.webp",
       "region": "hoa"
     },
     {
@@ -1267,7 +1501,7 @@
       "title": "Until You",
       "artist": "Shayne Ward",
       "duration": "4:09",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.v_d5uSILIkzFrpAnS2Bo8AHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403948/luvify/anh/OsalG-EIjTGHYMY4w8YS6ZLaB6oMjPSNrPsDxpJOJNKO0QvGynQzHb9JjewEEtVIJNUjG2s9SFBPTTtuWg_w500-h500-p-l90-rj_jg3o7x.webp",
       "region": "quoc-te"
     },
     {
@@ -1277,7 +1511,7 @@
       "title": "他不是你",
       "artist": "Shiga Lin",
       "duration": "4:14",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.hWVMTTscjfN-fmOqq3nWuwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403948/luvify/anh/9oaWoJnhzfMGmPLRc01Dve-44fPB4auL4IUf7s4WZDZlifufD_lycadu-rtTJdwrnBb2Ux09WF6i1GQa_w500-h500-p-l90-rj_j6ur3k.webp",
       "region": "hoa"
     },
     {
@@ -1297,7 +1531,7 @@
       "title": "Xin Đừng Lặng Im",
       "artist": "Soobin",
       "duration": "4:28",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.pmUmui0NI-8A2Zf2__-e7AHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403948/luvify/anh/lfGV02Z0FX69aPlRuvY4lQjmYvJSkizBs5f4_bX_-UBxNmDG0_5bMaupov_OstlACgordFMVnAPxvV9HHA_w500-h500-p-l90-rj_d6ply2.webp",
       "region": "viet"
     },
     {
@@ -1307,7 +1541,7 @@
       "title": "真心真意 - 電視劇「我瞞結婚...",
       "artist": "Stephanie Ho, Fred Cheng",
       "duration": "3:38",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.Qz0Z4Zq6eT4Fa0yCqzevhQHaI_?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_kfrfvq.webp",
       "region": "hoa"
     },
     {
@@ -1317,7 +1551,7 @@
       "title": "最真心一對（電視劇「EU超時...」)",
       "artist": "Stephanie Ho",
       "duration": "3:22",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.OMQvmGvhDUjuaUSm7KjfiwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_dvn8wz.webp",
       "region": "hoa"
     },
     {
@@ -1327,7 +1561,7 @@
       "title": "心竅 - (劇集「蒲松齡」主題曲)",
       "artist": "Steven Ma",
       "duration": "3:12",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.xgM5q347womK4K6EeCm1SwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/MmUhH8n74kdL07uvOCK1k1lyjFW4nIqsoZmAbn3MFWvTA70hBgw5TGHp_NwB3uDdfcIjTpJh8PXj3ec_w500-h500-p-l90-rj_mgilgz.webp",
       "region": "hoa"
     },
     {
@@ -1337,7 +1571,7 @@
       "title": "Every Moment Of You",
       "artist": "Sung Si Kyung",
       "duration": "4:04",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.CylhLy-QantT1l6aXzN0fAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/4iER5ghHMJWKInangAJqn453QdG3mx9NQ9o3-pdHz87FSVuyRAhAaTkW34GONGLAtxIA1SrOQmI_3QzY_Q_w500-h500-p-l90-rj_ydggko.webp",
       "region": "han"
     },
     {
@@ -1347,7 +1581,7 @@
       "title": "攻心計 - (劇集「宮心計」主...",
       "artist": "Susanna Kwan",
       "duration": "4:02",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.wQFQGGCEDZ6pBV1vGVojSAHaLH?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404042/luvify/anh/OIP_htfzoj.webp",
       "region": "hoa"
     },
     {
@@ -1357,7 +1591,7 @@
       "title": "講不出聲 - (劇集《溏心風暴...》",
       "artist": "Susanna Kwan",
       "duration": "3:52",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.i504HRUPJKYqFUerCbx1eAHaKn?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_ujrmgv.webp",
       "region": "hoa"
     },
     {
@@ -1367,7 +1601,7 @@
       "title": "FIRST LOVE (feat.EB)",
       "artist": "T-ARA, EB",
       "duration": "3:30",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.tXQVB4SOrauAbyAG62brAQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/istAu_yplFxDYeeJT00FrBuVj-KAODDvwxNfIOaE4FXskdCbJIOtdA2YmBtOdL6kgnGXhqMkPLzaSiPl_w500-h500-p-l90-rj_o0xuoq.webp",
       "region": "han"
     },
     {
@@ -1387,7 +1621,7 @@
       "title": "TTL (Time To Love)",
       "artist": "T-ARA, 초신성",
       "duration": "3:38",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.aIJVIg8tX9dnlMfhV_yGjwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/v0K4fOucT0Wcz6O-W7ES5R_KMN5DJI9efolQ-gbcyufXCom4voIM3hIuPe3vIJaer09wLU9UhAfKFWE5Ig_w500-h500-p-l90-rj_cohpkf.webp",
       "region": "han"
     },
     {
@@ -1397,7 +1631,7 @@
       "title": "Cry Cry (Ballad Version)",
       "artist": "T-ARA",
       "duration": "3:18",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.JOcvvmJ3gwpWToL7JRXX-gHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/aVppPEx4gwIXdmbn3fe1ygaVgK4-o1phWueQGkZk6CnOj0eZK4vvJS9o2b_bYSRH0dvzGxaKdrusijU_w500-h500-p-l90-rj_bbmlee.webp",
       "region": "han"
     },
     {
@@ -1407,7 +1641,7 @@
       "title": "Falling U",
       "artist": "T-ARA",
       "duration": "3:30",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.qa3PokiZ5jgFAoBGbIu2QQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403949/luvify/anh/VWCJCetuKM9riL6o2atisiF48WKg6XBKU2g8gcrBc4QhaS-UWfakUhahgEOzfI9nYse3D7vHSOGnctc_w500-h500-p-l90-rj_mscokz.webp",
       "region": "han"
     },
     {
@@ -1437,7 +1671,7 @@
       "title": "떠나지마",
       "artist": "T-ARA",
       "duration": "3:50",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.meGuQ9-1P202Gy08I1qB_QHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_b0d7bk.webp",
       "region": "han"
     },
     {
@@ -1457,7 +1691,7 @@
       "title": "Muốn Nói Với Em",
       "artist": "T Team, Dt Tập Rap",
       "duration": "4:05",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.KWNeqL9gScq0j2GgGBZM3gHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403950/luvify/anh/Vks6TKy8Rqpm6gOwRobg1UTQPNRIqgrNP7ZOlaqH9VdkkE7OBBpu5k3jZNahVR03Z3S5A2nWqcDucrb5zA_w500-h500-p-l90-rj_mtj7gr.webp",
       "region": "viet"
     },
     {
@@ -1467,7 +1701,7 @@
       "title": "눈,코,입 (Eyes, Nose, Lips)",
       "artist": "Taeyang",
       "duration": "3:52",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.uz6U1LMka-c0zv2sS6TKnQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403950/luvify/anh/Mwz3liFBY6TDdXiOq588luxgppHJZuQv8g1okCAoWFUzhysnkGBbxDpD2EX-KLCkFzm5_QldMkmSv5A_w500-h500-p-l90-rj_x8gkyb.webp",
       "region": "han"
     },
     {
@@ -1477,7 +1711,7 @@
       "title": "Enchanted",
       "artist": "Taylor Swift",
       "duration": "5:52",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.CNJ5IVGJcMBOjrQx1A5y3QHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403950/luvify/anh/OICG5zzUkk6OK-ro622nIOGOqkwpuXXV1jp_KhWRDOpjYUJnXYOq3jaoQfk1boZF2fJvdchnTvjdp3MA_w500-h500-p-l90-rj_hyhphj.webp",
       "region": "quoc-te"
     },
     {
@@ -1487,7 +1721,7 @@
       "title": "Love Story (Taylor’s Version)",
       "artist": "Taylor Swift",
       "duration": "4:00",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.189e2KEGB_NInrGOq1g62gHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403950/luvify/anh/huIYugJjpimikk-tSDJyDU09Jr8vDVJuLOh5uGG6T45c5MEtYvFW_9NlqkHHSaLl231kLBgAS8rtDfQ_w500-h500-p-l90-rj_ldgnkh.webp",
       "region": "quoc-te"
     },
     {
@@ -1497,7 +1731,7 @@
       "title": "Reset (feat. Jinsil)",
       "artist": "Tiger Jk, Jinsil",
       "duration": "4:05",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.jOzt6Ss2RdBb7D1nmRRMbQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403950/luvify/anh/_6F2icxXlr_Kx_0pqqpk3R-dTK-3a0YSzQMvErTD6yEuZ_x_hrH5ar8X4HT12t_G2IW76kARZ1yBoeGB_w500-h500-p-l90-rj_yj1ioz.webp",
       "region": "han"
     },
     {
@@ -1517,7 +1751,7 @@
       "title": "Kỳ Vọng Sai Lầm",
       "artist": "Tăng Phúc, Nguyễn Đình Vũ, Yuno Bigboi",
       "duration": "3:52",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.A4mUMHwQ8mcpqFADKxqvtQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_hrp427.webp",
       "region": "viet"
     },
     {
@@ -1527,7 +1761,7 @@
       "title": "Đừng Chờ Anh Nữa",
       "artist": "Tăng Phúc",
       "duration": "3:45",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.x8TE7CybHOuFNTFKOph9EwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/OIN12pIunZw41vRXbmcnLJwYTVbzYqNJUe9OzUO3_jSsxzGfj5SUeXeCb2TH0vB89GbkXhmNoz9EobYJ_w500-h500-p-l90-rj_aser7q.webp",
       "region": "viet"
     },
     {
@@ -1537,7 +1771,7 @@
       "title": "Và Ngày Nào Đó",
       "artist": "Vũ Thảo My",
       "duration": "5:32",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.eEYABC2Re_wf52mpZKlhtgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/Hw0aWKj8ojrl48kR1TChM7A762u_4wSujuGiB_1cFkRYbXsZigyzSFiILlzshniJKm5IW6vCBReLzmc_w500-h500-p-l90-rj_wxgvpn.webp",
       "region": "viet"
     },
     {
@@ -1547,7 +1781,7 @@
       "title": "Những Lời Hứa Bỏ Quên",
       "artist": "Vũ., Dear Jane",
       "duration": "3:56",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.X2c8ix9eKMEhVDH5kMYIXgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/yh7ngUouQcLtbv_VtYfqhpr1LYTBDPL5P-PCSG9w5thpWxybBdGgD08l3-TT2GpAm8OJpIZRIk2bEnDX_w500-h500-p-l90-rj_luqylj.webp",
       "region": "viet"
     },
     {
@@ -1557,7 +1791,7 @@
       "title": "Bước Qua Mùa Cô Đơn",
       "artist": "Vũ.",
       "duration": "5:43",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.9Y9BxOZ3XSVeMTsCeb7_bQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/80JtLoJK8_2cZqH6nZQp5k0k5fxH23LdXH1zn0H7hQFfUDKAhokNYQrUR-MTWJHlao5qdZO4s2HdI8g_w500-h500-p-l90-rj_la6f5c.webp",
       "region": "viet"
     },
     {
@@ -1567,7 +1801,7 @@
       "title": "Bước Qua Nhau",
       "artist": "Vũ.",
       "duration": "5:37",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.Gf-aTCDMzlWX7OyPeIHUiAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/v5o1k2cnxzGsGgzTGc0CfB9u0mQfraC6nw1HgJ1Kz2OMZTneyr78FLuhrJ7nWL8YdhVOrPsoAk6JHFQ_w500-h500-p-l90-rj_goc5vc.webp",
       "region": "viet"
     },
     {
@@ -1577,7 +1811,7 @@
       "title": "Phút Ban Đầu",
       "artist": "Vũ.",
       "duration": "4:01",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.B-_Km33HUXdKUbdyvf7S9QHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403951/luvify/anh/g_nYRVkhT6Mba_gk05oEb4t1ilwwaT7_C_8edWgKV-QYy95fI1zgH3g7t0Bb1jPzUb2KZypCVh_XIto_w500-h500-p-l90-rj_svdryp.webp",
       "region": "viet"
     },
     {
@@ -1587,7 +1821,7 @@
       "title": "3107 3",
       "artist": "W/N, Duongg, Nâu, Titie",
       "duration": "3:55",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.ahGZss0AQPvg-YKisWiVtgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_ing6r5.webp",
       "region": "viet"
     },
     {
@@ -1597,7 +1831,7 @@
       "title": "3107 (feat. Duongg & Nâu)",
       "artist": "W/N, Duongg, Nâu",
       "duration": "12:17",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.S5cPew25xpBFhNMQtaE6VQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_f23hds.webp",
       "region": "viet"
     },
     {
@@ -1607,7 +1841,7 @@
       "title": "Id 072019",
       "artist": "W/N",
       "duration": "5:02",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.dCscJae_-b_R33GnwDqYFwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403952/luvify/anh/0y86eTzEIC2RjCz-yuwOhMWlwpS9_uddCdbrqv5IHaFJMrBUVlXJ3HO0VCAfrt2OJYtlokooq4jD6I9v_w500-h500-p-l90-rj_dlxbit.webp",
       "region": "viet"
     },
     {
@@ -1617,7 +1851,7 @@
       "title": "TRUE",
       "artist": "YOARI",
       "duration": "3:13",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.ZknN2WwTjgUvzU4VQDO9UgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403952/luvify/anh/WI2zy696_YTVFyBrkQmRMcbBZnHUtGojD-VXV6E_TjstTF9hwkBSd8UvDLI1skqjOgyK4TuaFPun5gv3xw_w500-h500-p-l90-rj_cumst3.webp",
       "region": "han"
     },
     {
@@ -1627,7 +1861,7 @@
       "title": "You Are My World",
       "artist": "Yoon Mi Rae",
       "duration": "3:37",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.LmRGx4wA4i9wKqgD1fbLiAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403952/luvify/anh/YiNJ56VS9qLdPOPJAcXM9SS0IiPiwYI0VyhxLIcFahXfoUsNdkkxnA9CfwQUluuLl_uN7lmdwlzssIY_w500-h500-p-l90-rj_ampgm2.webp",
       "region": "han"
     },
     {
@@ -1637,7 +1871,7 @@
       "title": "ALWAYS",
       "artist": "Yoon Mi Rae",
       "duration": "3:25",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.eQaRQzINWZFFzFsKU5uqRAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403952/luvify/anh/Lg5Fny090xoWG5WSc5bK6mofh-Y93_lk8AjSSmaOu5Wp56PADmZn18ct11SHtIKhuMBfaNUvIR-sdWnHwQ_w500-h500-p-l90-rj_lj3ift.webp",
       "region": "han"
     },
     {
@@ -1647,7 +1881,7 @@
       "title": "Give Me Your Forever",
       "artist": "Zack Tabudlo",
       "duration": "4:18",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.pYdIb4f6w9BcjRYWT8jEkgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403952/luvify/anh/XWh0GPNlXWLnJ_Z-9m7YJd2hufPw42MwXFsmAaNlzYRoFIEIkCnpraViaHj7u58E-GNh1cimnVggLNo7_w500-h500-p-l90-rj_lnee8d.webp",
       "region": "quoc-te"
     },
     {
@@ -1657,7 +1891,7 @@
       "title": "起风了",
       "artist": "Zhou Shen",
       "duration": "5:24",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.SW-vc1a_OfqafyROSY9vpAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_fbr41a.webp",
       "region": "hoa"
     },
     {
@@ -1667,7 +1901,7 @@
       "title": "Khó Vẽ Nụ Cười (feat. Du Uyên)",
       "artist": "Đạt G, Du Uyên",
       "duration": "5:34",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.b31xaBQvxibiu2Cob3Z4kwAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/kF8Zwq1qDsY6vznucuMMvagvy-6LBbdlKRHjNWqWwvRuzRHUd2uddrWme2k6m2u7n7bl6niIoEs20CK5_w500-h500-p-l90-rj_zaewyb.webp",
       "region": "viet"
     },
     {
@@ -1677,7 +1911,7 @@
       "title": "Thêm Bao Nhiêu Lâu",
       "artist": "Đạt G",
       "duration": "5:12",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.MxCZsY0YJ-7qCnGoy6W8gAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/hQaQXIOG-iLgq_vCMzxSMOgqslQ6nl2SC1Pn8NiBeB6ezSXH6a4HwofsgmT14NmtOoHxf502R0LoJyU_w500-h500-p-l90-rj_sjpawo.webp",
       "region": "viet"
     },
     {
@@ -1687,7 +1921,7 @@
       "title": "Ngàn Năm Ánh Sáng",
       "artist": "Đặng Vĩnh Thịnh, Bmz, Nguyễn Trọng Tài",
       "duration": "2:47",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.LVxh8Ks2b4_WrJ2fO79iKwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_l26vgr.webp",
       "region": "viet"
     },
     {
@@ -1697,7 +1931,7 @@
       "title": "Ngày Không Có Em",
       "artist": "Đặng Vĩnh Thịnh",
       "duration": "4:18",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.BwPGszp8smg-9aBTo70eLwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/B6wFQG_pDZQgL7ud5MUisUBd_E62Q6L5Xl1TGlKjNWCVWze1jmSR4jK48XIAOcGMfj9lMDpcDSMcdmO9_w500-h500-p-l90-rj_b2ngmw.webp",
       "region": "viet"
     },
     {
@@ -1707,7 +1941,7 @@
       "title": "Only Love",
       "artist": "七元",
       "duration": "3:48",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.YIGnfFN79etdDdHWHSxd9wHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/q59VPpXuy95HxYoX6_WPswDMS9iE7uIXgYWx-ttYcWd1jGIuIY6B53Oz5ZmKyahkmgSXLLsc_vwV4RIh_w500-h500-p-l90-rj_ztzkng.webp",
       "region": "hoa"
     },
     {
@@ -1717,7 +1951,7 @@
       "title": "可不可以 - 抖音热歌",
       "artist": "张紫豪",
       "duration": "4:01",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.tcPXKuf7TT-5uDJBZDBWVAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/PMk6lppl_-n_MHc5-GdTwvT1nL5Fsp-gkdhTyqiv8wRu1DTbV6lWqz3duF3n7YChlPqbeiAr3oyRLeCY_w500-h500-p-l90-rj_mt7rn4.webp",
       "region": "hoa"
     },
     {
@@ -1727,7 +1961,7 @@
       "title": "很想討厭你 - (劇集《單戀雙城》...",
       "artist": "林夏薇",
       "duration": "4:25",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.P5SNGDWW2COks_BG4-hcDAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404043/luvify/anh/OIP_baglkx.webp",
       "region": "hoa"
     },
     {
@@ -1737,7 +1971,7 @@
       "title": "少年",
       "artist": "梦然",
       "duration": "3:56",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.zMK3A9WFYCEVKoAT4BydMgHaEo?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403953/luvify/anh/WyiWfurLupz7ac4Yf2zodCBk66n1n6llPRRIz94xY3DAoE4cW1uRukcfMjvPZy8R2Or2yj1OvrY6vdE_w500-h500-p-l90-rj_p9sk2r.webp",
       "region": "hoa"
     },
     {
@@ -1747,7 +1981,7 @@
       "title": "善变",
       "artist": "王靖雯",
       "duration": "4:17",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.YFBK8gGAcWRsWYsVxa7cfwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403954/luvify/anh/dl1G4H16mvpJi-I2km5qaS9ojeLNmYF576vaebghli0JpAmO3OugGm2b3IqSbKMKlNDBMT2LOwFolLyfNg_w500-h500-p-l90-rj_m4jeio.webp",
       "region": "hoa"
     },
     {
@@ -1757,7 +1991,7 @@
       "title": "沦陷",
       "artist": "王靖雯",
       "duration": "3:58",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.SclTC5LULfR2L1BxDFLknwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403954/luvify/anh/hl6UobJX0TxYz20LEoBFxdhsw-oitIeOrnPh1EtGg8nt0yirE28ASLUYqiURdVIm0ojFlaSY92rNLtJg_w500-h500-p-l90-rj_gozx4n.webp",
       "region": "hoa"
     },
     {
@@ -1767,7 +2001,7 @@
       "title": "You Are My Light",
       "artist": "赵露思 Rosy",
       "duration": "2:33",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.UPsjs_tms3H8FGWOJJ6XIAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403954/luvify/anh/sooaf9_vxfo-Bn4FSFGjo6ysMmOMufFFsYAEW4SkF9ApHlLBYjdsIwZfDEz_jKDaIppr8wJ4TZwEB8ba_w500-h500-p-l90-rj_kfqbmo.webp",
       "region": "hoa"
     },
     {
@@ -1787,7 +2021,7 @@
       "title": "盡快愛 - (劇集《隔離七日情》...",
       "artist": "黃宗澤",
       "duration": "3:14",
-      "cover": "./assets/images/covers/bosco-wong-quarantine.jpg",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403954/luvify/anh/xkEGt_iOQvSJthf-VCsVmUyDTNbfVOV5NXNulJ3oHe5zZqPRt8pudAX99cx5Q9xt39yEtJvEtYj3aOuE_w500-h500-p-l90-rj_qt1kiu.webp",
       "region": "hoa"
     },
     {
@@ -1797,7 +2031,7 @@
       "title": "無畏的肩膀",
       "artist": "Fred Cheng",
       "duration": "3:28",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.JwC4KCMp_xy2JHGAdu0bxQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_gsf0ka.webp",
       "region": "hoa"
     },
     {
@@ -1807,7 +2041,7 @@
       "title": "一水兩方",
       "artist": "Gigi炎明熹",
       "duration": "3:53",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.SVFsW4BlfF1BuqJEVilu_gHaD4?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403955/luvify/anh/XHiPTQ5etiWyrw_1WEol4e-anGJlINj4cMp5B_16OUuNdBh3gxej66_28EDWdKZjsEc5_-Dj-mXwImihmw_w500-h500-p-l90-rj_evsv2e.webp",
       "region": "hoa"
     },
     {
@@ -1817,7 +2051,7 @@
       "title": "不悔的決心",
       "artist": "HANA",
       "duration": "3:51",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.kXXgjbb9Zg9GiS4oqw83KQHaD4?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403955/luvify/anh/oIQqHpV8RLlf--pRqAtTTwKbOtfc-hP9koSzDnLCwbaKkWPBZeV0oEvg1gzdIFl3eKIkxQYqrClrWLI_w500-h500-p-l90-rj_gwtyjs.webp",
       "region": "hoa"
     },
     {
@@ -1827,7 +2061,7 @@
       "title": "但願人長久",
       "artist": "HANA",
       "duration": "3:52",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.8625vlgtjVpjoRE7OaKEcwHaKM?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_zrr5k4.webp",
       "region": "hoa"
     },
     {
@@ -1847,7 +2081,7 @@
       "title": "連續劇",
       "artist": "Joey Yung",
       "duration": "3:51",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.4QRmlkkRupKsRSqP1o21ZwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403955/luvify/anh/eiw3ze9dL_toFBBShlYav4_uu4V1zzlJL8qbmLvPvJHh9zF8HCSiMpf5HixBWqz3r-R38VSHnTs5wic_w500-h500-p-l90-rj_ii0jmk.webp",
       "region": "hoa"
     },
     {
@@ -1857,7 +2091,7 @@
       "title": "呼吸有害",
       "artist": "JW",
       "duration": "3:08",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.KVJnVZ783keazRo70XOgKwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_p4miva.webp",
       "region": "hoa"
     },
     {
@@ -1865,7 +2099,7 @@
       "filename": "kwan-gor-離場沒有理由.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236346/luvify/kwan-gor-58c7f2.mp3",
       "title": "離場沒有理由",
-      "artist": "Kwan Gor",
+      "artist": "Alvin Ng",
       "duration": "4:27",
       "cover": "./assets/images/covers/kwan-gor-leaving.jpg",
       "region": "hoa"
@@ -1875,9 +2109,9 @@
       "filename": "raymond-lam-愛不疚.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236358/luvify/raymond-lam-f9a1b3.mp3",
       "title": "愛不疚",
-      "artist": "Rraymond Lam",
+      "artist": "Raymond Lam",
       "duration": "3:48",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.1kqMDpgcx3ylY73baeajvwHaFj?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_q3q1tp.webp",
       "region": "hoa"
     },
     {
@@ -1887,7 +2121,7 @@
       "title": "后继者",
       "artist": "Ren Ran",
       "duration": "4:03",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.RcmotrRevWCANe2z3PwSDAAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403955/luvify/anh/ic2pQlkyn-hNqEbLbgaEKJxpCc59unZDuP-o6_7PrwGU1zJ_NOtaHk2lHx2mx9XOVe_kFdY-YtG6fjHT_w500-h500-p-l90-rj_u1dmxt.webp",
       "region": "hoa"
     },
     {
@@ -1897,7 +2131,7 @@
       "title": "飞鸟和蝉",
       "artist": "Ren Ran",
       "duration": "4:54",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.Dm8aawZETlXlDsGUVld6hgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403955/luvify/anh/rFgkoqqCsJFtncUWUVipPX5jsB6N82tUmf_R7-rsvYask5QfvlTZG1pMHKfdno9Wg2OrFYkR2lT9X3ir_w500-h500-p-l90-rj_duxwbl.webp",
       "region": "hoa"
     },
     {
@@ -1907,7 +2141,7 @@
       "title": "紅蝴蝶",
       "artist": "吴卓羲",
       "duration": "3:41",
-      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_aP4c8M6Xdubh7mA81Vp4V1wcAA8IQ7OOZw&s",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/images_zezraj.webp",
       "region": "hoa"
     },
     {
@@ -1917,7 +2151,7 @@
       "title": "好戏",
       "artist": "王靖雯",
       "duration": "4:08",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.7SSykv0YvCUR_VsdpwaceAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/hDUq_nDRL1i6Q66WPaJqr-b2YAJVFniaYvCAESkpV9d40L5XLU2dee6q791qmXq_DASDS_eQLCM3YLA_w500-h500-p-l90-rj_snox0z.webp",
       "region": "hoa"
     },
     {
@@ -1927,7 +2161,7 @@
       "title": "童話",
       "artist": "Michael Wong",
       "duration": "4:06",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.TcyLY2lf10wtqGcjaNntXwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/s1H6WLx4FU4g42yRyLgyWdwyOMfQW_5kc3zQLiYdPziSbehoMZTnMBcJJYSORT5T68q621HBiG_g-1Bc-g_w500-h500-p-l90-rj_gzijwf.webp",
       "region": "hoa"
     },
     {
@@ -1947,7 +2181,7 @@
       "title": "圍牆 - (劇集仁心解碼ii 主)",
       "artist": "Edwin Siu",
       "duration": "3:29",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.95MQ4VD6OYmBhRIbHu8K4wHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/R3MjSk88Yf4lMnlJJBwA5-yvDI0laa7mCE7HKqSIejVpOGXb1ShaT12yXYrWffNM1h0eMCf1wZlLl2A_w500-h500-p-l90-rj_aymuua.webp",
       "region": "hoa"
     },
     {
@@ -1977,7 +2211,7 @@
       "title": "Set Fire To The Rain",
       "artist": "Adele",
       "duration": "4:03",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.fRPv-1do9KoG-HMWxyw9CwAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/ep9CisZ7lNiZJk7zYAdBcT0TUgs898yKs87UT98q3byr3aaNnF-KzHr0T66X41RqAkuCcY7kUYZnd2BL_w500-h500-p-l90-rj_mamclr.webp",
       "region": "quoc-te"
     },
     {
@@ -1987,7 +2221,7 @@
       "title": "Broken Angel(Feat.helena)",
       "artist": "Arash",
       "duration": "3:08",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.v1WE_jWQzeWiTr-CSwHTWwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/96E-KsH-ccSM3RjvfxzzQGnXmCO1poBTqB7TZaRvCdiEcmcAp5_w-mAv6ETzhXb1jFJvAAfeIAg3gF0_w500-h500-p-l90-rj_cvppnf.webp",
       "region": "quoc-te"
     },
     {
@@ -1997,7 +2231,7 @@
       "title": "Anh Muốn Em Sống SaoAnh Muốn Em Sống Sao",
       "artist": "Bảo Anh",
       "duration": "4:54",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.TcyVTiQ6_96dkd2gQG2BEwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403956/luvify/anh/C9lp2buuNFBqpPL_FGDsDmfTovZF6J0BJ2gtwRYfBvlsTB4v0BTWA462BbjYdyEipeteRtHPABDdwJdH-Q_w500-h500-p-l90-rj_mmougr.webp",
       "region": "viet"
     },
     {
@@ -2007,7 +2241,7 @@
       "title": "Từng Là Của Nhau",
       "artist": "Bảo Anh",
       "duration": "4:20",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.oTj5Hw90Vq74epu2lLp1FAHaE7?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/zBz7sc_EHALpVj9f9NTenmNcccoWJtEQHN-X_u6ogkKYtrGxlFeQmMlYK7j8XL6HGtREwFui1_z6gISf_w500-h500-p-l90-rj_dkk2l7.webp",
       "region": "viet"
     },
     {
@@ -2017,7 +2251,7 @@
       "title": "Yêu Một Người Vô Tâm",
       "artist": "Bảo Anh",
       "duration": "5:27",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.3zuF1H-PfD4mvNMBUhvIGQFNC7?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/UqjrPrB2tMTdQsLFQEP-J0c6av8lQVUgGuAwSXyim0iXqRGLgrKMrJoH35dZH4tU_xMl7Vyz6LT77jVU_w500-h500-p-l90-rj_uqz8dr.webp",
       "region": "viet"
     },
     {
@@ -2027,7 +2261,7 @@
       "title": "Vùng Ký Ức",
       "artist": "Chillies",
       "duration": "5:28",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.OaSqvPY9LGlerfDVBGnzCAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/CDZwhGPJN5EL3NRoBszJ8bgO3K4m_g0rkPhXkbh_tcv7e6p6zYCpWGKcHiuOrXsuHim2fRuiegvweJ4_w500-h500-p-l90-rj_jovyhe.webp",
       "region": "viet"
     },
     {
@@ -2037,7 +2271,7 @@
       "title": "Tình Em Là Đại Dương",
       "artist": "Duy Mạnh",
       "duration": "4:47",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.ZiBxAJG1dZsZtpBV5g78WQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/J2PSTABrV6nrhD6qAdwNKZvv3uj25JFCEaiZqD2dV-m_OpbXxOhM_P4S06sceYIPCdjEngvoEIA0C_Mj_w500-h500-p-l90-rj_wbfim9.webp",
       "region": "viet"
     },
     {
@@ -2047,7 +2281,7 @@
       "title": "Em ơi anh phải làm sao",
       "artist": "Dương Minh Tuấn",
       "duration": "5:44",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.ilFVB7lwm027oU5eQYQewAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/yXoY-sZe6n4-J2hVwlzXTybImmyZo6pqO866VtiEJtjPCrQLf5Kwg9cFY-McfRNqTg_nm_POKTxbKxdy_w500-h500-p-l90-rj_q9oiqg.webp",
       "region": "viet"
     },
     {
@@ -2057,7 +2291,7 @@
       "title": "嚣张",
       "artist": "EN",
       "duration": "4:14",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.1TtlBU-zrW7sP7Pb0W-hDgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/KaidXZt5LyhK8-HWtMYWRHYK9kY3unQt18Hz5te8oGDBS1VztKZ-gmeIHoFFlEKUwkkA0KR2dxgy6JND_w500-h500-p-l90-rj_r5iuys.webp",
       "region": "hoa"
     },
     {
@@ -2067,7 +2301,7 @@
       "title": "Somewhere Only We Know",
       "artist": "Gustixa, Rhianne",
       "duration": "3:04",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.LEO7RooiOZ52ZGsLPbibRQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/1yMUhmHaWjKVGc0uZW42ZJjlgGIAgjeqhPLzOpxe7TAV62iNNwUwfF-WaiRQoVg-Rzx8HYSkv4iwKVLMZw_w500-h500-p-l90-rj_kpqviz.webp",
       "region": "quoc-te"
     },
     {
@@ -2077,7 +2311,7 @@
       "title": "Đừng Quên Tên Anh",
       "artist": "Hoa Vinh",
       "duration": "6:34",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.i6YYfPw1uqwNBFp_EO0JRQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403957/luvify/anh/D-qye0Md9s2kKAFZ2j9tSD6Ohm84D91R3Mzpjuf2ee2qPvv3ShED289uzZ5HDNMAsDPTGkmwn9oECrF9_w500-h500-p-l90-rj_yrsdkc.webp",
       "region": "viet"
     },
     {
@@ -2087,7 +2321,7 @@
       "title": "Chờ Anh Nhé",
       "artist": "Hoàng Dũng, Hoàng Rob",
       "duration": "5:23",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.JGMY03T1BkdUt0cOMEBf0AHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403958/luvify/anh/Y0acBJshfPikGBQ-GsZT96sCtJcINTKwh-cScjey4-P4EHrdJYMkrktDPhnYv0zyxzEG2chxH3CXlvA_w500-h500-p-l90-rj_lrm3ef.webp",
       "region": "viet"
     },
     {
@@ -2097,7 +2331,7 @@
       "title": "Phonecert",
       "artist": "Hoàng Dũng",
       "duration": "3:26",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.48DvV6ioMrcS_lQ5XaAnQAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403958/luvify/anh/7R_8iBCKBI5BgaHUtc9GlrGtQFclBoxlhK6UD5jCTZz5ambXs3is4s_03MwqPhXUIOeEQXjg15ALPyQdxA_w500-h500-p-l90-rj_nddo7z.webp",
       "region": "viet"
     },
     {
@@ -2107,7 +2341,7 @@
       "title": "Ngốc 2",
       "artist": "Hương Tràm",
       "duration": "7:19",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.VocIIDJP1EN9oUmi2aP2LQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_y2klua.webp",
       "region": "viet"
     },
     {
@@ -2117,7 +2351,7 @@
       "title": "Ngốc",
       "artist": "Hương Tràm",
       "duration": "7:05",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.P4RcVsdwTncOZx1Ad25lewHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_tfpa8s.webp",
       "region": "viet"
     },
     {
@@ -2127,7 +2361,7 @@
       "title": "Cars outside",
       "artist": "James Arthur",
       "duration": "4:06",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.cJLdvQ56GmWb-S0PlQEgkQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403958/luvify/anh/uJBZ7Zl4FGIZqJuJ3144E4c0qJRntEfpgzWRKK0J6LCDKCQK2FTnBV9f1TAEuhGH1eo4lSnIx72iZfGq_w500-h500-p-l90-rj_xdbmyp.webp",
       "region": "quoc-te"
     },
     {
@@ -2135,9 +2369,9 @@
       "filename": "miiia-dynasty.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236352/luvify/miiia-dynasty-5b136c.mp3",
       "title": "Dynasty",
-      "artist": "MIIIA",
+      "artist": "MIIA",
       "duration": "3:47",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.ECO_jPW96Dd3rn5cTvgbAgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403958/luvify/anh/gUquySUTcYQTxsbPalaGEXiCtx9vzVzGMFfqRxkDdqAxMmJu5r1-fosGvaiyH95HGUL3IKTufhArYwE_w500-h500-p-l90-rj_dlf6gq.webp",
       "region": "quoc-te"
     },
     {
@@ -2147,7 +2381,7 @@
       "title": "Chuyện như chưa bắt đầu",
       "artist": "Mỹ Tâm",
       "duration": "4:42",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.4Xeh-Di_C5pBDfXXkuw2oAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403958/luvify/anh/XA50yoijiAS3ukWT37SrG5w1J4M-dUkohjHgevC7c17DydrUnCeqDroCuND5toSN9ftgMKWCmXzW6s_q_w500-h500-p-l90-rj_kaizay.webp",
       "region": "viet"
     },
     {
@@ -2157,7 +2391,7 @@
       "title": "Cho tôi lang thang",
       "artist": "Ngọt, Đen",
       "duration": "4:19",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.BYU2zG1PeYiDCpLUIwQONwHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403959/luvify/anh/c3AC7b4sS1zDYQROfGhQjamL8W6JRF6RA6tDJ-w7WOoHcWhxvFuFfKYP5PcRObxJc4CJMkGp4oGfMv4_w500-h500-p-l90-rj_czjqmr.webp",
       "region": "viet"
     },
     {
@@ -2167,7 +2401,7 @@
       "title": "Cho tôi đi theo",
       "artist": "Ngọt",
       "duration": "3:00",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.d9QNXdUiQPDV7TX4QtkRNgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404044/luvify/anh/OIP_yeszd0.webp",
       "region": "viet"
     },
     {
@@ -2177,7 +2411,7 @@
       "title": "Lần Cuối",
       "artist": "Ngọt",
       "duration": "3:42",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.3Q7cpazBIgdREEMZ7BF5uAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403959/luvify/anh/ApvaGMG3ldylLrAOskN4cfoydVNgZetyrqFFsJrUmez9rZWMIcI5c1FY_ChsRYAecWDRJfo43YBAWUNg_w500-h500-p-l90-rj_o9gshd.webp",
       "region": "viet"
     },
     {
@@ -2187,7 +2421,7 @@
       "title": "Ghé qua",
       "artist": "PC, Dick, Tofutns",
       "duration": "3:57",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.tdV573fC7p8GuPqd2TiQ5QAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403959/luvify/anh/LPKbW9jw8VZ8C08SV_720jPSCUFBN4oaGn_b_1W1Jl9LRHKT2fUZLImHSv2MAcVOL9QjkqFrnYos_1ZjhA_w500-h500-p-l90-rj_wpiswe.webp",
       "region": "viet"
     },
     {
@@ -2197,7 +2431,7 @@
       "title": "10 ngàn năm",
       "artist": "PC",
       "duration": "3:59",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.DSAD2x8uQU1NIoCCDpszRAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403959/luvify/anh/0PzxNDvxz4lcOnV1Gr-GARnPjTB0Bv-nyuxj4xaqwpACf82SNTwOIqA6FkFAJR3wzQlyYH6wS4sR2c3wqw_w500-h500-p-l90-rj_ed9ksa.webp",
       "region": "viet"
     },
     {
@@ -2207,7 +2441,7 @@
       "title": "Because Im stupid (bof ost)",
       "artist": "ss501",
       "duration": "5:04",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.6M98DQE4WuFCKM6CBMoHuQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_rgi7yq.webp",
       "region": "han"
     },
     {
@@ -2227,7 +2461,7 @@
       "title": "Âm thầm bên em",
       "artist": "Sơn Tùng M-TP",
       "duration": "14:10",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.Hip7PKAt5thi1WdvTLPpbAHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403959/luvify/anh/zrtBLaUvhdkH5X19IA1pZ0l0gMaqAUNPwppWdp-h_TuyPHMdJ0vsfyRL7gl8LOE5ER5xGl5LWcwTJB2FoA_w500-h500-p-l90-rj_gqoroa.webp",
       "region": "viet"
     },
     {
@@ -2237,7 +2471,7 @@
       "title": "Rise Up",
       "artist": "Thefatrat",
       "duration": "2:50",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.D6Vp6_lDlae52hLoWUzouQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_esyshp.webp",
       "region": "quoc-te"
     },
     {
@@ -2257,7 +2491,7 @@
       "title": "愛人錯過",
       "artist": "告五人",
       "duration": "5:17",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.7-YspBaCWmT7f4mdPz9rygHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/OpCBccm0HCPWpjLbWjSbMx9O4dC6jyUA24lQkSIfew-lbAKifCukeOCicpJSphoTQF_v4K4llViRuitysg_w500-h500-p-l90-rj_krv5oz.webp",
       "region": "hoa"
     },
     {
@@ -2267,7 +2501,7 @@
       "title": "漫步香港1999漫步香港1999",
       "artist": "布鲁昔",
       "duration": "3:41",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.eFrXxhVNuc810dxgu_pdMQHaHZ?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/7yrD1gahC642C2G7cyQOdePsMA11lb02TP6g_cxRwo-GXIX-NmfNUj26gu_XyfY3DCbXFJisbuEkZTY_w500-h500-p-l90-rj_jd15ip.webp",
       "region": "hoa"
     },
     {
@@ -2277,7 +2511,7 @@
       "title": "桃花诺",
       "artist": "旺仔小乔",
       "duration": "3:31",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.y2GUb9PI5_KZJCpn1vhoyAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/vXji47imzOeeM0UzgtzHbu_tTAMfc1d4wfTvYVobkHfvJOp9nm1WafJ8VzIpP03YxBuP4SpYlaRwrg-q_w500-h500-p-l90-rj_ziwkfo.webp",
       "region": "hoa"
     },
     {
@@ -2287,7 +2521,7 @@
       "title": "一路生花",
       "artist": "温奕心, 宋普照, 张博文",
       "duration": "4:16",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.Urq9MKANM6UM0Jg8_XDZQQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/Hu9byl_ZU1Nrvnay0aTy9jPlDNvmOoFacBs-JaVN1Fos0MlKHM9_GLGfVnQ7tQy2N-OYwHkjMs2upZE1LA_w500-h500-p-l90-rj_f1y4np.webp",
       "region": "hoa"
     },
     {
@@ -2297,7 +2531,7 @@
       "title": "把回忆拼好给你",
       "artist": "王贰浪",
       "duration": "6:21",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.ZRbCD4euogSvgZdQ2TqaKQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/BW5ONsk7YvNY0O1w6jnSqaWFFksuV1A9dDbiwLJfQ4v26vXDJebgMU2jUZAjcZ5VkR0Dfk77QNSCxLwz_w500-h500-p-l90-rj_yjlsds.webp",
       "region": "hoa"
     },
     {
@@ -2307,7 +2541,7 @@
       "title": "伤离别",
       "artist": "魏新雨",
       "duration": "4:00",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.p7mFk4ZomW0ydhKflzL-OQHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403960/luvify/anh/oi2_VbFA6_wdJ-cp2f4a5taBwb2JqsBRXyPY7oDdk0cRw1b40GWkyqEHuXsJjqEZQN_aEWgP3_5kHrDa_w500-h500-p-l90-rj_ppvtpi.webp",
       "region": "hoa"
     },
     {
@@ -2315,7 +2549,7 @@
       "title": "[MV] Nhạc mở đầu Tân Hiệp Khách Hành 2017",
       "artist": "Mộc Cô Nương",
       "duration": "2:54",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.e1AxiSGNu3ggja3wVFiY6QHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_cy6ybf.webp",
       "filename": "[MV] Nhạc mở đầu Tân Hiệp Khách Hành 2017.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236326/luvify/mv-nhac-mo-dau-tan-hiep-khach-hanh-2017-e55714.mp3",
       "region": "viet"
@@ -2325,7 +2559,7 @@
       "title": "Con Đường Bình Phàm Remix|Tik Tok Remix Hay Nhất",
       "artist": "Thừa Anh",
       "duration": "4:19",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.GvZugr83eE_jAjFr5rRVcwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_xtgmcz.webp",
       "filename": "Con Đường Bình Phàm RemixTik Tok Remix Hay Nhất.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/con-duong-binh-pham-remixtik-tok-remix-hay-nhat-b9c0c9.mp3",
       "region": "viet"
@@ -2333,9 +2567,9 @@
     {
       "id": "track-3",
       "title": "Da LAB - Thanh Xuân (Official Music Video)",
-      "artist": "Da LAB Official",
+      "artist": "Da Lab",
       "duration": "4:00",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.6kgA_Dq4uHFSFz0nE_LucAHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_au9etn.webp",
       "filename": "Da LAB - Thanh Xuân (Official Music Video).mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236318/luvify/da-lab-thanh-xuan-official-music-video-4f733f.mp3",
       "region": "viet"
@@ -2343,9 +2577,9 @@
     {
       "id": "track-4",
       "title": "Già Cùng Nhau Là Được Lyrics -Tea ft.PC(Prod.VoVanDuc) | Chillsongs",
-      "artist": "Chill Songs",
+      "artist": "Tùng TeA, PC",
       "duration": "3:50",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.8re2DHAK9z6Ea_6D3mBtHgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404157/luvify/anh/500x500-000000-80-0-0_vwtrzf.webp",
       "filename": "Già Cùng Nhau Là Được Lyrics  -Tea ft.PC(Prod.VoVanDuc)  Chillsongs.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236319/luvify/gia-cung-nhau-la-duoc-lyrics-tea-ft-pc-prod-vovanduc-chillso-c181e0.mp3",
       "region": "viet"
@@ -2353,9 +2587,9 @@
     {
       "id": "track-5",
       "title": "Không thuộc về _ Minh Lý ( Music Past live )| Đúng vậy , em đẹp nhất trên thế gian này...",
-      "artist": "Minh Lý Official ( Hollim)",
+      "artist": "Minh Lý",
       "duration": "1:44",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.xPxU9Pgz0dzpBQn2BuyimgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_edos22.webp",
       "filename": "Không thuộc về _ Minh Lý ( Music Past live ) Đúng vậy , em đẹp nhất trên thế gian này....mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236320/luvify/khong-thuoc-ve-minh-ly-music-past-live-dung-vay-em-dep-nhat-7af542.mp3",
       "region": "viet"
@@ -2365,7 +2599,7 @@
       "title": "LIL Z POET - TÌNH MÌNH LẠ KÌ",
       "artist": "Lil Z Poet",
       "duration": "4:34",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.sUGXTd16zb9qPsjHC2afcQAAAA?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403961/luvify/anh/4j5JT-telqOQbKw2wQg7qIl9lXmxzO1K1eWWcuIeBzr3DLwCi3mzgEwHd3hmta-DNxcaqjOMobzG0CTbxQ_w500-h500-p-l90-rj_vlc4ys.webp",
       "filename": "LIL Z POET - TÌNH MÌNH LẠ KÌ.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236320/luvify/lil-z-poet-tinh-minh-la-ki-9f2443.mp3",
       "region": "viet"
@@ -2375,7 +2609,7 @@
       "title": "Nghi Ngờ - Ngô Kiến Huy ft Ninh Dương Lan Ngọc - event Dencos Luxury (bản đẹp)",
       "artist": "Ngô Kiến Huy",
       "duration": "5:04",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.agwWsWamftEeixJHzpcr8QHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_jyxvht.webp",
       "filename": "Nghi Ngờ - Ngô Kiến Huy ft Ninh Dương Lan Ngọc - event Dencos Luxury (bản đẹp).mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236320/luvify/nghi-ngo-ngo-kien-huy-ft-ninh-duong-lan-ngoc-event-dencos-lu-9f2c6c.mp3",
       "region": "viet"
@@ -2383,9 +2617,9 @@
     {
       "id": "track-8",
       "title": "Nhóm HKT - Lệ Tình  | Official Music Video (Đêm nhạc Nối lại tình xưa)",
-      "artist": "RANG DONG Shows",
+      "artist": "HKT",
       "duration": "3:57",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.eOb2WCh1cRY9vs9cWrmxJgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404045/luvify/anh/OIP_a1kjfk.webp",
       "filename": "Nhóm HKT - Lệ Tình   Official Music Video (Đêm nhạc Nối lại tình xưa).mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236321/luvify/nhom-hkt-le-tinh-official-music-video-dem-nhac-noi-lai-tinh-51a965.mp3",
       "region": "viet"
@@ -2393,9 +2627,9 @@
     {
       "id": "track-9",
       "title": "Nhạc phim NARUTO | Wind - Tiến Đạt",
-      "artist": "I Love HTV3 - In My Memory",
+      "artist": "Tiến Đạt",
       "duration": "2:27",
-      "cover": "https://tse1.mm.bing.net/th/id/OIP.urpKtRnq5PFdzRXnbmQc-AHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_o88pmu.webp",
       "filename": "Nhạc phim NARUTO  Wind - Tiến Đạt.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236321/luvify/nhac-phim-naruto-wind-tien-dat-671235.mp3",
       "region": "viet"
@@ -2403,9 +2637,9 @@
     {
       "id": "track-10",
       "title": "Nắng Dưới Chân Mây (Thazh x Đông Remix) - Nguyễn Hữu Kha ♫ Trả Lại Em Những Nỗi Buồn Remix TikTok",
-      "artist": "Air Remix",
+      "artist": "Nguyễn Hữu Kha",
       "duration": "3:23",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.9D6hjtb4XBo27khh0huR2gHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_o11dfo.webp",
       "filename": "Nắng Dưới Chân Mây (Thazh x Đông Remix) - Nguyễn Hữu Kha ♫ Trả Lại Em Những Nỗi Buồn Remix TikTok.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236321/luvify/nang-duoi-chan-may-thazh-x-dong-remix-nguyen-huu-kha-tra-lai-801e4b.mp3",
       "region": "viet"
@@ -2415,7 +2649,7 @@
       "title": "OST phim “ Bí Mật Thời Gian Bị Vùi Lấp”- Mong có một trái tim - Lý Hành Lượng ft Vũ Tông Lâm",
       "artist": "Đỗ Thị Lan Phương",
       "duration": "4:32",
-      "cover": "https://tse4.mm.bing.net/th/id/OIP.Xio7fOe6uyNa1PT39JZWIwHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_cqvukq.webp",
       "filename": "OST phim “ Bí Mật Thời Gian Bị Vùi Lấp”- Mong có một trái tim - Lý Hành Lượng ft Vũ Tông Lâm.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236321/luvify/ost-phim-bi-mat-thoi-gian-bi-vui-lap-mong-co-mot-trai-tim-ly-80601a.mp3",
       "region": "viet"
@@ -2425,7 +2659,7 @@
       "title": "Some Things Just Like This",
       "artist": "Mai Ngọc",
       "duration": "3:55",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.2PqZdR9vHPxu6oa48Eww_gHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_akguzq.webp",
       "filename": "Some Things Just Like This.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236323/luvify/some-things-just-like-this-6c0f3b.mp3",
       "region": "viet"
@@ -2435,7 +2669,7 @@
       "title": "Sống Cho Hết Đời Thanh Xuân 4  (Chill Version)  | Huỳnh Công Hiếu x Ngắn | \"Đà Lạt Ep2\"",
       "artist": "BẠN CÓ TÀI MÀ, Huỳnh Công Hiếu",
       "duration": "4:10",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.YKpykuVWD6LBKA8-uWtKlQHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403962/luvify/anh/MpZrzSDVGz_YEejComSlmR4TcoFiClrIxZ3DidNwTjFbH5oxz_vsL7ZZ6W7pdK_rnsMItqC2Tax4t_4-_w500-h500-p-l90-rj_nxdarg.webp",
       "filename": "Sống Cho Hết Đời Thanh Xuân 4  (Chill Version)   Huỳnh Công Hiếu x Ngắn  Đà Lạt Ep2.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236323/luvify/song-cho-het-doi-thanh-xuan-4-chill-version-huynh-cong-hieu-d68ca0.mp3",
       "region": "viet"
@@ -2445,7 +2679,7 @@
       "title": "TRƯỚC KHI TUỔI TRẺ NÀY ĐÓNG LỐI | Ngắn x Xám x Dick | \"Đà Lạt\" Ep3 ( Directed by Nguyễn Nhật Trung )",
       "artist": "BẠN CÓ TÀI MÀ, Huỳnh Công Hiếu",
       "duration": "5:48",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.pwmoN42o5TmlI7sHEXNSJgHaHa?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_nm5b4y.webp",
       "filename": "TRƯỚC KHI TUỔI TRẺ NÀY ĐÓNG LỐI  Ngắn x Xám x Dick  Đà Lạt Ep3 ( Directed by Nguyễn Nhật Trung ).mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236323/luvify/truoc-khi-tuoi-tre-nay-dong-loi-ngan-x-xam-x-dick-da-lat-ep3-2404d6.mp3",
       "region": "viet"
@@ -2453,9 +2687,9 @@
     {
       "id": "track-15",
       "title": "Tình Bạn Vĩnh Cửu | Cindy V | Pokémon - Ash & Pikachu【AMV】",
-      "artist": "TAOS 28",
+      "artist": "Cindy V",
       "duration": "2:30",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.UcmWJ7Fl3IfXU0d7oCeg9gHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404046/luvify/anh/OIP_gewjox.webp",
       "filename": "Tình Bạn Vĩnh Cửu  Cindy V  Pokémon - Ash & Pikachu【AMV】.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236324/luvify/tinh-ban-vinh-cuu-cindy-v-pokemon-ash-pikachuamv-5a2b65.mp3",
       "region": "viet"
@@ -2463,9 +2697,9 @@
     {
       "id": "track-16",
       "title": "Yao Si Ting - Betrayal EDM (Phạm Thành Remix) | Khi bản nhạc huyền thoại được hoá EDM | PPhucc",
-      "artist": "Anna Music",
+      "artist": "Yao Si Ting",
       "duration": "4:32",
-      "cover": "https://tse3.mm.bing.net/th/id/OIP.x3rDX3Ggnsde_xkRGshdVQHaFj?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404047/luvify/anh/OIP_pznkvw.webp",
       "filename": "Yao Si Ting - Betrayal EDM (Phạm Thành Remix)  Khi bản nhạc huyền thoại được hoá EDM  PPhucc.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236325/luvify/yao-si-ting-betrayal-edm-pham-thanh-remix-khi-ban-nhac-huyen-63dcd1.mp3",
       "region": "quoc-te"
@@ -2473,9 +2707,9 @@
     {
       "id": "track-17",
       "title": "Đen - Đưa Nhau Đi Trốn ft. Linh Cáo [M/V]",
-      "artist": "Đen Vâu Official",
+      "artist": "Đen, Linh Cáo",
       "duration": "4:00",
-      "cover": "https://tse2.mm.bing.net/th/id/OIP.JPJ3itRqkw_GGk1czPc0YgHaEK?pid=Api&h=220&P=0",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798404047/luvify/anh/OIP_jytji4.webp",
       "filename": "Đen - Đưa Nhau Đi Trốn ft. Linh Cáo [MV].mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798236370/luvify/den-dua-nhau-di-tron-ft-linh-cao-mv-daef93.mp3",
       "region": "viet"
@@ -2707,7 +2941,7 @@
       "title": "胡鴻鈞 Hubert Wu - 一生一心 (TVB劇集\"天梯\"主題曲) Official Audio",
       "artist": "Hubert Wu",
       "duration": "3:48",
-      "cover": "./assets/images/covers/hubert-wu-yat-sang-yat-sam.jpg",
+      "cover": "https://res.cloudinary.com/djzchynal/image/upload/v1798403963/luvify/anh/AKKOlIYJMd2qWlcqdqQXHdCto8RNxNgkVc8RAr9HFtSuOjSaTTzo0pCIBYbi2H__QTQWPaoRw9D1Z5E_w500-h500-p-l90-rj_rthxok.webp",
       "region": "hoa"
     },
     {
@@ -2815,7 +3049,7 @@
       "filename": "binz-em.mp3",
       "src": "https://res.cloudinary.com/djzchynal/video/upload/v1798316138/luvify/binz-em-438735_jqeyvm.mp3",
       "title": "07. Em - Binz (feat. SOOBIN) | Gặp Lại Album",
-      "artist": "Binz, SOOBIN",
+      "artist": "Binz, Soobin",
       "duration": "4:55",
       "cover": "./assets/images/covers/binz-em.jpg",
       "region": "viet"
