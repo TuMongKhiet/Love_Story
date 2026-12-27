@@ -30,6 +30,8 @@ app.use(
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    // Trình duyệt nhớ kết quả hỏi trước, đỡ một lượt đi về cho mỗi yêu cầu.
+    maxAge: 86400,
   }),
 );
 

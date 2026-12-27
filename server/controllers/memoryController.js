@@ -11,7 +11,7 @@ const getKeptImages = (currentImages, keepImages) => {
 
 const getMemories = async (req, res) => {
   try {
-    const memories = await Memory.find().sort({ memoryDate: -1 });
+    const memories = await Memory.find().sort({ memoryDate: -1 }).lean();
     res.status(200).json(memories);
   } catch (error) {
     res.status(500).json({

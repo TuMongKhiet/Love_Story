@@ -13,19 +13,9 @@ const PRIVATE_PROFILE_FIELDS = ["maleHobbies", "femaleHobbies"];
 
 const getProfile = async (req, res) => {
   try {
-    const profile = await CoupleProfile.findOneAndUpdate(
-      { siteKey: "main" },
-      {
-        $setOnInsert: {
-          siteKey: "main",
-        },
-      },
-      {
-        new: true,
-        upsert: true,
-        setDefaultsOnInsert: true,
-      },
-    );
+    const profile =
+      (await CoupleProfile.findOne({ siteKey: "main" })) ||
+      (await CoupleProfile.create({ siteKey: "main" }));
 
     const data = profile.toObject();
     if (!req.user) {
