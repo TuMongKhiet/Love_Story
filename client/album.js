@@ -36,10 +36,55 @@ function sizedImage(img, width) {
   );
 }
 
-function setPhoto(element, img, width, alt) {
+// Dùng chung ít cỡ ảnh, để tấm đã tải ở mục này có sẵn ở mục khác.
+const COVER_WIDTH = 600;
+const DRAW_WIDTH = 1000;
+const LARGE_WIDTH = 1400;
+
+const photoLoads = new Map();
+const loadedPhotos = new Set();
+
+// Tải ngầm một tấm vào bộ nhớ đệm của trình duyệt.
+function fetchPhoto(img, width, priority = "low") {
+  const url = sizedImage(img, width);
+  if (!photoLoads.has(url)) {
+    const loader = new Image();
+    loader.fetchPriority = priority;
+    loader.src = url;
+    photoLoads.set(
+      url,
+      loader.decode().then(
+        () => loadedPhotos.add(url),
+        () => photoLoads.delete(url),
+      ),
+    );
+  }
+  return photoLoads.get(url);
+}
+
+function preloadPhotos(photos, width) {
+  if (navigator.connection?.saveData) return;
+  for (const img of photos) if (img) fetchPhoto(img, width);
+}
+
+// Hiện bản nhẹ ngay, bản nét tải xong thì thay vào. Rồi mới tải trước các tấm kế tiếp,
+// để không giành mạng với tấm đang xem.
+function setPhoto(element, img, width, alt, upcoming = []) {
+  const url = sizedImage(img, width);
+  const show = () => {
+    if (element.dataset.wanted !== url) return;
+    if (element.getAttribute("src") !== url) element.src = url;
+    preloadPhotos(upcoming, width);
+  };
   element.dataset.original = getImageSrc(img);
-  element.src = sizedImage(img, width);
+  element.dataset.wanted = url;
   element.alt = alt;
+  if (loadedPhotos.has(url)) {
+    show();
+    return;
+  }
+  element.src = sizedImage(img, COVER_WIDTH);
+  fetchPhoto(img, width, "high").then(show);
 }
 
 function photoTag(img, width, alt) {
@@ -60,7 +105,40 @@ document.addEventListener(
 
 /* ===== Tải và vẽ danh sách ===== */
 
+// Giữ danh sách của lần xem trước để hiện ngay, trong lúc chờ máy chủ thức dậy.
+const MEMORY_STORE = "love_memories_v1";
+
+function readStoredMemories() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(MEMORY_STORE));
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeMemories() {
+  try {
+    localStorage.setItem(MEMORY_STORE, JSON.stringify(memoryCache));
+  } catch {
+    // Trình duyệt chặn lưu trữ thì lần sau tải lại như thường.
+  }
+}
+
+function paintMemories() {
+  i18n.text($("slideshowEmpty"), "Chưa có ảnh nào");
+  renderMemories();
+  renderMemoryReel();
+  showSlide(currentSlideIndex);
+  startSlideshowAuto();
+  renderDraw();
+}
+
 async function loadMemories() {
+  if (!memoryCache.length) {
+    memoryCache = readStoredMemories();
+    if (memoryCache.length) paintMemories();
+  }
   if (!memoryCache.length) {
     showLoading(memoryGrid, "Đang tải kỷ niệm…");
     i18n.text($("slideshowEmpty"), "Đang tải ảnh…");
@@ -71,13 +149,13 @@ async function loadMemories() {
     if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
 
     endLoading(memoryGrid);
-    i18n.text($("slideshowEmpty"), "Chưa có ảnh nào");
-    memoryCache = Array.isArray(data) ? data : [];
-    renderMemories();
-    renderMemoryReel();
-    showSlide(currentSlideIndex);
-    startSlideshowAuto();
-    renderDraw();
+    const latest = Array.isArray(data) ? data : [];
+    const unchanged =
+      memoryCache.length > 0 &&
+      JSON.stringify(latest) === JSON.stringify(memoryCache);
+    memoryCache = latest;
+    storeMemories();
+    if (!unchanged) paintMemories();
   } catch (error) {
     console.error("Load memories error:", error);
     endLoading(memoryGrid);
@@ -108,7 +186,7 @@ function renderMemories() {
       return `
         <button type="button" class="album-card" data-memory-id="${escapeHtml(memory._id)}">
           <span class="album-cover">
-            ${images.length ? photoTag(images[0], 600, "") : t("Chưa có ảnh")}
+            ${images.length ? photoTag(images[0], COVER_WIDTH, "") : t("Chưa có ảnh")}
             ${images.length > 1 ? `<em>${t("{n} ảnh", { n: images.length })}</em>` : ""}
           </span>
           <strong>${escapeHtml(memory.title)}</strong>
@@ -184,7 +262,9 @@ function showSlide(index, direction = 0) {
   currentSlideIndex = (index + items.length) % items.length;
   const { memory, img } = items[currentSlideIndex];
 
-  const swap = () => setPhoto(slideshowImage, img, 1400, memory.title);
+  const next = items[(currentSlideIndex + 1) % items.length].img;
+  const swap = () =>
+    setPhoto(slideshowImage, img, LARGE_WIDTH, memory.title, [next]);
   if (direction && items.length > 1 && window.LoveMotion) {
     window.LoveMotion.slide(slideshowImage, direction, swap);
   } else {
@@ -270,7 +350,11 @@ function renderDraw(direction = 0) {
 
   const { memory, img } = drawn;
   const image = $("drawImage");
-  const swap = () => setPhoto(image, img, 1000, "");
+  const swap = () =>
+    setPhoto(image, img, DRAW_WIDTH, "", [
+      drawDeck.at(-1)?.img,
+      drawDeck.at(-2)?.img,
+    ]);
   if (direction && window.LoveMotion) {
     window.LoveMotion.slide(image, direction, swap);
   } else if (image.dataset.original !== getImageSrc(img)) swap();
@@ -325,8 +409,11 @@ function showAlbumPhoto(index) {
   setPhoto(
     $("albumImage"),
     images[openPhotoIndex],
-    1600,
+    LARGE_WIDTH,
     t("{title}, ảnh {n}", { title: memory.title, n: openPhotoIndex + 1 }),
+    [1, -1].map(
+      (step) => images[(openPhotoIndex + step + images.length) % images.length],
+    ),
   );
 
   const hasMany = images.length > 1;
@@ -664,6 +751,11 @@ $("memoryForm").addEventListener("submit", async (event) => {
   resetMemoryForm();
   showMessage(authMessage, t("Đã lưu kỷ niệm."));
   await loadMemories();
+  // Cloudinary tạo từng cỡ ảnh ở lần xem đầu. Xem trước luôn để khách không phải chờ.
+  const images = findMemory(editingId || saved.memory?._id)?.images || [];
+  for (const width of [COVER_WIDTH, DRAW_WIDTH, LARGE_WIDTH]) {
+    preloadPhotos(images, width);
+  }
 });
 
 $("cancelEditBtn").addEventListener("click", resetMemoryForm);
