@@ -54,7 +54,7 @@ Trang web không cho đăng ký. Máy chủ kiểm tra quyền ở mọi thao t�
 ## Kiến trúc
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Trình duyệt] -->|Trang web và dữ liệu cho khách| B[Vercel]
     B -->|Lấy bản mới ở phía sau| C[API Express trên Render]
     A -->|Đăng nhập và chỉnh sửa| C
