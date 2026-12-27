@@ -714,8 +714,11 @@
   const playsText = (id) =>
     state.plays.has(id) ? t("{n} lần nghe", { n: state.plays.get(id) }) : "";
 
-  const rowsHtml = (tracks) =>
-    `<ol class="rows ${state.compact ? "is-compact" : ""}">${tracks.map(rowHtml).join("")}</ol>`;
+  // `from` là số bài đã hiện ở danh sách phía trước, để đánh số nối tiếp.
+  const rowsHtml = (tracks, from = 0) =>
+    `<ol class="rows ${state.compact ? "is-compact" : ""}" start="${from + 1}">${tracks
+      .map((track, index) => rowHtml(track, from + index))
+      .join("")}</ol>`;
 
   const rowsHead = () => `
     <div class="rows-head" aria-hidden="true">
@@ -1057,10 +1060,13 @@
     const query = words.join(" ");
     const matches = (key) => words.every((word) => key.includes(word));
     // Tên bắt đầu bằng chữ đang tìm đứng trước, rồi tới tên có chứa chữ đó.
+    // Cùng mức thì tên đúng cả dấu đứng trước: gõ "tình" ưu tiên "Tình" hơn "Tinh".
+    const typed = text.trim().toLowerCase().normalize("NFC");
     const rank = (name) => {
       const key = searchable(name);
-      if (key.startsWith(query)) return 0;
-      return key.includes(query) ? 1 : 2;
+      const accent = name.toLowerCase().normalize("NFC").includes(typed) ? 0 : 0.5;
+      if (key.startsWith(query)) return accent;
+      return (key.includes(query) ? 1 : 2) + accent;
     };
     const byRank = (nameOf) => (a, b) => rank(nameOf(a)) - rank(nameOf(b));
     const tracks = state.tracks
@@ -1082,6 +1088,11 @@
     }
 
     const kind = state.searchKind;
+    const counts = {
+      tracks: tracks.length,
+      artists: artists.length,
+      playlists: playlists.length,
+    };
     const none = `<p class="empty">${t("Không có kết quả ở mục này.")}</p>`;
     const sections = {
       all: () => `
@@ -1089,6 +1100,7 @@
           <section><h2>${t("Kết quả hàng đầu")}</h2>${topResult(tracks, artists, playlists, rank)}</section>
           ${tracks.length ? `<section><h2>${t("Bài hát")}</h2>${rowsHtml(tracks.slice(0, SEARCH_PREVIEW))}</section>` : ""}
         </div>
+        ${tracks.length > SEARCH_PREVIEW ? `<section class="search-rest" aria-label="${t("Các bài hát khác")}">${rowsHtml(tracks.slice(SEARCH_PREVIEW), SEARCH_PREVIEW)}</section>` : ""}
         ${shelf(t("Nghệ sĩ"), artists.slice(0, CARD_LIMIT).map(artistCard))}
         ${shelf(t("Playlist"), playlists.map(playlistCard))}`,
       tracks: () => (tracks.length ? rowsHead() + rowsHtml(tracks) : none),
@@ -1103,7 +1115,7 @@
           ${Object.entries(SEARCH_KINDS)
             .map(
               ([key, label]) =>
-                `<button type="button" class="chip" data-action="search-kind" data-value="${key}" aria-pressed="${key === kind}">${t(label)}</button>`,
+                `<button type="button" class="chip" data-action="search-kind" data-value="${key}" aria-pressed="${key === kind}">${t(label)}${key === "all" ? "" : ` <span class="chip-count">${counts[key]}</span>`}</button>`,
             )
             .join("")}
         </div>
