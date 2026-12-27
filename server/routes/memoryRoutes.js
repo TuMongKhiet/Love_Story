@@ -3,6 +3,7 @@ const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const cloudinary = require("../config/cloudinary");
 const protect = require("../middleware/authMiddleware");
+const publicCache = require("../middleware/publicCache");
 const {
   getMemories,
   createMemory,
@@ -22,7 +23,7 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({ storage });
 
-router.get("/", getMemories);
+router.get("/", publicCache, getMemories);
 router.post("/", protect, upload.array("images", 10), createMemory);
 router.put("/:id", protect, upload.array("images", 10), updateMemory);
 router.delete("/:id", protect, deleteMemory);

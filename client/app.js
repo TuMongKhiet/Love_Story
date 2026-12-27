@@ -1,6 +1,4 @@
-const BASE_URL = "https://love-story-mrnz.onrender.com";
-// Khi deploy, đổi thành:
-// const BASE_URL = "https://your-backend.onrender.com";
+const { SERVER: BASE_URL, request } = window.LoveAPI;
 
 const $ = (id) => document.getElementById(id);
 
@@ -114,7 +112,7 @@ function getAuthHeaders(withJson = false) {
 // Gọi API kèm token. Token hết hạn thì chuyển về trạng thái chưa đăng nhập.
 async function apiFetch(path, options = {}) {
   const sentToken = getToken();
-  const res = await fetch(`${BASE_URL}${path}`, options);
+  const res = await request(path, options);
 
   if (res.status === 401 && sentToken && sentToken === getToken()) {
     handleSessionExpired((options.method || "GET") !== "GET");
@@ -452,7 +450,7 @@ if (loginForm) {
       const username = $("loginUsername")?.value.trim() || "";
       const password = $("loginPassword")?.value.trim() || "";
 
-      const res = await fetch(`${BASE_URL}/api/auth/login`, {
+      const res = await request("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),

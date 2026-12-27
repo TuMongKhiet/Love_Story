@@ -1,6 +1,6 @@
 /* Giao diện Luvify. Phần phát nhạc nằm trong spotify-player.js. */
 (() => {
-  const BASE_URL = "https://love-story-mrnz.onrender.com";
+  const { request } = window.LoveAPI;
   const MUSIC_JSON_PATH = "./assets/music/music.json";
   const DEFAULT_COVER = "./assets/images/cover.svg";
   const PLAYLIST_COVER_SIZE = 640;
@@ -247,7 +247,7 @@
     i18n.text(button, "Đang đăng nhập…");
 
     try {
-      const response = await fetch(`${BASE_URL}/api/auth/login`, {
+      const response = await request("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -287,7 +287,7 @@
 
     let response;
     try {
-      response = await fetch(`${BASE_URL}${path}`, {
+      response = await request(path, {
         method,
         headers,
         body: body && JSON.stringify(body),

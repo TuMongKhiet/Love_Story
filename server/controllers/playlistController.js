@@ -23,7 +23,7 @@ async function getPlaylists(req, res) {
     const playlists = await Playlist.find().sort({
       favorite: -1,
       updatedAt: -1,
-    });
+    }).lean();
 
     return res.status(200).json({ playlists });
   } catch (error) {

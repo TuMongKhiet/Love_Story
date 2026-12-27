@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path(memories|timeline|profile|playlists)",
+      "destination": "https://love-story-mrnz.onrender.com/api/:path"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path(memories|timeline|profile|playlists)",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
+    }
+  ]
+}
